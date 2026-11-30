@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-100">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jan Kubíček — Český konstruktivismus a konkrétní umění</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <script src="https://kit.fontawesome.com/65a5635b7a.js" crossorigin="anonymous"></script>
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Modern Constructivist Design Tokens */
+        :root {
+            --kubicek-red: #E53935;
+            --kubicek-blue: #1E88E5;
+            --kubicek-black: #0A0A0B;
+            --kubicek-card: #141416;
+            --kubicek-border: #27272A;
+            --kubicek-terracotta: #A0522D;
+        }
+
+        body {
+            margin: 0;
+            background: var(--kubicek-black);
+            color: #F4F4F5;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            width: 100vw;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        ::selection {
+            background: var(--kubicek-red);
+            color: #ffffff;
+        }
+
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3F3F46;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--kubicek-red);
+        }
+
+        /* Intro Animation */
+        .intro {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #000;
+            transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
+        }
+        .intro.done {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .slideshow {
+            position: absolute;
+            inset: 0;
+        }
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.08s ease-in-out;
+            transform: scale(1.05);
+            filter: grayscale(80%) contrast(120%);
+        }
+        .slide.active {
+            opacity: 1;
+        }
+
+        /* Accordion Layout System */
+        .accordion-wrapper {
+            display: flex;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @media (max-width: 991.98px) {
+            .accordion-wrapper {
+                flex-direction: column;
+                height: auto;
+                min-height: 100vh;
+                overflow-y: auto;
+            }
+        }
+
+        .panel {
+            flex: 0 0 70px;
+            height: 100%;
+            position: relative;
+            background-color: var(--kubicek-black);
+            border-right: 1px solid var(--kubicek-border);
+            transition: flex 0.5s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        @media (max-width: 991.98px) {
+            .panel {
+                flex: none;
+                width: 100%;
+                height: 70px;
+                border-right: none;
+                border-bottom: 1px solid var(--kubicek-border);
+            }
+            .panel.active {
+                height: auto;
+                min-height: 80vh;
+            }
+        }
+
+        .panel.active {
+            flex: 1;
+            cursor: default;
+            background-color: #0F0F12;
+        }
+
+        .panel-title-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 70px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 2rem;
+            z-index: 10;
+            transition: opacity 0.3s ease;
+        }
+
+        @media (max-width: 991.98px) {
+            .panel-title-bar {
+                width: 100%;
+                height: 70px;
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 0 1.5rem;
+            }
+        }
+
+        .panel-title-text {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            text-transform: uppercase;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.25em;
+            font-size: 0.85rem;
+            color: #A1A1AA;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 991.98px) {
+            .panel-title-text {
+                writing-mode: horizontal-tb;
+                transform: none;
+            }
+        }
+
+        .panel.active .panel-title-bar {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .panel-content {
+            opacity: 0;
+            height: 100%;
+            width: 100%;
+            padding-left: 70px;
+            overflow-y: auto;
+            transition: opacity 0.4s ease 0.15s;
+        }
+
+        @media (max-width: 991.98px) {
+            .panel-content {
+                padding-left: 0;
+                padding-top: 70px;
+            }
+        }
+
+        .panel.active .panel-content {
+            opacity: 1;
+        }
+
+        /* Menu Elements / Logo */
+        .menu_elem {
+            width: 14px;
+            height: 14px;
+            margin-bottom: -8px;
+            transform: rotate(-45deg);
+        }
+        .menu_elem1 { border-left: 3px solid var(--kubicek-red); border-bottom: 3px solid var(--kubicek-red); }
+        .menu_elem2 { border-left: 3px solid var(--kubicek-blue); border-bottom: 3px solid var(--kubicek-blue); }
+        .menu_elem3 { border-left: 3px solid #FFFFFF; border-bottom: 3px solid #FFFFFF; }
+
+        /* Custom Cards */
+        .work-card {
+            background: var(--kubicek-card);
+            border: 1px solid var(--kubicek-border);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .work-card:hover {
+            transform: translateY(-4px);
+            border-color: #52525B;
+        }
+
+        /* Interactive Chapter Item */
+        .chapter-item {
+            border-bottom: 1px solid var(--kubicek-border);
+            padding: 1rem 0;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .chapter-item:hover, .chapter-item.active {
+            padding-left: 0.75rem;
+            border-left: 3px solid var(--kubicek-red);
+            background: rgba(229, 57, 53, 0.05);
+        }
+
+        /* CAPTCHA Styles */
+        .captcha-container {
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+            user-select: none;
+            background: #18181B;
+            border: 1px solid var(--kubicek-border);
+            padding: 12px;
+        }
+        .captcha-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 160px;
+            overflow: hidden;
+        }
+        .captcha-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .captcha-hole {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            top: 50px;
+            left: 200px;
+            background: rgba(0,0,0,0.85);
+            border: 1px dashed var(--kubicek-red);
+        }
+        .captcha-piece {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            top: 50px;
+            left: 0;
+            border: 1px solid var(--kubicek-red);
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            background-repeat: no-repeat;
+        }
+
+        /* Cursor Geometric Particles */
+        .shape-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9990;
+            animation: particleFade 2.5s forwards ease-out;
+        }
+        @keyframes particleFade {
+            0% { opacity: 0.9; transform: scale(1) rotate(0deg); }
+            100% { opacity: 0; transform: scale(0.3) rotate(180deg); }
+        }
+    </style>
+</head>
+<body class="bg-black text-light">
+
+    <!-- Intro Slideshow Screen -->
+    <div class="intro flex items-center justify-center">
+        <div class="slideshow">
+            <img src="x0.jpg" class="slide active" alt="Kubíček Artwork">
+            <img src="x1.jpg" class="slide" alt="Kubíček Artwork">
+            <img src="x2.jpg" class="slide" alt="Kubíček Artwork">
+            <img src="x3.jpg" class="slide" alt="Kubíček Artwork">
+            <img src="x4.jpg" class="slide" alt="Kubíček Artwork">
+            <img src="x5.jpg" class="slide" alt="Kubíček Artwork">
+            <img src="x6.jpg" class="slide" alt="Kubíček Artwork">
+            <img src="x7.jpg" class="slide" alt="Jan Kubíček Portrait">
+        </div>
+        <div class="position-absolute bottom-0 start-0 p-5 text-white z-10">
+            <div class="font-mono text-xs uppercase tracking-widest text-danger mb-2">ARCHÍV DÍLA</div>
+            <h2 class="display-4 font-display font-bold">JAN KUBÍČEK</h2>
+            <p class="text-secondary font-mono text-sm">Systém, Geometrie a Konstrukt a Náhoda (1927–2013)</p>
+        </div>
+    </div>
+
+    <!-- Main Vertical Accordion Application Container -->
+    <div class="accordion-wrapper">
+
+        <!-- Panel 1: Main Landing / Home -->
+        <div class="panel active" id="panel-home">
+            <div class="panel-title-bar">
+                <div class="mb-3">
+                    <div class="menu_elem menu_elem1"></div>
+                    <div class="menu_elem menu_elem2"></div>
+                    <div class="menu_elem menu_elem3"></div>
+                </div>
+                <span class="panel-title-text">DOMŮ</span>
+            </div>
+
+            <div class="panel-content p-4 p-md-5 d-flex flex-column justify-content-between">
+                <!-- Header logo -->
+                <div class="d-flex align-items-center justify-content-between border-bottom border-zinc-800 pb-3">
+                    <div class="d-flex align-items-center space-x-3">
+                        <div class="w-8 h-8 bg-white text-black font-display font-bold d-flex align-items-center justify-center me-3" style="width:36px; height:36px;">
+                            K
+                        </div>
+                        <div>
+                            <span class="font-display font-bold text-uppercase tracking-wider d-block leading-none">JAN KUBÍČEK</span>
+                            <span class="text-secondary font-mono text-xs">1927 – 2013 • PRAG</span>
+                        </div>
+                    </div>
+                    <div class="badge bg-zinc-800 text-zinc-300 font-mono font-normal uppercase px-3 py-2 border border-zinc-700">
+                        Český Konstruktivismus
+                    </div>
+                </div>
+
+                <!-- Hero Body -->
+                <div class="my-auto py-5 max-w-3xl">
+                    <div class="d-inline-flex align-items-center px-3 py-1 bg-zinc-900 border border-zinc-800 text-xs font-mono uppercase tracking-widest text-danger mb-4">
+                        <span class="w-2 h-2 rounded-full bg-danger me-2 animate-pulse"></span>
+                        Konkrétní umění a Geometrické permutace
+                    </div>
+                    <h1 class="display-2 font-display font-bold tracking-tight mb-4 text-white">
+                        ŘÁD, SYSTÉM <br>
+                        <span class="text-danger">& A NÁHODA</span>
+                    </h1>
+                    <p class="lead text-zinc-400 font-light max-w-2xl mb-5">
+                        Jan Kubíček patří k nejvýznamnějším představitelům evropského konstruktivismu a konkrétního umění. Věnoval se systematickému dělení plochy, rotacím, dislokacím geometrických elementů a poezii exaktního řádu.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3">
+                        <button onclick="activatePanel('panel-profil')" class="btn btn-danger rounded-0 px-4 py-3 font-display font-bold text-uppercase text-xs tracking-wider">
+                            Prozkoumat profil
+                        </button>
+                        <button onclick="activatePanel('panel-dilo')" class="btn btn-outline-light rounded-0 px-4 py-3 font-display font-bold text-uppercase text-xs tracking-wider">
+                            Prohlížet dílo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Footer details -->
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center pt-4 border-top border-zinc-800 text-secondary font-mono text-xs gap-3">
+                    <div class="d-flex align-items-center">
+                        <i data-lucide="grid" class="w-4 h-4 me-2 text-danger"></i>
+                        <span>Systematické dělení čtverce, kruhu a linie</span>
+                    </div>
+                    <div>Copyright © Jan Kubíček Estate 2026</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 2: Profil / Biography -->
+        <div class="panel" id="panel-profil">
+            <div class="panel-title-bar">
+                <span class="panel-title-text">PROFIL</span>
+            </div>
+
+            <div class="panel-content p-4 p-md-5">
+                <div class="border-bottom border-zinc-800 pb-3 mb-5">
+                    <span class="text-danger font-mono text-xs font-bold uppercase tracking-widest">Životopis & Filosofie</span>
+                    <h2 class="display-5 font-display font-bold text-white mt-1">PROFIL UMĚLCE</h2>
+                </div>
+
+                <div class="row g-5">
+                    <div class="col-lg-5">
+                        <div class="position-relative">
+                            <img src="x8.jpg" alt="Jan Kubíček v ateliéru" class="w-100 grayscale border border-zinc-700 shadow-2xl" onerror="this.onerror=null; this.src='https://placehold.co/600x700/18181B/FFFFFF?text=Jan+Kubicek+Atelier';">
+                            <div class="p-3 bg-zinc-900 border border-zinc-800 text-zinc-400 font-mono text-xs mt-3">
+                                Jan Kubíček ve svém pražském ateliéru při práci na systému děleného kruhu.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7 text-zinc-300 space-y-4 font-light text-lg">
+                        <h3 class="font-display font-bold text-white text-2xl mb-3">
+                            Od Lettrismu k Exaktním Geometrickým Systémům
+                        </h3>
+                        <p>
+                            <strong>Jan Kubíček</strong> (24. května 1927 Kolín – 14. října 2013 Praha) studoval na Vysoké škole uměleckoprůmyslové v Praze u prof. Antonína Kybala. V raných 60. letech prošel obdobím informelu a lettrismu, kde pracoval s písmem, znakem a strukturou povrchu.
+                        </p>
+                        <p>
+                            Od konce 60. let se stal klíčovým spoluzakladatelem české větve <em>Konkrétního umění</em> a členem Klubu konkrétistů. Vyvinul přísný, logicky provázaný výtvarný jazyk založený na geometrických operacích: dělení elementárních tvarů (čtverec, kruh, trojúhelník), jejich posunu, rotaci, zrcadlení a barevné permutaci.
+                        </p>
+                        <p>
+                            Kubíčkovo dílo se vyznačuje mimořádnou citlivostí pro čistotu linie, napětí mezi statickým řádem a dynamickým pohybem a kombinací sytých barviv (červená, modrá, černá) s charakteristickým okrově-terakotovým tónem.
+                        </p>
+
+                        <!-- Key Pillars Grid -->
+                        <div class="row g-3 pt-4">
+                            <div class="col-md-4">
+                                <div class="p-3 bg-zinc-900 border border-zinc-800">
+                                    <div class="font-display font-bold text-danger text-lg mb-1">01. Dělení</div>
+                                    <p class="font-mono text-xs text-zinc-400 m-0">Bisekce a protnutí úhlopříčkami nebo centrální osou.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 bg-zinc-900 border border-zinc-800">
+                                    <div class="font-display font-bold text-primary text-lg mb-1">02. Oblouky</div>
+                                    <p class="font-mono text-xs text-zinc-400 m-0">Práce s nesoustřednými kružnicemi a výsečemi.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 bg-zinc-900 border border-zinc-800">
+                                    <div class="font-display font-bold text-white text-lg mb-1">03. Permutace</div>
+                                    <p class="font-mono text-xs text-zinc-400 m-0">Kombinatorický rozptyl elementů v mřížce.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 3: Dílo / Work & Interactive Chapters -->
+        <div class="panel" id="panel-dilo">
+            <div class="panel-title-bar">
+                <span class="panel-title-text">DÍLO</span>
+            </div>
+
+            <div class="panel-content p-4 p-md-5">
+                <div class="border-bottom border-zinc-800 pb-3 mb-4">
+                    <span class="text-danger font-mono text-xs font-bold uppercase tracking-widest">Katalog cyklů</span>
+                    <h2 class="display-5 font-display font-bold text-white mt-1">INTERAKTIVNÍ KAPITOLY</h2>
+                </div>
+
+                <div class="row g-4 h-100">
+                    <!-- Chapters Menu (Left) -->
+                    <div class="col-lg-4">
+                        <div id="chapters-list" class="space-y-2">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Interactive Chapter Display (Center/Right) -->
+                    <div class="col-lg-8">
+                        <div class="p-4 bg-zinc-900 border border-zinc-800 h-100 d-flex flex-column justify-content-between">
+                            <div class="row g-4 align-items-center">
+                                <div class="col-md-6">
+                                    <div class="aspect-square bg-black border border-zinc-800 p-2 flex items-center justify-center overflow-hidden">
+                                        <img id="chapter-preview-img" src="x9.jpg" alt="Preview" class="w-100 h-100 object-contain transition-all duration-300">
+                                    </div>
+                                </div>
+                                <div class="col-md-6 space-y-3">
+                                    <span id="chapter-badge" class="badge bg-danger font-mono text-xs uppercase rounded-0">Kruhové Systémy</span>
+                                    <h3 id="chapter-title" class="font-display font-bold text-2xl text-white">Akce / Kruhový systém</h3>
+                                    <p id="chapter-period" class="font-mono text-xs text-zinc-400">1970 – 1975 • Akryl na plátně</p>
+                                    <p id="chapter-desc" class="text-zinc-300 font-light text-sm leading-relaxed">
+                                        Ukázka přísné analýzy kruhové výseče a její rotace napříč dvojicí spojených pláten.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Chapter Gallery Strip -->
+                            <div class="pt-4 border-top border-zinc-800 mt-4">
+                                <span class="font-mono text-xs text-zinc-400 block mb-2">DALŠÍ DÍLA V KATEGORII:</span>
+                                <div class="d-flex gap-2 overflow-x-auto pb-2" id="chapter-thumbs">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 4: Galerie / Gallery -->
+        <div class="panel" id="panel-galerie">
+            <div class="panel-title-bar">
+                <span class="panel-title-text">GALERIE</span>
+            </div>
+
+            <div class="panel-content p-4 p-md-5">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end border-bottom border-zinc-800 pb-3 mb-4 gap-3">
+                    <div>
+                        <span class="text-danger font-mono text-xs font-bold uppercase tracking-widest">Výběr z tvorby</span>
+                        <h2 class="display-5 font-display font-bold text-white mt-1">RETROSPEKTIVNÍ GALERIE</h2>
+                    </div>
+                    <!-- Filters -->
+                    <div class="d-flex flex-wrap gap-2 font-mono text-xs">
+                        <button class="filter-btn btn btn-sm btn-outline-light rounded-0 active" data-filter="all">Vše</button>
+                        <button class="filter-btn btn btn-sm btn-outline-secondary rounded-0" data-filter="kruhy">Kruhy & Oblouky</button>
+                        <button class="filter-btn btn btn-sm btn-outline-secondary rounded-0" data-filter="vertikal">Vertikály</button>
+                        <button class="filter-btn btn btn-sm btn-outline-secondary rounded-0" data-filter="diagonal">Diagonály</button>
+                    </div>
+                </div>
+
+                <!-- Artwork Cards Grid -->
+                <div class="row g-4" id="gallery-grid">
+                    <!-- Cards injected via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 5: Kontakt / Contact & Anti-Spam CAPTCHA -->
+        <div class="panel" id="panel-kontakt">
+            <div class="panel-title-bar">
+                <span class="panel-title-text">KONTAKT</span>
+            </div>
+
+            <div class="panel-content p-4 p-md-5">
+                <div class="border-bottom border-zinc-800 pb-3 mb-5">
+                    <span class="text-danger font-mono text-xs font-bold uppercase tracking-widest">Dotazy & Archiv</span>
+                    <h2 class="display-5 font-display font-bold text-white mt-1">KONTAKTOVAT ARCHÍV</h2>
+                </div>
+
+                <div class="row g-5 justify-content-center">
+                    <div class="col-lg-6">
+                        <form id="contactForm" class="space-y-4">
+                            <div>
+                                <label class="form-label font-mono text-xs text-zinc-400 uppercase">Jméno a příjmení</label>
+                                <input type="text" required class="form-control bg-zinc-900 border-zinc-700 text-white rounded-0 p-3 font-mono text-sm focus:border-danger" placeholder="Jan Novák">
+                            </div>
+                            <div>
+                                <label class="form-label font-mono text-xs text-zinc-400 uppercase">E-mailová adresa</label>
+                                <input type="email" required class="form-control bg-zinc-900 border-zinc-700 text-white rounded-0 p-3 font-mono text-sm focus:border-danger" placeholder="jan@example.cz">
+                            </div>
+                            <div>
+                                <label class="form-label font-mono text-xs text-zinc-400 uppercase">Text zprávy</label>
+                                <textarea required rows="4" class="form-control bg-zinc-900 border-zinc-700 text-white rounded-0 p-3 font-mono text-sm focus:border-danger" placeholder="Napište Váš dotaz k dílu Jana Kubíčka..."></textarea>
+                            </div>
+                            <button type="button" id="btnPrepareSend" class="btn btn-danger w-100 rounded-0 py-3 font-display font-bold uppercase text-xs tracking-wider">
+                                Pokračovat k ověření (Anti-Spam)
+                            </button>
+                        </form>
+
+                        <!-- CAPTCHA Verification Container (Initially hidden) -->
+                        <div id="captchaBox" class="d-none mt-4 p-4 bg-zinc-900 border border-zinc-700 text-center">
+                            <h4 class="font-display font-bold text-white text-lg mb-2">Ověření lidské přítomnosti</h4>
+                            <p class="font-mono text-xs text-zinc-400 mb-3">Posuňte jezdec a doplňte chybějící výseč geometrie.</p>
+
+                            <div class="captcha-container mx-auto">
+                                <div class="captcha-image-wrapper">
+                                    <img src="y1.jpg" class="captcha-image" id="captchaImg">
+                                    <div class="captcha-hole"></div>
+                                    <div class="captcha-piece" id="captchaPiece"></div>
+                                </div>
+                                <input type="range" min="0" max="250" value="0" class="form-range mt-3 accent-danger" id="captchaSlider">
+                                <div id="captchaResult" class="font-mono text-xs mt-2 text-zinc-400">Přetáhněte puzzle...</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Lightbox Modal for Art Inspection -->
+    <div class="modal fade" id="artModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content bg-zinc-950 border-zinc-800 text-white rounded-0">
+                <div class="modal-body p-0">
+                    <div class="row g-0">
+                        <div class="col-lg-7 bg-black p-4 d-flex align-items-center justify-content-center min-h-[400px]">
+                            <img id="modalImg" src="" class="img-fluid max-h-[75vh] object-contain" alt="Artwork detail">
+                        </div>
+                        <div class="col-lg-5 p-4 p-md-5 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span id="modalCategory" class="badge bg-danger font-mono text-xs uppercase rounded-0"></span>
+                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <h3 id="modalTitle" class="font-display font-bold display-6 mb-3"></h3>
+
+                                <div class="border-top border-bottom border-zinc-800 py-3 space-y-2 font-mono text-xs my-4">
+                                    <div class="d-flex justify-content-between text-zinc-400">
+                                        <span>AUTOR:</span>
+                                        <span class="text-white font-bold">Jan Kubíček</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between text-zinc-400">
+                                        <span>OBDOBÍ:</span>
+                                        <span id="modalPeriod" class="text-white font-bold"></span>
+                                    </div>
+                                    <div class="d-flex justify-content-between text-zinc-400">
+                                        <span>TECHNIKA:</span>
+                                        <span id="modalMedium" class="text-white font-bold"></span>
+                                    </div>
+                                </div>
+
+                                <p id="modalDesc" class="text-zinc-300 font-light text-sm leading-relaxed"></p>
+                            </div>
+
+                            <button data-bs-dismiss="modal" class="btn btn-outline-light w-100 rounded-0 py-3 font-display font-bold uppercase text-xs mt-4">
+                                Zavřít Detail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Intro Slideshow Sequence
+        const slides = document.querySelectorAll(".slide");
+        const intro = document.querySelector(".intro");
+        let currentSlide = 0;
+
+        const slideInterval = setInterval(() => {
+            slides.forEach(s => s.classList.remove("active"));
+            slides[currentSlide].classList.add("active");
+            currentSlide = (currentSlide + 1) % slides.length;
+        }, 90);
+
+        setTimeout(() => {
+            clearInterval(slideInterval);
+            intro.classList.add("done");
+        }, 2200);
+
+        // Accordion Navigation Logic
+        function activatePanel(panelId) {
+            document.querySelectorAll('.panel').forEach(p => {
+                p.classList.remove('active');
+            });
+            const target = document.getElementById(panelId);
+            if(target) {
+                target.classList.add('active');
+            }
+        }
+
+        document.querySelectorAll('.panel').forEach(panel => {
+            panel.addEventListener('click', (e) => {
+                // Ignore click if clicking internal form elements or buttons inside panel
+                if (e.target.closest('button') || e.target.closest('input') || e.target.closest('textarea') || e.target.closest('a')) {
+                    return;
+                }
+                document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+                panel.classList.add('active');
+            });
+        });
+
+        // Artworks Data Set
+        const ARTWORKS = [
+            {
+                id: "1",
+                title: "Akce / Kruhový systém",
+                period: "1970 – 1975",
+                medium: "Terakota a černý akryl na plátně",
+                category: "kruhy",
+                catLabel: "Kruhy & Oblouky",
+                desc: "Významná práce z cyklu akce a kruhových výsečí. Dvojice spojených pláten rytmizuje terakotové a černé oblouky v dynamickém kontrastu k bílé ploše.",
+                src: "x0.jpg"
+            },
+            {
+                id: "2",
+                title: "Vertikální struktura a barevná bisekce",
+                period: "2007",
+                medium: "Akryl na plátně",
+                category: "vertikal",
+                catLabel: "Vertikály",
+                desc: "Pozdní zralé dílo s vertikálními červenými a modrými bloky, protnutými úzkými dislokovanými proužky.",
+                src: "x1.jpg"
+            },
+            {
+                id: "3",
+                title: "Diagonální progrese & Dělení elementů",
+                period: "1984",
+                medium: "Kombinovaná technika na plátně",
+                category: "diagonal",
+                catLabel: "Diagonály",
+                desc: "Systém tří nad sebou řazených modulů zkoumajících úhlopříčný posun červených, šedých a černých elementů.",
+                src: "x2.jpg"
+            },
+            {
+                id: "4",
+                title: "Intersekce kruhu a čtverce",
+                period: "1978",
+                medium: "Akryl na plátně",
+                category: "kruhy",
+                catLabel: "Kruhy & Oblouky",
+                desc: "Modré a šedé soustředné prstence v konfrontaci s natočenou černou čtvercovou mřížkou.",
+                src: "x3.jpg"
+            },
+            {
+                id: "5",
+                title: "Rozdělený kosočtverec a lineární řez",
+                period: "1982",
+                medium: "Akryl na černém plátně",
+                category: "diagonal",
+                catLabel: "Diagonály",
+                desc: "Čistá geometrická bisekce modrého kosočtverce horizontálním bílým řezem na hlubokém černém podkladu.",
+                src: "x4.jpg"
+            },
+            {
+                id: "6",
+                title: "Červená plocha s centrální osou",
+                period: "1995",
+                medium: "Akryl na plátně",
+                category: "vertikal",
+                catLabel: "Vertikály",
+                desc: "Radikální redukce tvaru: monolitická červená plocha rozdělená jedinou jemnou vertikální bílo-modrou linií.",
+                src: "x5.jpg"
+            },
+            {
+                id: "7",
+                title: "Vertikální linie (Papírová koláž)",
+                period: "1969",
+                medium: "Papírová koláž a tuš",
+                category: "vertikal",
+                catLabel: "Vertikály",
+                desc: "Zakladatelská práce z roku 1969 studující posun černých a bílých papírových pásků na krémovém kartonu.",
+                src: "x6.jpg"
+            }
+        ];
+
+        // Populate Interactive Chapters (Dílo Section)
+        const chaptersList = document.getElementById('chapters-list');
+        const previewImg = document.getElementById('chapter-preview-img');
+        const chapterBadge = document.getElementById('chapter-badge');
+        const chapterTitle = document.getElementById('chapter-title');
+        const chapterPeriod = document.getElementById('chapter-period');
+        const chapterDesc = document.getElementById('chapter-desc');
+        const chapterThumbs = document.getElementById('chapter-thumbs');
+
+        function renderChapters() {
+            chaptersList.innerHTML = '';
+            ARTWORKS.forEach((art, index) => {
+                const item = document.createElement('div');
+                item.className = `chapter-item ${index === 0 ? 'active' : ''}`;
+                item.innerHTML = `
+                    <div class="font-display font-bold text-white text-base">${art.title}</div>
+                    <div class="font-mono text-xs text-zinc-400">${art.period} • ${art.catLabel}</div>
+                `;
+
+                item.addEventListener('click', () => {
+                    document.querySelectorAll('.chapter-item').forEach(el => el.classList.remove('active'));
+                    item.classList.add('active');
+
+                    previewImg.src = art.src;
+                    chapterBadge.textContent = art.catLabel;
+                    chapterTitle.textContent = art.title;
+                    chapterPeriod.textContent = `${art.period} • ${art.medium}`;
+                    chapterDesc.textContent = art.desc;
+                });
+
+                chaptersList.appendChild(item);
+            });
+
+            // Populate thumbs
+            chapterThumbs.innerHTML = '';
+            ARTWORKS.forEach((art) => {
+                const img = document.createElement('img');
+                img.src = art.src;
+                img.className = 'w-16 h-16 object-cover border border-zinc-700 cursor-pointer hover:border-danger transition-colors';
+                img.addEventListener('click', () => {
+                    previewImg.src = art.src;
+                    chapterTitle.textContent = art.title;
+                });
+                chapterThumbs.appendChild(img);
+            });
+        }
+
+        // Render Gallery Grid
+        const galleryGrid = document.getElementById('gallery-grid');
+
+        function renderGallery(filter = 'all') {
+            galleryGrid.innerHTML = '';
+            const filtered = filter === 'all' ? ARTWORKS : ARTWORKS.filter(a => a.category === filter);
+
+            filtered.forEach(art => {
+                const col = document.createElement('div');
+                col.className = 'col-md-6 col-lg-4';
+                col.innerHTML = `
+                    <div class="work-card p-3 h-100 d-flex flex-column justify-content-between cursor-pointer" onclick="openArtModal('${art.id}')">
+                        <div class="aspect-[3/4] bg-black overflow-hidden mb-3 d-flex align-items-center justify-center">
+                            <img src="${art.src}" alt="${art.title}" class="w-100 h-100 object-contain hover:scale-105 transition-transform duration-500" loading="lazy">
+                        </div>
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                <h4 class="font-display font-bold text-white text-lg mb-0">${art.title}</h4>
+                                <span class="badge bg-zinc-800 text-zinc-300 font-mono text-[10px] uppercase border border-zinc-700">${art.category}</span>
+                            </div>
+                            <p class="font-mono text-xs text-zinc-400 mb-0">${art.period}</p>
+                        </div>
+                    </div>
+                `;
+                galleryGrid.appendChild(col);
+            });
+        }
+
+        // Gallery Filters
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'btn-outline-light');
+                    b.classList.add('btn-outline-secondary');
+                });
+                btn.classList.add('active', 'btn-outline-light');
+                btn.classList.remove('btn-outline-secondary');
+                renderGallery(btn.getAttribute('data-filter'));
+            });
+        });
+
+        // Lightbox Modal
+        const artModal = new bootstrap.Modal(document.getElementById('artModal'));
+        function openArtModal(id) {
+            const art = ARTWORKS.find(a => a.id === id);
+            if(art) {
+                document.getElementById('modalImg').src = art.src;
+                document.getElementById('modalTitle').textContent = art.title;
+                document.getElementById('modalCategory').textContent = art.catLabel;
+                document.getElementById('modalPeriod').textContent = art.period;
+                document.getElementById('modalMedium').textContent = art.medium;
+                document.getElementById('modalDesc').textContent = art.desc;
+                artModal.show();
+            }
+        }
+
+        // Anti-Spam CAPTCHA Puzzle Logic
+        const btnPrepareSend = document.getElementById('btnPrepareSend');
+        const captchaBox = document.getElementById('captchaBox');
+        const contactForm = document.getElementById('contactForm');
+        const captchaImg = document.getElementById('captchaImg');
+        const captchaPiece = document.getElementById('captchaPiece');
+        const captchaSlider = document.getElementById('captchaSlider');
+        const captchaResult = document.getElementById('captchaResult');
+
+        const holeX = 200;
+        const holeY = 50;
+
+        btnPrepareSend.addEventListener('click', () => {
+            if(contactForm.checkValidity()) {
+                captchaBox.classList.remove('d-none');
+                initCaptcha();
+            } else {
+                contactForm.reportValidity();
+            }
+        });
+
+        function initCaptcha() {
+            const rect = captchaImg.getBoundingClientRect();
+            captchaPiece.style.backgroundImage = `url(${captchaImg.src})`;
+            captchaPiece.style.backgroundSize = `${rect.width}px ${rect.height}px`;
+            captchaPiece.style.backgroundPosition = `-${holeX}px -${holeY}px`;
+        }
+
+        captchaSlider.addEventListener('input', () => {
+            captchaPiece.style.left = `${captchaSlider.value}px`;
+        });
+
+        captchaSlider.addEventListener('change', () => {
+            const diff = Math.abs(captchaSlider.value - holeX);
+            if (diff < 12) {
+                captchaResult.innerHTML = `<span class="text-success font-bold">✔ Ověření úspěšné! Zpráva odeslána.</span>`;
+                captchaPiece.style.borderColor = '#22c55e';
+                setTimeout(() => {
+                    contactForm.reset();
+                    captchaBox.classList.add('d-none');
+                    captchaSlider.value = 0;
+                    captchaPiece.style.left = '0px';
+                    captchaResult.textContent = 'Přetáhněte puzzle...';
+                }, 2000);
+            } else {
+                captchaResult.innerHTML = `<span class="text-danger">✖ Zkuste to znovu.</span>`;
+                captchaSlider.value = 0;
+                captchaPiece.style.left = '0px';
+            }
+        });
+
+        // Geometric Cursor Particles Effect
+        const particleShapes = ["circle", "square", "line"];
+        document.addEventListener("click", (e) => {
+            for (let i = 0; i < 4; i++) {
+                createParticle(e.clientX, e.clientY);
+            }
+        });
+
+        function createParticle(x, y) {
+            const el = document.createElement("div");
+            const type = particleShapes[Math.floor(Math.random() * particleShapes.length)];
+            el.className = `shape-particle ${type}`;
+
+            const size = 15 + Math.random() * 45;
+            el.style.width = `${size}px`;
+            el.style.height = type === "line" ? "1px" : `${size}px`;
+
+            if(type === "circle") el.style.borderRadius = "50%";
+            el.style.border = "1px solid rgba(229, 57, 53, 0.6)";
+
+            const offsetX = (Math.random() - 0.5) * 120;
+            const offsetY = (Math.random() - 0.5) * 120;
+
+            el.style.left = `${x + offsetX}px`;
+            el.style.top = `${y + offsetY}px`;
+
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 2500);
+        }
+
+        // Initialize Lucide Icons & Page Components
+        window.addEventListener('load', () => {
+            lucide.createIcons();
+            renderChapters();
+            renderGallery('all');
+        });
+    </script>
+</body>
+</html>

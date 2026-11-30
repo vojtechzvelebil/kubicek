@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+  <title>Horizontal Scroll Demo</title>
+  <!--BOOTSTRAP 5-->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!--end of BOOTSTRAP-->
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"integrity="sha256-H+K7U5CnXl1h5ywQfKtSj8PCmoN9aaq30gDh27Xc0jk="crossorigin="anonymous"></script><!-- Jquery -->
+
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Saira+Stencil:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+<style>
+
+
+/* @import url('https://fonts.googleapis.com/css2?family=Saira+Stencil:ital,wght@0,100..900;1,100..900&display=swap'); */
+
+
+html {
+  cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj4KICA8Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0ibGlnaHRncmV5IiAvPjwvc3ZnPg==") 16 16, auto;
+
+}
+
+*{
+  /* font-family: "Saira Stencil"; */
+  font-family: "Roboto", sans-serif;
+}
+
+
+
+
+
+/* Cursor */
+#cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  background: black;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: width 0.1s linear, height 0.1s linear;
+  will-change: width, height, transform;
+}
+
+
+
+/*scroller - not working for Firefox */
+/*  */
+/* width */
+::-webkit-scrollbar {
+    width: 12px;
+    height: 2% !important;
+  }
+
+  /* Track */
+  ::-webkit-scrollbar-track {
+    background: transparent;
+    border: grey 1px solid;
+
+  }
+
+  /* Handle height can be increased but not decrased byond defalut... piece of shit! */
+  ::-webkit-scrollbar-thumb {
+    background: transparent;
+    border: grey 1px solid;
+    /* box-shadow: 3px 2px 1px 2px white; */
+
+  }
+
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background: white;
+  }
+/*end of scroller*/
+
+
+/*FIREFOX VERSION*/
+/* Firefox only has 2 properties - This is  */
+/* Firefox only */
+@supports (-moz-appearance: none) {
+  * {
+    scrollbar-width: thin; /*Think removes the default arrows at the top and bottom of the scroller  */
+    scrollbar-color: lightgrey transparent;
+  }
+}
+
+
+  body{
+    background-color: lightgrey;
+    overflow-x: hidden;
+  }
+  .m_2vh{
+    margin: 0vh;
+    position:relative;
+  }
+  .menu_sidebar{
+    height: 100vh;
+    width: 400px;
+    overflow-y: scroll;
+  }
+  .bg-dark{
+    background-color: grey !important;
+  }
+  .custom_shadow{
+    box-shadow: 5px 6px 10px 11px grey;
+  }
+  .painting{
+    cursor: pointer;
+    background-image: url("kubicek_img.jpg");
+    background-size: cover;
+    height: 94vh;
+    width: auto;
+    border: 20px solid white;
+    margin: 2vh 0vh;
+  }
+
+  .big_label{
+    height: 80vh;
+    margin: 8vh 80px ;
+    width: 300px;
+  }
+
+  .painting_label{
+    height: 100px;
+    width: 220px;
+  }
+
+  .painting_label2{
+    background-color: grey;
+    margin-bottom: 200px;
+    height: 400px;
+    width: 220px;
+  }
+
+  .pokus_div{
+    height: 50px;
+    width: 120px;
+  }
+
+
+
+
+
+  .arrow-left, .arrow-right {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    margin: 10px 70px;
+  }
+
+  /* Shared styles for pseudo-elements */
+  .arrow-left::before,
+  .arrow-left::after,
+  .arrow-right::before,
+  .arrow-right::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 72px;
+    height: 1px;
+    background: grey;
+    transform-origin: left center;
+  }
+
+  /* Left arrow */
+  .arrow-left::before { top: 50%; transform: rotate(140deg); }
+  .arrow-left::after  { top: 50%; transform: rotate(-140deg); }
+
+  /* Right arrow */
+  .arrow-right::before { top: 50%; transform: rotate(-40deg); }
+  .arrow-right::after  { top: 50%; transform: rotate(40deg); }
+
+</style>
+</head>
+<body>
+  <div class="m_2vh">
+  <div class="d-flex">
+    <div class="menu_sidebar bg-secondary" >
+      <div class="head_title text-dark p-4">
+        <!-- <img class="custom_shadow" style="border: 1px black solid" src="jk2.jpg" alt=""> -->
+        <h2 class="display-3">Jan Kubíček</h2>
+        <p class="lead">Konstruktivistický malíř (1923-2017) </p>
+        <br>
+        <h5 class="display-5 text-capitalize">profil</h5>
+        <h5 class="display-5 text-capitalize">aktuality</h5>
+        <h5 class="display-5 text-capitalize text-decoration-underline text-dark">dílo</h5>
+        <ul>
+          <li class="fs-4">Počátky</li>
+          <li class="fs-4">Od písma ke znaku</li>
+          <li class="fs-4">Konstruktivismus</li>
+          <li class="fs-4">Řád a náhoda</li>
+          <li class="fs-4">Forma - akce</li>
+          <li class="fs-4">Dislokace, dimenze, přeskupování</li>
+          <li class="fs-4 text-dark fw-bold text-decoration-underline">Pozdní dílo</li>
+          <li class="fs-4">Zastoupení ve sbírkách</li>
+        </ul>
+        <h5 class="display-5 text-capitalize">výstavy</h5>
+        <h5 class="display-5 text-capitalize">další tvorba</h5>
+        <h5 class="display-5 text-capitalize">literatura</h5>
+        <h5 class="display-5 text-capitalize">odkazy</h5>
+        <h5 class="display-5 text-capitalize">citace z textů</h5>
+        <h5 class="display-5 text-capitalize">kontakt</h5>
+        <!-- <div class="bottom-0 pokus_div m-0 position-absolute bg-danger"></div> -->
+      </div>
+    </div>
+
+
+
+
+    <!--* Painting -->
+    <div class="big_label custom_shadow p-5 bg-light" style=";">
+      <h5 class="fs-3 text-dark fw-light " style='color: grey'>Pozdní dílo</h5>
+      <p class="fs-6 fw-light text-muted">
+        V roce 2000 poničila Janu Kubíčkovi ateliér povodeň a trvalo téměř dva roky, než se do něho mohl vrátit. Omezené podmínky u něho v bytě ho v té době přiměly věnovat se více technikám, které nevyžadovaly takový prostor, jako jeho předchozí cykly rozměrných pláten.
+      <br>
+      <br>Začal především hodně kreslit. Což bylo přirozené, protože kresbě se souběžně s jinou tvorbou věnoval celý život. Právě s její pomocí rozvíjel jednotlivé etapy své tvorby, ověřoval si nové principy a vytvářel i plnohodnotné pandány k obrazům se stejnou myšlenkou.
+      <br>
+      </p>
+    </div>
+    <div class="painting bg-light custom_shadow position-relative">
+
+      <img src="kubicek_img.jpg" alt="">
+
+
+      <!--* Label -->
+      <div class="p-3 position-absolute bottom-0 bg-light end-0 text-secondary custom_shadow" style="; margin-right: -220px; width: 140px; height: 90px; margin-bottom: 380px;">
+        Grafika A, 2007
+      </div>
+    </div>
+    <!--* Painting - END -->
+
+
+    <!--* Arrows -->
+    <div style="position: absolute; right: 0px; margin-right: -100px; margin-top: 46vh;">
+      <div>
+        <div class="arrow-left"></div>
+      </div>
+    </div>
+
+  </div>
+
+
+
+
+
+  <!-- <div class="position-absolute custom_shadow bg-light bottom-0 end-0 painting_label"></div> -->
+
+
+
+</div>
+
+
+
+
+
+
+
+<script>
+const cursor = document.getElementById('cursor');
+
+let lastX = 0;
+let lastY = 0;
+let speed = 0;
+let width = 5;
+let height = 5;
+const maxSize = 20; // maximum size
+let lastMoveTime = Date.now();
+
+document.addEventListener('mousemove', e => {
+  const dx = e.clientX - lastX;
+  const dy = e.clientY - lastY;
+  const dist = Math.sqrt(dx*dx + dy*dy);
+
+  speed = dist * 2; // speed based on movement distance
+
+  // grow cursor proportionally to speed
+  width = Math.min(maxSize, Math.max(5, speed));
+  height = width;
+
+  cursor.style.width = width + 'px';
+  cursor.style.height = height + 'px';
+
+  // move cursor
+  cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+
+  lastX = e.clientX;
+  lastY = e.clientY;
+  lastMoveTime = Date.now();
+});
+
+// Shrink when idle
+function shrinkLoop() {
+  const now = Date.now();
+  const idleTime = now - lastMoveTime;
+
+  if (idleTime > 1000) { // start shrinking after 1sec idle
+    // shrink faster when bigger, slower when smaller
+    const shrinkAmount = Math.max(0.2, width * 0.05);
+    width = Math.max(5, width - shrinkAmount);
+    height = width;
+
+    cursor.style.width = width + 'px';
+    cursor.style.height = height + 'px';
+  }
+
+  requestAnimationFrame(shrinkLoop);
+}
+
+shrinkLoop();
+</script>
+
+
+</body>
+</html>

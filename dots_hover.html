@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Constructivist Dot Grid</title>
+
+<style>
+body {
+    margin: 0;
+    background: #111;
+    font-family: Helvetica, Arial, sans-serif;
+    color: white;
+
+    height: 100vh;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* HEADER */
+.header {
+    height: 20vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3vw;
+    letter-spacing: 0.15em;
+    width: 100%;
+}
+
+/* GRID WRAPPER */
+.grid-wrapper {
+    width: min(81vmin, 810px);
+    height: min(81vmin, 810px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(36, 1fr);
+    grid-template-rows: repeat(32, 1fr);
+    width: 100%;
+    height: 100%;
+}
+
+/* CELL */
+.cell {
+    position: relative;
+    transition: opacity 0.2s;
+}
+
+/* DOT */
+.cell::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #aaa;
+    border-radius: 0%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* DIM NON-HOVERED */
+.grid.dim .cell {
+    opacity: 0.15;
+}
+
+/* IMPORTANT FIX: active cells NOT dimmed */
+.grid.dim .cell.active {
+  opacity: 1;
+}
+
+.active::after{
+  width: 5px;
+  height: 5px;
+
+}
+
+/* ACTIVE DOT = FORCE WHITE */
+.cell.active::after {
+    background: #fff !important;
+}
+
+/* PANELS */
+#panelLeft,
+#panelRight {
+  position: fixed;
+  height: 80vh;
+  margin-top: 20vh;
+  top: 0;
+  color: white;
+  padding: 12px;
+  background-color: #111;
+  width: 260px;
+  opacity: 0;
+  transition: opacity 2s ease;
+  pointer-events: none;
+}
+
+#panelLeft {
+    left: 30px;
+}
+
+#panelRight {
+    right: 30px;
+    text-align: right;
+}
+
+.panel-title {
+    font-size: 20px;
+    margin-bottom: 10px;
+    letter-spacing: 0.08em;
+}
+
+.panel-text {
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0.8;
+}
+
+.panel-number {
+    font-size: 26px;
+}
+
+.show {
+    opacity: 1 !important;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">JAN KUBÍČEK</div>
+
+<div id="panelLeft">
+    <div class="panel-title" id="pTitle"></div>
+    <div class="panel-text" id="pText"></div>
+</div>
+
+<div id="panelRight">
+    <div class="panel-number" id="pNum"></div>
+</div>
+
+<div class="grid-wrapper">
+    <div class="grid" id="grid"></div>
+</div>
+
+<script>
+const cols = 36;
+const rows = 32;
+
+const shapes = [
+    { id: 0, x: 8,  y: 8,  title: "A", text: "Text A", works: 12 },
+    { id: 1, x: 25, y: 6,  title: "B", text: "Text B", works: 7 },
+    { id: 2, x: 30, y: 10, title: "C", text: "Text C", works: 19 },
+    { id: 3, x: 12, y: 24, title: "D", text: "Text D", works: 5 },
+    { id: 4, x: 20, y: 26, title: "E", text: "Text E", works: 14 },
+    { id: 5, x: 33, y: 3,  title: "F", text: "Text F", works: 9 }
+];
+
+function dist(a,b,x,y){
+    return Math.hypot(x-a,y-b)
+        + Math.sin(x*0.4)
+        + Math.cos(y*0.4);
+}
+
+const grid = document.getElementById("grid");
+
+const panelLeft = document.getElementById("panelLeft");
+const panelRight = document.getElementById("panelRight");
+const pTitle = document.getElementById("pTitle");
+const pText = document.getElementById("pText");
+const pNum = document.getElementById("pNum");
+
+let map = Array.from({length:rows},()=>Array(cols).fill(0));
+let cells = [];
+let current = null;
+
+for(let y=0;y<rows;y++){
+    for(let x=0;x<cols;x++){
+
+        let best=0,bestD=1e9;
+
+        shapes.forEach(s=>{
+            let d=dist(s.x,s.y,x,y);
+            if(d<bestD){bestD=d;best=s.id;}
+        });
+
+        map[y][x]=best;
+
+        const cell=document.createElement("div");
+        cell.className="cell";
+        grid.appendChild(cell);
+        cells.push(cell);
+    }
+}
+
+grid.addEventListener("mouseover",(e)=>{
+    if(!e.target.classList.contains("cell")) return;
+
+    const idx = cells.indexOf(e.target);
+    const x = idx % cols;
+    const y = Math.floor(idx / cols);
+    const shapeId = map[y][x];
+
+    if(shapeId === current) return;
+    current = shapeId;
+
+    const s = shapes.find(sh => sh.id === shapeId);
+
+    pTitle.textContent = s.title;
+    pText.textContent = s.text;
+    pNum.textContent = "Works: " + s.works;
+
+    panelLeft.classList.add("show");
+    panelRight.classList.add("show");
+
+    grid.classList.add("dim");
+
+    cells.forEach((c,i)=>{
+        const cx = i % cols;
+        const cy = Math.floor(i / cols);
+
+        c.classList.toggle("active", map[cy][cx] === shapeId);
+    });
+});
+
+grid.addEventListener("mouseleave",()=>{
+    grid.classList.remove("dim");
+    cells.forEach(c=>c.classList.remove("active"));
+    current = null;
+
+    panelLeft.classList.remove("show");
+    panelRight.classList.remove("show");
+});
+</script>
+
+</body>
+</html>

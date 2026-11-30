@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Image Loader Animation</title>
+
+  <style>
+    body {
+      padding: 40px;
+      background: #f5f5f5;
+    }
+
+
+
+    .img-wrapper {
+      position: relative;
+      display: inline-block;
+      overflow: hidden;
+      margin: 20px;
+    }
+
+    /* Red overlay */
+    .img-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: red;
+      transform: translateX(0);
+      transition: transform 0.6s ease;
+      z-index: 2;
+    }
+
+    /* Image initial state */
+    .img-wrapper img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Loaded state */
+    .img-wrapper.loaded::before {
+      transform: translateX(100%);
+    }
+
+    .img-wrapper.loaded img {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <p>Image Loading Animation Demo (colors could be attuned to different individual paintings or painting series)</p>
+
+  <div class="img-wrapper">
+    <img style="width: 20vw; height: auto" src="z2.jpg">
+  </div>
+
+  <div class="img-wrapper">
+    <img style="width: 20vw; height: auto" src="z3.jpg">
+  </div>
+
+  <div class="img-wrapper">
+    <img style="width: 20vw; height: auto" src="z4.jpg">
+  </div>
+
+  <script>
+    document.querySelectorAll('.img-wrapper img').forEach(img => {
+      // img.complete is true when an image finished loading (
+      if (img.complete) {
+        triggerLoad(img);
+      } else {
+        img.addEventListener('load', () => triggerLoad(img));
+      }
+
+      function triggerLoad(image) {
+        const wrapper = image.parentElement;
+
+        setTimeout(() => {
+          wrapper.classList.add('loaded');
+        }, 250); // 1.5s delay
+      }
+    });
+  </script>
+
+</body>
+</html>

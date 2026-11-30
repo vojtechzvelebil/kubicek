@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>title</title>
+    <link rel="shortcut icon" type="image/x-icon" href="img/favicon.png"> <!-- Favicon -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+
+    <!--SEO-->
+      <meta name="author" content="">
+      <meta name="description" content="">
+      <meta name="keywords" content="">
+    <!--end -->
+
+    <script src="https://kit.fontawesome.com/65a5635b7a.js" crossorigin="anonymous"></script><!--FONT-AWESOME - ICONS-->
+
+    <!--BOOTSTRAP 5-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!--end of BOOTSTRAP-->
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"integrity="sha256-H+K7U5CnXl1h5ywQfKtSj8PCmoN9aaq30gDh27Xc0jk="crossorigin="anonymous"></script><!-- Jquery -->
+    <link rel="stylesheet" type="text/css" href="style.css"><!--CUSTOM CSS-->
+
+    <style>
+
+/*------------------------------------------- General */
+body {
+  margin: 0;
+  background: black;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+}
+.font_typewriter{
+  font-family: 'Special Elite', system-ui;
+  letter-spacing: 1.8px;
+}
+html {
+  cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj4KICA8Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iZ3JleSIgLz4KPC9zdmc+")16 16, auto;
+}
+::selection {
+  background: rgba(255, 0, 0, 0.8);
+  color: black;
+}
+::-moz-selection {
+  background: rgba(255, 0, 0, 0.8);
+  color: black;
+}
+
+
+
+/*------------------------------------------- Scroller bar */
+.scroll-left {
+  direction: rtl;
+  overflow-y: scroll;
+}
+
+.scroll-left > * {
+  direction: ltr;
+}
+::-webkit-scrollbar {
+  width: 12px;
+  height: 2% !important;
+}
+/* Track */
+::-webkit-scrollbar-track {
+  margin-top: 0px !important;
+  border-right: 1px solid white;
+}
+/* Handle height can be increased but not decrased byond defalut... piece of shit! */
+::-webkit-scrollbar-thumb {
+  background: lightgrey;
+  /* box-shadow: 3px 2px 1px 2px white; */
+}
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: white;
+  border: 1px solid black;
+}
+/*end of scroller*/
+
+
+
+
+
+
+.panel {
+  /* Flex property: 1. value:  how much the item can grow; 2. value:  how much it can shrink; 3. value:  Its starting size before flexing;*/
+  flex: 0 0 55px;
+  transition: flex 0.4s ease;
+}
+
+.panel.active {
+  flex: 1;
+}
+
+.initial_opacity_anim{
+  opacity: 0;
+  animation: fadeIn 1.5s ease-in 6s forwards;
+}
+.panel-title {
+
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.panel-content {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.overflow_scroll_auto{
+  overflow: auto;
+}
+.panel.active .panel-content {
+  opacity: 1;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.acord_border_line_rightside{
+  width: 0.5px;
+  background-color: white;
+  height: 0px;
+  position: absolute;
+  right:0;
+  top:0;
+  animation: draw_border_line 2.5s ease-out 5s forwards
+}
+
+.acord_border_line{
+  width: 0.5px;
+  background-color: white;
+  height: 0px;
+  position: absolute;
+  animation: draw_border_line 2.5s ease-out 5s forwards
+}
+@keyframes draw_border_line{
+  to{
+    height: 100%;
+  }
+}
+
+
+/* Big menu */
+.mb_closed_menu{
+  margin-bottom: -18px !important;
+}
+.mb_open_menu{
+  margin-bottom: 0px !important;
+}
+.menu_elem {
+  width: 12px;
+  height: 14px;
+  margin-bottom: -10px;
+  transform: rotate(-45deg);
+  background-color: transparent;
+  box-sizing: content-box !important;
+}
+.menu_elem1 {
+  border-left: 18px solid rgb(55, 55, 55);
+  border-bottom: 18px solid rgb(55, 55, 55);
+}
+.menu_elem2 {
+  border-left: 18px solid rgb(104, 104, 104);
+  border-bottom: 18px solid rgb(104, 104, 104);
+}
+.menu_elem3 {
+  border-left: 18px solid rgb(195, 195, 195);
+  border-bottom: 18px solid rgb(195, 195, 195);
+}
+.menu_js::after {
+  content: '';
+  position: absolute;
+  inset: -55px;   /* expands clickable area outward */
+}
+.big_menu_parent{
+  margin: 3px 12px;
+  background-color: transparent;
+}
+
+
+
+.move_off_view{
+  margin-left: -2px;
+}
+.intro {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.slideshow {
+  position: absolute;
+  inset: 0;
+}
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* It makes the image fill its container while preserving aspect ratio, cropping parts that don’t fit the box. */
+  opacity: 0;
+  transition: opacity 0.05s ease-in-out;
+  transform: scale(1.1);
+}
+.slide.active {
+  opacity: 1;
+}
+/* fade out slideshow at end */
+.intro.done .slideshow {
+  opacity: 0;
+  transition: opacity 0.01s ease;
+}
+
+/* final revealed state */
+.stage.done {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0px);
+  letter-spacing: 2px;
+}
+
+
+/* .hidden{
+  display: none;
+} */
+
+.done{
+  display:none;
+}
+.landing_title_fade_in {
+  opacity: 0;
+  animation: fadeIn 3.5s ease-in 0.5s forwards;
+}
+.landing_title_fade_in1s_delay{
+  opacity: 0;
+  animation: fadeIn 3.5s ease-in 3s forwards;
+}
+
+.landing_title_fade_in2s_delay{
+  opacity: 0;
+  animation: fadeIn 3.5s ease-in 5s forwards;
+}
+
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+
+
+
+
+/* Cursor Effects ------------------------------------------------------ */
+
+.shape {
+    position: absolute;
+    opacity: 0.85;
+    pointer-events: none;
+    animation: fadeOut 4s forwards;
+    transform-origin: center;
+  }
+
+  @keyframes fadeOut {
+    0% { opacity: 0.9; }
+    100% { opacity: 0; }
+  }
+
+  .circle {
+    border-radius: 50%;
+    background: transparent;
+  }
+
+  .square {
+    background: transparent;
+  }
+
+  .arc {
+    border-radius: 50%;
+    border-right-color: transparent !important;
+    border-bottom-color: transparent !important;
+  }
+
+  .line {
+    height: 1px;
+    background: rgba(200,200,200,0.2);
+    border: none;
+  }
+
+
+
+
+
+
+  /* Kontakt ------------------------------------------------------------------------------ */
+  .captcha-container {
+    position: relative;
+    width: 300px;
+    user-select: none;
+  }
+
+  .captcha-image {
+    width: 100%;
+    display: block;
+  }
+
+  .hole {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    top: 80px;
+    left: 180px;
+    background: pink;
+    border: 1px dashed red;
+  }
+
+  .piece {
+    position: absolute;
+    width: 51px;
+    height: 51px;
+    top: 80px;
+    left: 0;
+    cursor: grab;
+    border: 1px solid red;
+  }
+  .slider {
+    margin-top: 15px;
+    width: 100%;
+  }
+
+  .success_green_border {
+    border: 1px green solid;
+  }
+
+
+  /* Kontakt form --------------------------------------------------------- */
+  textarea.contact_form {
+    outline: none;
+    border: 2px solid white;
+    color: white;
+    padding: 10px;
+    resize:none;
+    width: 400px;
+    display: block;
+    box-sizing: border-box;
+    aspect-ratio: 1/1;
+    background-color: transparent;
+    outline: 1px solid white; outline-offset: 10px;
+  }
+  #myTextarea{
+    min-height: 100px;
+    max-height: 400px;
+    overflow: hidden;
+    padding-bottom: 45px;
+  }
+  .envelope {
+    position: relative;
+    width: 120px;
+    height: 80px;
+    background: white;
+    border: 1px solid white;
+  }
+  /* top triangle flap */
+  .envelope::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 60px solid transparent;
+    border-right: 60px solid transparent;
+    border-top: 40px solid lightgrey;
+  }
+
+  .dilo_category:hover{
+    transform: scale(1.2);  transform-origin:left
+  }
+
+
+
+  .img_galerie{
+    max-height: 400px;
+    width: auto;
+  }
+
+
+
+.horizontal_border_anim{
+  height: 55px;
+  width: 0px;
+  border-bottom: 1px solid white;
+  animation: draw_border_line_horizontal 1.5s ease-out forwards
+}
+
+
+@keyframes draw_border_line_horizontal {
+  to{
+    width: 100%;
+  }
+
+}
+
+.profile_img_elem{
+  width: 100%;
+  filter: grayscale(100%);
+}
+
+
+
+.profile_columns_border{
+  width: 1px;
+  background: white;
+  height: 0%;
+  border: none;
+  animation: columns_border_anim 3s ease-in forwards 1s;
+}
+
+@keyframes columns_border_anim{
+  to{
+    height: 100%;
+  }
+}
+
+
+.bg-grey{
+  background: grey;
+}
+.bg-lightgrey{
+  background: lightgrey;
+}
+
+
+.dilo_img_item {
+  filter: grayscale(100%) brightness(0.9);
+  transition: filter 1s ease, transform 0.6s ease;
+  height: 90%;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  width: 100px;
+}
+
+.dilo_img_item:hover {
+  height: 100%;
+  width: 90%;
+  filter: grayscale(0%) brightness(1);
+  /* transform: scale(1.02); */
+}
+
+
+    </style>
+  </head>
+<body class="m-0 vh-100 bg-black">
+<!--
+<div class="intro">
+  <div class="slideshow">
+    <img src="x1.jpg" class="slide active">
+    <img src="x2.jpg" class="slide">
+    <img src="x3.jpg" class="slide">
+    <img src="x4.jpg" class="slide">
+    <img src="z1.jpg" class="slide">
+    <img src="z2.jpg" class="slide">
+    <img src="z3.jpg" class="slide">
+    <img src="z4.jpg" class="slide">
+    <img src="y1.jpg" class="slide">
+    <img src="y5.jpg" class="slide">
+    <img src="y6.jpg" class="slide">
+    <img src="y7.jpg" class="slide">
+    <img src="y8.jpg" class="slide">
+    <img src="y9.jpg" class="slide">
+    <img src="y10.jpg" class="slide">
+    <img src="y11.jpg" class="slide">
+    <img src="y12.jpg" class="slide">
+    <img src="y13.jpg" class="slide">
+    <img src="kubicek_img.jpg" class="slide" alt="">
+    <img src="kubicek_img2.jpg" class="slide" alt="">
+    <img src="kubicek_img3.jpg" class="slide" alt="">
+    <img src="kubicek_img4.jpg" class="slide" alt="">
+  </div>
+</div> -->
+
+
+<div class="landing_page h-100 position-relative landing_title_fade_in">
+<div class="accordion-vertical d-flex w-100 h-100">
+
+<!--
+  <div class="panel overflow-hidden position-relative text-white ">
+    <div class="acord_border_line move_off_view"></div>
+      <div class="panel-title initial_opacity_anim" style="left: 0 !important">
+
+        <div class="position-absolute big_menu_parent">
+          <div class="mb_closed_menu menu_elem menu_elem1"></div>
+          <div class="mb_closed_menu menu_elem menu_elem2"></div>
+          <div class="mb_closed_menu menu_elem menu_elem3"></div>
+        </div>
+      </div>
+    <div class="acord_border_line_rightside"></div>
+
+    <div class="panel-content p-5">
+      <div class="border-bottom border-light py-1 position-absolute"><h3>Nastavení</h3></div>
+      <div class="h-100 d-flex justify-content-center align-items-center ">
+        <div class="container">
+          <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quisquam, reiciendis libero! Sequi numquam soluta accusantium rerum officia veniam inventore corrupti laboriosam praesentium veritatis ullam nam, eaque ducimus ratione recusandae quae iure pariatur non reprehenderit. Aliquid soluta, illo, atque eveniet ipsam necessitatibus maiores doloribus error saepe ducimus optio quos corporis nisi, maxime sint eaque placeat odit! Debitis, harum cupiditate? Dicta aperiam id accusamus officiis obcaecati animi, similique molestias. Iste eaque, ipsam aut laboriosam fugit mollitia qui tempora eum, earum molestias, voluptatibus asperiores. Earum, veniam, numquam doloribus minus illo deleniti enim maxime nesciunt libero similique perferendis mollitia labore tempore adipisci hic sapiente.</p>
+        </div>
+      </div>
+    </div>
+  </div> -->
+
+
+  <div class="panel overflow-hidden position-relative bg-black text-white active">
+    <div class="acord_border_line move_off_view"></div>
+    <div class="panel-title hidden initial_opacity_anim ">
+      <div class="position-absolute big_menu_parent" style="margin-left: -15px !important">
+        <div class="mb_closed_menu menu_elem menu_elem1"></div>
+        <div class="mb_closed_menu menu_elem menu_elem2"></div>
+        <div class="mb_closed_menu menu_elem menu_elem3"></div>
+      </div>
+      <!--<div style="padding-top:85px">
+        <span class="py-2 d-block">J</span>
+        <span class="py-2 d-block">K</span>
+         <span class="py-2 d-block">J</span>
+        <span class="py-2 d-block">A</span>
+        <span class="py-2 d-block">N</span>
+        <span class="py-2 d-block"></span>
+        <span class="py-2 d-block">K</span>
+        <span class="py-2 d-block">U</span>
+        <span class="py-2 d-block">B</span>
+        <span class="py-2 d-block">Í</span>
+        <span class="py-2 d-block">Č</span>
+        <span class="py-2 d-block">E</span>
+        <span class="py-2 d-block">K</span>
+      </div>
+      -->
+    </div>
+    <div class="panel-content h-100">
+      <div class="position-absolute top-0 start-0 text-secondary m-2">
+        <div class="position-absolute big_menu_parent">
+          <div class="mb_closed_menu menu_elem menu_elem1"></div>
+          <div class="mb_closed_menu menu_elem menu_elem2"></div>
+          <div class="mb_closed_menu menu_elem menu_elem3"></div>
+        </div>
+      </div>
+
+      <div class="position-absolute bottom-0 start-0 text-secondary m-2">
+        <div class="d-flex align-items-center">
+          <div class="mx-2 text-secondary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor" class="bi bi-gear-wide" viewBox="0 0 16 16">
+              <path d="M8.932.727c-.243-.97-1.62-.97-1.864 0l-.071.286a.96.96 0 0 1-1.622.434l-.205-.211c-.695-.719-1.888-.03-1.613.931l.08.284a.96.96 0 0 1-1.186 1.187l-.284-.081c-.96-.275-1.65.918-.931 1.613l.211.205a.96.96 0 0 1-.434 1.622l-.286.071c-.97.243-.97 1.62 0 1.864l.286.071a.96.96 0 0 1 .434 1.622l-.211.205c-.719.695-.03 1.888.931 1.613l.284-.08a.96.96 0 0 1 1.187 1.187l-.081.283c-.275.96.918 1.65 1.613.931l.205-.211a.96.96 0 0 1 1.622.434l.071.286c.243.97 1.62.97 1.864 0l.071-.286a.96.96 0 0 1 1.622-.434l.205.211c.695.719 1.888.03 1.613-.931l-.08-.284a.96.96 0 0 1 1.187-1.187l.283.081c.96.275 1.65-.918.931-1.613l-.211-.205a.96.96 0 0 1 .434-1.622l.286-.071c.97-.243.97-1.62 0-1.864l-.286-.071a.96.96 0 0 1-.434-1.622l.211-.205c.719-.695.03-1.888-.931-1.613l-.284.08a.96.96 0 0 1-1.187-1.186l.081-.284c.275-.96-.918-1.65-1.613-.931l-.205.211a.96.96 0 0 1-1.622-.434zM8 12.997a4.998 4.998 0 1 1 0-9.995 4.998 4.998 0 0 1 0 9.996z"/>
+            </svg>
+          </div>
+          <div class="mx-2 text-secondary">
+            Copyright © Kubíček 2026
+          </div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-center align-items-center h-100">
+        <div class="text-light">
+          <h1 class="display-1">Jan Kubíček</h1>
+          <p class="lead landing_title_fade_in1s_delay">Přední představitel českého konstruktivismu</p>
+          <p class="landing_title_fade_in2s_delay">1927-2013</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel overflow-hidden position-relative bg-black text-white ">
+    <div class="acord_border_line"></div>
+    <div class="panel-title initial_opacity_anim">
+      <span class="py-2 d-block">P</span>
+      <span class="py-2 d-block">R</span>
+      <span class="py-2 d-block">O</span>
+      <span class="py-2 d-block">F</span>
+      <span class="py-2 d-block">I</span>
+      <span class="py-2 d-block">L</span>
+    </div>
+
+
+
+
+    <div class="panel-content profil_panel h-100" style="padding: 3vw;">
+      <!-- <div class="border-bottom border-light py-1 position-absolute"><h3>Profil</h3></div> -->
+        <div class="flex-wrap d-flex m-0 p-0 h-100"style="height: 94vh; overflow: hidden;">
+
+          <div class="text-secondary lead px-3 px-lg-5 font_typewriter" style="width: 33.3%"><div class="px-5 py-4 text-center text-light bg-black fw-bold">1927-57</div></div>
+          <div class="text-secondary lead px-3 px-lg-5 font_typewriter" style="width: 33.3%"><div class="px-5 py-4 text-center text-light bg-black fw-bold">1927-57</div></div>
+          <div class="text-secondary lead px-3 px-lg-5 font_typewriter" style="width: 33.3%"><div class="px-5 py-4 text-center text-light bg-black fw-bold">1927-57</div></div>
+
+          <div class="h-100 text-secondary lead px-3 px-lg-5 font_typewriter" style="width: 33.3%;">
+            <div class=" h-100 bg-dark px-3 overflow_scroll_auto" >
+             <img class="profile_img_elem mb-3" src="jk3.jpg" alt="">
+             <br><br><kbd class="fs-4 rounded-0 bg-white text-dark fs-4">1927</kbd><br><br> Malíř, grafik a fotograf Jan Kubíček se narodil v Kolíně, kde jeho otec pracoval jako typograf v Bayerových tiskárnách. V době hospodářské krize však musel své povolání opustit a pracovat v malém koloniálním obchodě, který vedla manželka Božena.
+
+            <br><br><kbd class="fs-4 rounded-0 bg-dark text-light">1943-1947</kbd><br><br> Jan Kubíček studuje na kolínském gymnáziu. Zde se seznamuje s budoucím výtvarníkem Jiřím Balcarem, který pak zůstal jeho blízkým přítelem až do své předčasné smrti při autohavárii v roce 1968.
+
+            <br><br><kbd class="fs-4 rounded-0 bg-dark text-light">1949-1953</kbd><br><br> Studuje na Vysoké škole umělecko-průmyslové v Praze, u profesora Jana Nováka. Ve volné tvorbě se věnuje především městskému prostředí. O prázdninách jezdí malovat na Slovensko. Z té doby pocházejí pastely, kresby i olejomalby zachycující slovenskou krajinu, venkov a venkovany při práci.
+
+             <br><br><kbd class="fs-4 rounded-0 bg-dark text-light">1953</kbd><br><br> Účastní se první výstavy – společně s Jiřím Balcarem představují své práce v kolínském muzeu.
+
+            <br><br><kbd class="fs-4 rounded-0 bg-dark text-light">1954-1957</kbd><br><br> Studuje na Akademii múzických umění v Praze, obor scénografie, u profesora Františka Tröstera. Během studia získává svůj první ateliér, provizorní přístavbu v Purkyňově ulici. Po studiích si vedle volné tvorby vydělává na živobytí ilustracemi pro dětské nakladatelství Albatros. Tato spolupráce trvá až do osmdesátých let.
+
+             <br><br><kbd class="fs-4 rounded-0 bg-dark text-light">1965</kbd><br><br> Samostatná výstava v pražské Galerii Hollar prezentuje jeho estetické zhodnocení písma (lettristické obrazy). Výstavu zahájil a katalogový text napsal Jiří Padrta, jeden z nejdůležitějších českých teoretiků umění šedesátých a sedmdesátých let, průkopník „nové citlivosti“. Ve stejném roce získává Jan Kubíček 2. cenu na Mezinárodní výstavě kaligrafie v Tokiu.
+             <br><kbd class="fs-4 rounded-0 bg-dark text-light">1967</kbd><br><br>
+             Výstava v  Galerii Jaroslava Krále v brněnském Domě umění představuje jeho nová konstruktivistická díla. Kurátorem je Zdeněk Felix.
+             <img class="py-3 profile_img_elem" src="jk1968.jpg" alt="">
+             <p class="text-light fs-6">V redakci Frankfurter Allgemeine, 1968</p>
+
+             <br><kbd class="fs-4 rounded-0 bg-dark text-light">1968</kbd><br><br>Během srpnové okupace Jan Kubíček využívá chaosu na hranicích a bez povolení odváží své dílo na samostatnou výstavu do Galerie Teufel v Koblenzi. Ve stejné době v Čechách příznačně končí putovní výstava Nová citlivost. Kromě Jana Kubíčka a dalších členů konstruktivně orientované skupiny Křižovatka (Sýkora, Malich, Demartini, Kratina) se jí účastní i mnozí další novátorští výtvarníci. Expozici nejprve hostí Brno, poté Karlovy Vary a nakonec pražský Mánes. Tam výstavu předčasně končí – okupace probíhá i na poli umění.
+            Během dvouměsíčního pobytu v západním Německu se Jan Kubíček setkává s podobně zaměřenými umělci ze svobodných zemí. Seznamuje se také s Heidi Hoffmannovou, která vede známou galerii konkrétního umění v Görbelheimer Mühle u Frankfurtu nad Mohanem. Hoffmannová a její muž H. J. Slusallek pak tisknou pro svou edici jako jedny z prvních právě grafiky Jana Kubíčka a spolupráce pokračuje až do konce umělcova života.
+
+          </div>
+          </div>
+
+
+          <!-- * 2nd col -->
+          <div class="h-100 text-secondary lead px-3 px-lg-5 font_typewriter" style="width: 33.3%; ">
+            <div class="bg-grey h-100 px-3 overflow_scroll_auto" >
+              <!--
+              <div id="profile_border_elem1" class="start-0 position-absolute d-none d-lg-block"></div>
+              <div id="profile_border_elem2" class="end-0 position-absolute d-none d-lg-block"></div>
+            -->
+
+              <kbd class="fs-4 rounded-0 bg-dark text-light">1969-70</kbd><br><br>
+              Probíhá Kubíčkova radikální expozice v Galerii Václava Špály v Praze, první česká minimalistická instalace. Od té doby až do konce osmdesátých let Jan Kubíček své volné umění doma vystavovat nemohl.
+              <img class="py-3 profile_img_elem" src="jk1969.jpg" alt="">
+              <p class="text-light fs-6 pb-3">Malich, Demartini, Sýkora, Kubíček, 1969</p>
+
+              <br>
+              <img class="profile_img_elem py-3" src="jk1971.jpg"alt="">
+              <p class="text-light fs-6 pb-3">V ateliéru Purkyňova, 1971</p>
+
+              <br><kbd class="fs-4 rounded-0 bg-dark text-light">1972</kbd><br><br>
+              Jan Kubíček se setkává s Güntherem Üeckerem z düsseldorfské skupiny ZERO a s jeho uměleckými souputníky Thomasem Penkem a Georgem Karlem Pfahlerem, později také se švýcarským konstruktivistou Richardem-Paulem-Lohsem. Ojedinělé kontakty s aktuálními uměleckými trendy v zahraničí jsou pro něj cenným potvrzením vlastní cesty.
+
+              <br><br><kbd class="fs-4 rounded-0 bg-dark text-light">1978</kbd><br><br>
+              Kvůli stavbě obchodního domu Máj podléhá demolici Kubíčkův ateliér v Purkyňově ulici. Bez náhrady. Umělec naštěstí nachází volné místo k další tvorbě ve starém barokním domě na Malé Straně.
+
+              <br><br><kbd class="fs-4 rounded-0 bg-dark text-light">1985</kbd><br><br>
+              Výstava fotografií v brněnském Kabinetu fotografie Domu pánů z Kunštátu zařazuje Jana Kubíčka mezi české fotografy.
+
+              <br><br><kbd class="fs-4 bg-dark text-ligh rounded-0">1989</kbd><br><br> Po téměř dvaceti letech Jan Kubíček opět vystavuje v Čechách své obrazy, v pražské galerii Opatov řízené tehdy Jaroslavem Krbůškem.
+              <img class="py-3 profile_img_elem" src="jk1990.jpg" alt="">
+              <p class="text-light fs-6 pb-3">Norimberg, 1990</p>
+
+              <br><kbd class="fs-4 bg-dark text-ligh rounded-0">1990</kbd><br><br> Jan Kubíček poprvé od okupace cestuje do zahraničí. Účastní se projektu konkret zehn v Norimberku, kde navazuje pro něho tak vzácné kontakty s dalšími umělci (Diet Sayler, Dora Maurer, Gianni Colombo, Garry Woodley či Imre Koscic)
+
+              <br><br><kbd class="fs-4 bg-dark text-ligh rounded-0">1992</kbd><br><br> Jiří Valoch připravuje v Domě umění města Brna Kubíčkovu částečnou retrospektivu.
+              <img class="profile_img_elem py-3" src="jk1992.jpg" alt="">
+              <p class="text-light fs-6 pb-3">Se Zdeňkem Sýkorou na své výstavě v Brně, 1992</p>
+
+
+          </div>
+          </div>
+
+
+          <!-- * 3rd. column -->
+          <div class="h-100 text-secondary lead px-3 px-lg-5 font_typewriter" style="width: 33.3%; ">
+            <div class="bg-lightgrey h-100 px-3 overflow_scroll_auto" >
+            <kbd class="fs-4 bg-dark text-ligh rounded-0">1993</kbd><br><br> Rozsáhlý průřez umělcova díla představuje Wilhelm-Hack Museum v německém Ludwigshafenu (Jan Kubíček: Obrazy 1958-1993). Jan Kubíček po letech normalizace opět potkává umělce a přátele, s nimiž navázal kontakty koncem šedesátých let.
+
+            <img class="profile_img_elem py-3" src="jk1993.jpg" alt="">
+            <p class="text-light fs-6 pb-3">Na pražské výstavě Systémy a série, 1993</p>
+
+
+            <br><kbd class="fs-4 bg-dark text-ligh rounded-0">1995</kbd><br><br> Jiří Valoch a Jan Sekera uvádějí výstavu Systémy a série v pražské síni Husova.
+            v témže roce připravuje profesor Hlaváček ve své pražské galerii „60/70“ výstavu Jan Kubíček: Obrazy z počátku šedesátých let.
+
+
+            <br><br><kbd class="fs-4 bg-dark text-ligh rounded-0">1999</kbd><br><br> Jan Kubíček získává Cenu Vladimíra Boudníka za nejlepší grafiku roku. V dalších letech zájem o umělcovo dílo stoupá a roste i počet jeho výstav, z nich zde uvádíme jen ty významnější.
+
+            <br><br><kbd class="fs-4 bg-dark text-ligh rounded-0">2000</kbd><br><br> Jaroslav Krbůšek pořádá v Galerii Václava Špály na Národní třídě v Praze výstavu Jan Kubíček: Forma, projekt, řád.
+
+            <br><br><kbd class="fs-4 bg-dark text-ligh rounded-0">2002</kbd><br><br> Prahu zasahují povodně. Jan Kubíček vyklízí ateliér v poslední chvíli. Poškozených děl, která zůstala na místě, není mnoho, ale rekonstrukce zatopených místností je náročná. S návratem musí Jan Kubíček čekat celé dva roky.
+
+
+            <img class="profile_img_elem py-3" src="jk2005.jpg" alt="">
+            <p class="text-light fs-6 pb-3">Vít Havránek, Jan Kubíček,Heidi Hoffmann, Karel Malich,2005 (85.narozeniny Zdeňka Sýkory)</p>
+
+            <br><kbd class="fs-4 bg-dark text-ligh rounded-0">2008</kbd><br><br> Galerie Pecka pod pražským Vyšehradem vystavuje Kubíčkovy obrazy, grafiky, objekty i kresby – úvodní slovo má Jan Sekera.
+
+            <br><br><kbd class="fs-4 bg-dark text-ligh rounded-0">2010</kbd><br><br> Dílo Jana Kubíčka se po letech vrací do rodného Kolína. Na výstavě nazvané Spolu představuje umělec ukázky svého díla společně s obrazy jeho dcery Kateřiny. Ve stejném roce je také hlavním hostem 8. fotografického festivalu Funkeho Kolín a pražská galerie Zlatá husa pořádá výstavu Cykly, která zahrnuje jeho fotografie z let 1951-1985.
+
+            <br><br><kbd class="fs-4 bg-dark text-ligh rounded-0">2011</kbd><br><br> Geokonstrukce, systémy a náhody, výstava v Galerii Zlatá husa, Praha
+
+            <br><br><kbd class="fs-4 bg-dark text-ligh rounded-0">2012</kbd><br><br> v Museu Kampa se uskutečňuje poslední výstava, na níž je Jan Kubíček přítomen a kterou sám instaluje.
+
+            <br><br><kbd class="fs-4 bg-black border border-light text-ligh fs-3 rounded-0">2013</kbd><br><br> Jan Kubíček se kvůli špatnému zdravotnímu stavu stěhuje z Prahy do Kolína, kde v říjnu umírá.
+
+            <br><br><kbd class="fs-4 bg-dark text-ligh rounded-0">2014</kbd><br><br> Galerie hlavního města Prahy pořádá rozsáhlou retrospektivní výstavu, průřez jeho celoživotním dílem. Převážná část této expozice bude vystavena ještě v následujícím roce v zahraničí.
+            Vychází první kniha, která v nástinu obsahuje celoživotní Kubíčkovo dílo.
+
+          </div>
+
+        </div>
+      </div>
+
+
+
+        <script>
+          // * Vertical borders animation
+          const b1 = document.querySelector("#profile_border_elem1");
+          const observer1 = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+              b1.classList.add("profile_columns_border");
+              observer1.unobserve(b1);
+            }
+          }, { threshold: 0.1 });
+
+          observer1.observe(b1);
+
+          const b2 = document.querySelector("#profile_border_elem2");
+          const observer2 = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+              b2.classList.add("profile_columns_border");
+              observer2.unobserve(b2);
+            }
+          }, { threshold: 0.1 });
+
+          observer2.observe(b2);
+        </script>
+
+
+    </div>
+  </div>
+
+  <div class="panel overflow-hidden position-relative text-white ">
+    <div class="acord_border_line"></div>
+    <div class="panel-title initial_opacity_anim">
+      <span class="py-2 d-block">D</span>
+      <span class="py-2 d-block">Í</span>
+      <span class="py-2 d-block">L</span>
+      <span class="py-2 d-block">O</span>
+    </div>
+
+    <div class="panel-content h-100" style="padding: 3vw;">
+      <!-- <div class="border-bottom border-light py-1 position-absolute"><h3>Dílo</h3></div> -->
+
+      <div class="d-flex align-items-center m-0 p-0 overflow_scroll_auto h-100"style="height: 94vh">
+        <div style="background-image: url('y1.jpg')" class="dilo_img_item mx-2 bg-warning"></div>
+        <div style="background-image: url('y2.jpg')" class="dilo_img_item mx-2 bg-warning"></div>
+        <div style="background-image: url('y3.jpg')" class="dilo_img_item mx-2 bg-warning"></div>
+        <div style="background-image: url('y4.jpg')" class="dilo_img_item mx-2 h-100 bg-warning"></div>
+        <div style="background-image: url('y5.jpg')" class="dilo_img_item mx-2 bg-warning"></div>
+        <div style="background-image: url('y6.jpg')" class="dilo_img_item mx-2 bg-warning"></div>
+        <div style="background-image: url('y7.jpg')" class="dilo_img_item mx-2 bg-warning"></div>
+      </div>
+    </div>
+
+  </div>
+
+          <!--
+          <div class="d-flex justify-content-center align-items-center h-100">
+            <ul class="list-unstyled text-light">
+              <li class="lead py-1 dilo_category">Počátky</li>
+              <li class="lead py-1 dilo_category">Od písma ke znaku</li>
+              <li class="lead py-1 dilo_category">Konstruktivismus</li>
+              <li class="lead py-1 dilo_category">Řád a náhoda</li>
+              <li class="lead py-1 dilo_category">Forma - akce</li>
+              <li class="lead py-1 dilo_category">Dislokace, dimenze, přeskupování</li>
+              <li class="lead py-1 dilo_category">Pozdní dílo</li>
+              <li class="lead py-1 dilo_category">Zastoupení ve sbírkách</li>
+            </ul>
+          </div>
+          -->
+
+
+          <!-- *dropdown -->
+          <!--
+          <div class="dropdown m-0 p-0">
+            <p class="p-3 mt-3 rounded-0 bg-black border border-light dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">Etapa: Počátky</button>
+
+            <ul class="rounded-0 mt-3 bg-transparent text-light dropdown-menu" aria-labelledby="dropdownMenuButton">
+              <li class="px-0 py-2 dilo_category dropdown-item bg-transparent text-light ">Počátky </li>
+              <li class="px-0 py-2 dilo_category dropdown-item bg-transparent text-light ">Od písma ke znaku </li>
+              <li class="px-0 py-2 dilo_category dropdown-item bg-transparent text-light ">Konstruktivismus </li>
+              <li class="px-0 py-2 dilo_category dropdown-item bg-transparent text-light ">Řád a náhoda </li>
+              <li class="px-0 py-2 dilo_category dropdown-item bg-transparent text-light ">Forma - akce </li>
+              <li class="px-0 py-2 dilo_category dropdown-item bg-transparent text-light ">Dislokace, dimenze, přeskupování </li>
+              <li class="px-0 py-2 dilo_category dropdown-item bg-transparent text-light ">Pozdní dílo </li>
+              <li class="px-0 py-2 dilo_category dropdown-item bg-transparent text-light ">Zastoupení ve sbírkách </li>
+            </ul>
+          </div>
+          <script>
+              document.querySelectorAll('.dropdown-item').forEach(item => {
+                item.addEventListener('click', function (e) {
+                  e.preventDefault();
+                  const button = document.getElementById('dropdownMenuButton');
+                  button.textContent = "Etapa:" + this.textContent;
+                });
+              });
+          </script>
+
+          -->
+
+
+
+
+
+  <div class="panel overflow-hidden position-relative bg-black text-white ">
+    <div class="acord_border_line"></div>
+    <div class="panel-title initial_opacity_anim">
+      <span class="py-2 d-block">G</span>
+      <span class="py-2 d-block">A</span>
+      <span class="py-2 d-block">L</span>
+      <span class="py-2 d-block">E</span>
+      <span class="py-2 d-block">R</span>
+      <span class="py-2 d-block">I</span>
+      <span class="py-2 d-block">E</span>
+    </div>
+
+    <div class="panel-content h-100 p-5">
+      <div class="border-bottom border-light py-1 position-absolute"><h3>Galerie</h3></div>
+      <div class="overflow_scroll_auto h-100 d-flex justify-content-center align-items-center mt-5">
+        <div class="bg-warning" style="height: 200px; aspect-ratio: 1/1;"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="panel overflow-hidden position-relative bg-black text-white ">
+    <div class="acord_border_line"></div>
+    <div class="panel-title initial_opacity_anim">
+      <span class="py-2 d-block">K</span>
+      <span class="py-2 d-block">O</span>
+      <span class="py-2 d-block">N</span>
+      <span class="py-2 d-block">T</span>
+      <span class="py-2 d-block">A</span>
+      <span class="py-2 d-block">K</span>
+      <span class="py-2 d-block">T</span>
+    </div>
+
+    <div class="panel-content h-100 p-5">
+      <div class="border-bottom border-light py-1 position-absolute"><h3>Kontakt</h3></div>
+      <div class="h-100 d-flex justify-content-center align-items-center ">
+        <div class="container">
+
+        <div class="row m-0 p-0 vh-100">
+          <div class="col-12 m-0 p-0 h-100">
+            <div class="d-flex justify-content-center align-items-center h-100">
+              <div class="d-block">
+                <form action="" class="w-100 m-5 contact_form">
+                  <textarea class="mb-3 contact_form" placeholder="Text zprávy ..." oninput='auto_grow(this)' id='myTextarea' maxlength='100' style='position: relative;'></textarea>
+                  <p class="btn btn-blac border-light mt-3 text-light kborder rounded-0" id="odeslat1" style="margin-left: -10px;">Odeslat</p>
+                </form>
+              </div>
+              <div class="d-block captcha d-none text-light text-center">
+                <h4>Zpráva připravena k odeslání</h4>
+                <div class="my-5 m-auto">
+                  <div class="envelope m-auto"></div>
+                </div>
+                <p>Opravte obraz (anti-spam)</p>
+                <div class="captcha-container">
+                  <img src="x1.jpg" class="captcha-image" id="img">
+                  <div class="hole"></div>
+                  <div class="piece" id="piece"></div>
+                  <div class="text-center text-light mt-3">Táhnout: </div>
+                  <input type="range" min="0" max="250" value="0" class="slider form-range" id="slider">
+                  <div id="result"></div>
+                </div>
+              </div>
+            </div>
+
+        </div>
+        </div>
+
+
+<script>
+  const odeslat1 = document.querySelector('#odeslat1');
+  const captcha = document.querySelector('div.captcha');
+  const contact_form = document.querySelector('form.contact_form');
+
+  const img = document.getElementById("img");
+  const piece = document.getElementById("piece");
+  const slider = document.getElementById("slider");
+  const result = document.getElementById("result");
+
+  const holeX = 180;
+  const holeY = 80;
+  const tolerance = 10;
+
+  /* show captcha */
+  odeslat1.addEventListener('click', () => {
+    captcha.classList.remove('d-none');
+    contact_form.classList.add('d-none');
+
+    requestAnimationFrame(initCaptcha);
+  });
+
+  /* init after render */
+  function initCaptcha() {
+    const rect = img.getBoundingClientRect();
+
+    piece.style.backgroundImage = `url(${img.src})`;
+    piece.style.backgroundSize = `${rect.width}px ${rect.height}px`;
+    piece.style.backgroundPosition = `-${holeX}px -${holeY}px`;
+  }
+
+  /* slider movement */
+  slider.addEventListener("input", () => {
+    piece.style.left = slider.value + "px";
+  });
+
+  /* check result */
+  slider.addEventListener("change", () => {
+    const diff = Math.abs(slider.value - holeX);
+
+    if (diff < tolerance) {
+      result.innerHTML = `<p class="text-success my-3">✔ Ověření proběhlo úspěšně!</p>`;
+      piece.classList.add('success_green_border');
+      //odeslat_zpravu()
+    } else {
+      result.textContent = "✖ Zkuste to prosím znovu";
+      slider.value = 0;
+      piece.style.left = "0px";
+    }
+  });
+</script>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+</div>
+
+
+
+
+
+<!--* Accordeon -->
+<script>
+document.querySelectorAll(".panel").forEach(panel => {
+  panel.addEventListener("click", () => {
+    document.querySelectorAll(".panel").forEach(p => {
+      p.classList.remove("active");
+      p.querySelector(".panel-title").classList.remove("hidden");
+      p.querySelector(".panel-title").classList.remove("initial_opacity_anim");
+    });
+
+    panel.classList.add("active");
+    panel.querySelector(".panel-title").classList.add("hidden");
+  });
+});
+</script>
+
+
+<!--* Intro slides animation -->
+<script>
+   const slides = document.querySelectorAll(".slide");
+   const intro = document.querySelector(".intro");
+   const landing_page = document.querySelector('div.landing_page')
+
+   let i = 0;
+
+   const interval = setInterval(() => {
+     slides.forEach(s => s.classList.remove("active"));
+     slides[i].classList.add("active");
+     i = (i + 1) % slides.length;
+   }, 75);  //speed of “spin”
+
+
+   setTimeout(() => {
+     clearInterval(interval);
+     intro.classList.add("done");
+     landing_page.classList.remove("hidden");
+
+   }, 2800);
+
+</script>
+
+
+
+
+<!--* Cursor Effects -->
+<script>
+  const shapes = ["circle", "square", "arc", "line"];
+
+  document.addEventListener("click", (e) => {
+    const created = [];
+
+    for (let i = 0; i < 8; i++) {
+      const el = createShape(e.clientX, e.clientY);
+      created.push(el);
+    }
+
+    // fill 3–5 random shapes per click
+    const fillCount = 2 + Math.floor(Math.random() * 2);
+
+    const candidates = created
+      .filter(el => el.classList.contains("shape"))
+      .sort(() => Math.random() - 0.5)
+      .slice(0, fillCount);
+
+    const fillColor = "rgba(200,200,200,0.2)";
+
+    candidates.forEach(el => {
+      if (!el.classList.contains("line")) {
+        el.style.background = fillColor;
+        el.style.border = `${getComputedStyle(el).borderWidth || 1}px solid ${fillColor}`;
+      } else {
+        el.style.background = fillColor;
+      }
+    });
+  });
+
+  function createShape(x, y) {
+    const el = document.createElement("div");
+
+    const type = shapes[Math.floor(Math.random() * shapes.length)];
+    el.className = `shape ${type}`;
+
+    const maxH = window.innerHeight;
+
+    let size;
+    if (type === "line") {
+      size = 10 + Math.random() * (window.innerWidth - 10);
+    } else {
+      size = 10 + Math.random() * (maxH - 10);
+    }
+
+    el.style.width = size + "px";
+    el.style.height = type === "line" ? "1px" : size + "px";
+
+    const globalScatter = Math.random() < 0.2;
+
+    const offsetX = globalScatter
+      ? (Math.random() - 0.5) * window.innerWidth
+      : (Math.random() - 0.5) * 300;
+
+    const offsetY = globalScatter
+      ? (Math.random() - 0.5) * window.innerHeight
+      : (Math.random() - 0.5) * 300;
+
+    const border = 1 + Math.random() * 4;
+
+    if (type !== "line") {
+      el.style.border = `${border}px solid rgba(200,200,200,0.1)`;
+    }
+
+    el.style.left = (x - size / 2 + offsetX) + "px";
+    el.style.top = (y - size / 2 + offsetY) + "px";
+
+    el.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 2000);
+
+    return el;
+  }
+  </script>
+
+
+
+
+</body>
+</html>

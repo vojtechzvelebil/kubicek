@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jan Kubíček — Constructivist & Concrete Art</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Inter & Space Grotesk for Constructivist feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        kubicek: {
+                            red: '#E53935',
+                            blue: '#1E88E5',
+                            terracotta: '#A0522D',
+                            black: '#121212',
+                            lightBg: '#FAFAFA',
+                            darkBg: '#0F0F10',
+                            cardDark: '#18181B',
+                            grey: '#888888',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::selection {
+            background-color: #E53935;
+            color: #ffffff;
+        }
+        /* Grid overlay background effect */
+        .grid-bg-light {
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+        }
+        .grid-bg-dark {
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        }
+        .art-card-shadow {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .art-card-shadow:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-kubicek-lightBg dark:bg-kubicek-darkBg text-neutral-900 dark:text-neutral-100 font-sans transition-colors duration-300 grid-bg-light dark:grid-bg-dark selection:bg-kubicek-red">
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-40 backdrop-blur-md bg-white/80 dark:bg-kubicek-darkBg/80 border-b border-neutral-200 dark:border-neutral-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand / Logo -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-8 h-8 bg-kubicek-black dark:bg-white flex items-center justify-center font-display font-bold text-white dark:text-black text-lg transition-transform group-hover:rotate-90 duration-300">
+                    K
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold tracking-wider text-lg uppercase leading-none">JAN KUBÍČEK</span>
+                    <span class="text-xs text-neutral-500 dark:text-neutral-400 tracking-widest font-mono uppercase mt-0.5">1927 — 2013</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wide uppercase">
+                <a href="#about" class="hover:text-kubicek-red transition-colors">Biography</a>
+                <a href="#gallery" class="hover:text-kubicek-red transition-colors">Selected Works</a>
+                <a href="#generator" class="hover:text-kubicek-red transition-colors">Ateliar Reservation</a>
+                <a href="#timeline" class="hover:text-kubicek-red transition-colors">Timeline</a>
+                <a href="#exhibitions" class="hover:text-kubicek-red transition-colors">Exhibitions</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center space-x-4">
+                <button id="themeToggle" class="p-2.5 rounded-full border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors" aria-label="Toggle Theme">
+                    <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+                </button>
+                <a class="hidden sm:inline-flex items-center px-4 py-2 bg-kubicek-red text-white text-xs font-bold uppercase tracking-wider hover:bg-red-700 transition-colors">
+                  Ask for a quote
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- Hero Section -->
+        <section class="relative min-h-[90vh] flex items-center border-b border-neutral-200 dark:border-neutral-800 overflow-hidden py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Hero Typography Left -->
+                <div class="lg:col-span-7 space-y-6 z-10">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 bg-neutral-200 dark:bg-neutral-800 text-xs font-mono uppercase tracking-widest">
+                        <span class="w-2 h-2 bg-kubicek-red rounded-full animate-pulse"></span>
+                        <span>Constructivism & Concrete Art</span>
+                    </div>
+
+                    <h1 class="font-display text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.05]">
+                        GEOMETRIC <br/>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-kubicek-red via-kubicek-blue to-neutral-900 dark:to-white">
+                            PERMUTATIONS
+                        </span> <br/>
+                        & SYSTEMIC ART
+                    </h1>
+
+                    <p class="text-lg md:text-xl text-neutral-600 dark:text-neutral-300 max-w-2xl font-light leading-relaxed">
+                        Explore the rigorous, systematic visual universe of <strong class="font-semibold text-neutral-900 dark:text-white">Jan Kubíček</strong>—a pioneer of Czech constructivism who mastered the logic of division, rotation, split forms, and geometric progression.
+                    </p>
+
+                    <div class="pt-4 flex flex-wrap gap-4 items-center">
+                        <a href="#gallery" class="px-8 py-4 bg-black dark:bg-white text-white dark:text-black font-display font-bold text-sm tracking-wider uppercase hover:bg-kubicek-red dark:hover:bg-kubicek-red dark:hover:text-white transition-colors duration-300 shadow-lg">
+                            Explore Gallery
+                        </a>
+                        <a href="#generator" class="px-8 py-4 border border-neutral-900 dark:border-neutral-100 font-display font-bold text-sm tracking-wider uppercase hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
+                            Launch Permutation Lab
+                        </a>
+                    </div>
+
+                    <!-- Key stats / features -->
+                    <div class="pt-8 grid grid-cols-3 gap-6 border-t border-neutral-200 dark:border-neutral-800">
+                        <div>
+                            <span class="block font-display text-2xl font-bold">1927–2013</span>
+                            <span class="text-xs text-neutral-500 uppercase tracking-wider">Lifespan</span>
+                        </div>
+                        <div>
+                            <span class="block font-display text-2xl font-bold">Prague</span>
+                            <span class="text-xs text-neutral-500 uppercase tracking-wider">Base of Work</span>
+                        </div>
+                        <div>
+                            <span class="block font-display text-2xl font-bold">Concrete</span>
+                            <span class="text-xs text-neutral-500 uppercase tracking-wider">Art Movement</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Interactive Canvas Right -->
+                <div class="lg:col-span-5 relative flex justify-center items-center">
+                    <div class="relative w-full aspect-square max-w-[480px] bg-white dark:bg-neutral-900 border-2 border-neutral-900 dark:border-neutral-100 p-4 shadow-2xl">
+                        <!-- Canvas overlay label -->
+                        <div class="absolute top-6 left-6 z-10 bg-black/80 text-white text-[10px] font-mono uppercase tracking-widest px-2 py-1 backdrop-blur-sm">
+                            Live Dynamic System #01
+                        </div>
+
+                        <canvas id="heroCanvas" class="w-full h-full cursor-pointer block" title="Click to regenerate geometry"></canvas>
+
+                        <div class="absolute bottom-6 right-6 z-10 flex items-center space-x-2">
+                            <button id="reseedHero" class="bg-white dark:bg-black border border-neutral-300 dark:border-neutral-700 p-2 text-xs font-mono uppercase flex items-center space-x-1 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors shadow">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                <span>Permute</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Biography Section -->
+        <section id="about" class="py-24 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/50 dark:bg-neutral-900/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                    <div class="lg:col-span-5">
+                        <div class="relative">
+                            <div class="absolute -top-4 -left-4 w-full h-full border-2 border-kubicek-red z-0"></div>
+                            <img src="jk2.jpg" alt="Jan Kubíček in his studio" class="relative z-10 w-full h-auto grayscale contrast-125 shadow-xl border border-neutral-800" onerror="this.onerror=null; this.src='https://placehold.co/600x700/18181B/FFFFFF?text=Jan+Kubicek+Portrait';">
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-6">
+                        <span class="text-xs font-mono uppercase tracking-widest text-kubicek-red font-bold">The Artist's Philosophy</span>
+                        <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight">
+                            "Geometry is not an imposition of order, but the discovery of inherent structure."
+                        </h2>
+
+                        <div class="space-y-4 text-neutral-700 dark:text-neutral-300 leading-relaxed font-light text-lg">
+                            <p>
+                                <strong class="font-semibold text-black dark:text-white">Jan Kubíček</strong> (b. Kolín 1927 – d. Prague 2013) stands as one of the most distinguished figures of Central European Constructivism and Concrete Art. His artistic trajectory spans from early 1960s Informel and Lettrist compositions to a relentless exploration of geometric system art.
+                            </p>
+                            <p>
+                                Kubíček developed a rigorous visual vocabulary centered around mathematical operations: <span class="underline decoration-kubicek-red decoration-2">division, rotation, bisecting cuts, displacement, and spatial permutations</span>. By dividing squares, circles, and diagonal axes, he created dynamic systems where color and form function as active forces.
+                            </p>
+                            <p>
+                                Unlike purely cold mathematical design, Kubíček's work retains an exquisite poetic tension—balancing primary color purity (red, blue, black) with subtle brown-terracotta tones and crisp negative space.
+                            </p>
+                        </div>
+
+                        <!-- Key Pillars Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6">
+                            <div class="p-4 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-kubicek-cardDark">
+                                <span class="font-display font-bold text-kubicek-red text-xl block mb-1">01. Division</span>
+                                <p class="text-xs text-neutral-500 dark:text-neutral-400">Bisecting planes and shapes across central or diagonal axes.</p>
+                            </div>
+                            <div class="p-4 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-kubicek-cardDark">
+                                <span class="font-display font-bold text-kubicek-blue text-xl block mb-1">02. Arcs & Circles</span>
+                                <p class="text-xs text-neutral-500 dark:text-neutral-400">Intersection of concentric arcs and rotated circular segments.</p>
+                            </div>
+                            <div class="p-4 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-kubicek-cardDark">
+                                <span class="font-display font-bold text-black dark:text-white text-xl block mb-1">03. Permutation</span>
+                                <p class="text-xs text-neutral-500 dark:text-neutral-400">Systematic transposition of geometric elements across grid modules.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="py-24 border-b border-neutral-200 dark:border-neutral-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Section Title & Filter -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-kubicek-red font-bold">Selected Works</span>
+                        <h2 class="font-display text-4xl font-bold tracking-tight mt-1">CURATED EXHIBITION</h2>
+                    </div>
+
+                    <!-- Category Filter Buttons -->
+                    <div class="flex flex-wrap gap-2 text-xs font-mono uppercase">
+                        <button class="filter-btn active px-4 py-2 bg-black dark:bg-white text-white dark:text-black border border-black dark:border-white transition-colors" data-filter="all">All Works</button>
+                        <button class="filter-btn px-4 py-2 border border-neutral-300 dark:border-neutral-700 hover:border-black dark:hover:border-white transition-colors" data-filter="circles">Circles & Arcs</button>
+                        <button class="filter-btn px-4 py-2 border border-neutral-300 dark:border-neutral-700 hover:border-black dark:hover:border-white transition-colors" data-filter="vertical">Vertical Divisions</button>
+                        <button class="filter-btn px-4 py-2 border border-neutral-300 dark:border-neutral-700 hover:border-black dark:hover:border-white transition-colors" data-filter="diagonal">Angular & Diagonals</button>
+                    </div>
+                </div>
+
+                <!-- Artwork Cards Grid -->
+                <div id="galleryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- Artwork 1 -->
+                    <div class="art-item gallery-card group cursor-pointer border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-kubicek-cardDark p-4 art-card-shadow" data-category="circles" data-id="1">
+                        <div class="relative overflow-hidden aspect-[3/4] bg-neutral-100 dark:bg-neutral-900 mb-4 flex items-center justify-center">
+                            <img src="input_file_0.png" alt="Action / Circle System" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/600x800/18181B/FFFFFF?text=Action+/+Circle+System';">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <span class="px-4 py-2 bg-white text-black text-xs font-mono uppercase font-bold tracking-wider">Inspect Artwork</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-display font-bold text-lg group-hover:text-kubicek-red transition-colors">Action / Circle System</h3>
+                                <p class="text-xs text-neutral-500 dark:text-neutral-400 font-mono mt-1">Terracotta & Black Arcs on Canvas</p>
+                            </div>
+                            <span class="text-xs font-mono font-bold px-2 py-1 bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700">ARCS</span>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 2 -->
+                    <div class="art-item gallery-card group cursor-pointer border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-kubicek-cardDark p-4 art-card-shadow" data-category="vertical" data-id="2">
+                        <div class="relative overflow-hidden aspect-[3/4] bg-neutral-100 dark:bg-neutral-900 mb-4 flex items-center justify-center">
+                            <img src="input_file_1.png" alt="Vertical Structure & Color Division" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/600x800/18181B/FFFFFF?text=Vertical+Structure';">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <span class="px-4 py-2 bg-white text-black text-xs font-mono uppercase font-bold tracking-wider">Inspect Artwork</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-display font-bold text-lg group-hover:text-kubicek-red transition-colors">Vertical Structure & Color Division</h3>
+                                <p class="text-xs text-neutral-500 dark:text-neutral-400 font-mono mt-1">2007 • Acrylic on Canvas</p>
+                            </div>
+                            <span class="text-xs font-mono font-bold px-2 py-1 bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700">VERTICAL</span>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 3 -->
+                    <div class="art-item gallery-card group cursor-pointer border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-kubicek-cardDark p-4 art-card-shadow" data-category="diagonal" data-id="3">
+                        <div class="relative overflow-hidden aspect-[3/4] bg-neutral-100 dark:bg-neutral-900 mb-4 flex items-center justify-center">
+                            <img src="input_file_2.png" alt="Diagonal Progression & Element Division" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/600x800/18181B/FFFFFF?text=Diagonal+Progression';">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <span class="px-4 py-2 bg-white text-black text-xs font-mono uppercase font-bold tracking-wider">Inspect Artwork</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-display font-bold text-lg group-hover:text-kubicek-red transition-colors">Diagonal Progression & Element Division</h3>
+                                <p class="text-xs text-neutral-500 dark:text-neutral-400 font-mono mt-1">Geometric Grid System</p>
+                            </div>
+                            <span class="text-xs font-mono font-bold px-2 py-1 bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700">DIAGONAL</span>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 4 -->
+                    <div class="art-item gallery-card group cursor-pointer border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-kubicek-cardDark p-4 art-card-shadow" data-category="circles" data-id="4">
+                        <div class="relative overflow-hidden aspect-[3/4] bg-neutral-100 dark:bg-neutral-900 mb-4 flex items-center justify-center">
+                            <img src="input_file_3.png" alt="Circle & Square Intersection" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/600x800/18181B/FFFFFF?text=Circle+Intersection';">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <span class="px-4 py-2 bg-white text-black text-xs font-mono uppercase font-bold tracking-wider">Inspect Artwork</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-display font-bold text-lg group-hover:text-kubicek-red transition-colors">Circle & Square Intersection</h3>
+                                <p class="text-xs text-neutral-500 dark:text-neutral-400 font-mono mt-1">Concentric Arcs over Black Axis</p>
+                            </div>
+                            <span class="text-xs font-mono font-bold px-2 py-1 bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700">CIRCLES</span>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 5 -->
+                    <div class="art-item gallery-card group cursor-pointer border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-kubicek-cardDark p-4 art-card-shadow" data-category="diagonal" data-id="5">
+                        <div class="relative overflow-hidden aspect-[3/4] bg-neutral-100 dark:bg-neutral-900 mb-4 flex items-center justify-center">
+                            <img src="input_file_4.png" alt="Split Rhombus & Linear Cut" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/600x800/18181B/FFFFFF?text=Split+Rhombus';">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <span class="px-4 py-2 bg-white text-black text-xs font-mono uppercase font-bold tracking-wider">Inspect Artwork</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-display font-bold text-lg group-hover:text-kubicek-red transition-colors">Split Rhombus & Linear Cut</h3>
+                                <p class="text-xs text-neutral-500 dark:text-neutral-400 font-mono mt-1">Blue Diamond on Black Ground</p>
+                            </div>
+                            <span class="text-xs font-mono font-bold px-2 py-1 bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700">DIAGONAL</span>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 6 -->
+                    <div class="art-item gallery-card group cursor-pointer border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-kubicek-cardDark p-4 art-card-shadow" data-category="vertical" data-id="6">
+                        <div class="relative overflow-hidden aspect-[3/4] bg-neutral-100 dark:bg-neutral-900 mb-4 flex items-center justify-center">
+                            <img src="input_file_5.png" alt="Red Canvas with Central Axial Line" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/600x800/18181B/FFFFFF?text=Red+Canvas+Line';">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <span class="px-4 py-2 bg-white text-black text-xs font-mono uppercase font-bold tracking-wider">Inspect Artwork</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-display font-bold text-lg group-hover:text-kubicek-red transition-colors">Red Canvas with Central Axial Line</h3>
+                                <p class="text-xs text-neutral-500 dark:text-neutral-400 font-mono mt-1">Minimalist Vertical Axis</p>
+                            </div>
+                            <span class="text-xs font-mono font-bold px-2 py-1 bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700">VERTICAL</span>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 7 -->
+                    <div class="art-item gallery-card group cursor-pointer border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-kubicek-cardDark p-4 art-card-shadow" data-category="vertical" data-id="7">
+                        <div class="relative overflow-hidden aspect-[3/4] bg-neutral-100 dark:bg-neutral-900 mb-4 flex items-center justify-center">
+                            <img src="input_file_6.png" alt="Vertical Line Division (1969)" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/600x800/18181B/FFFFFF?text=Vertical+Line+Division';">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <span class="px-4 py-2 bg-white text-black text-xs font-mono uppercase font-bold tracking-wider">Inspect Artwork</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-display font-bold text-lg group-hover:text-kubicek-red transition-colors">Vertical Line Division</h3>
+                                <p class="text-xs text-neutral-500 dark:text-neutral-400 font-mono mt-1">1969 • Paper Collage & Ink</p>
+                            </div>
+                            <span class="text-xs font-mono font-bold px-2 py-1 bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700">HISTORIC</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Permutation Sandbox -->
+        <section id="generator" class="py-24 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-900 text-white relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <span class="text-xs font-mono uppercase tracking-widest text-kubicek-red font-bold">Ticketing</span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight">
+                        Book an atelier visit
+                    </h2>
+                    <p class="text-neutral-400 font-light text-base sm:text-lg">
+                        [Myšlenka je taková, že když ten web navštívíš tak máš památku unikátní kombinaci. Plus to může (nemusí) fungovat jako rezervační systém, pro lidi, co chtějí na prohlídku do aťasu. Interaktivita je spíš na ukázku. Ve finále by se vytvořila náhodná kombinace každou návštěvu.]
+                    </p>
+                </div>
+
+                <!-- Sandbox Container -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-black border border-neutral-800 p-6 sm:p-8 rounded-none shadow-2xl">
+
+                    <!-- Controls Column -->
+                    <div class="lg:col-span-5 space-y-6">
+
+                        <!-- Control 1: Grid Division -->
+                        <div>
+                            <div class="flex justify-between text-xs font-mono uppercase mb-2">
+                                <label for="gridCount" class="text-neutral-300">Grid Modules: <span id="gridVal" class="text-kubicek-red font-bold">3x3</span></label>
+                            </div>
+                            <input type="range" id="gridCount" min="2" max="6" value="3" class="w-full accent-kubicek-red bg-neutral-800">
+                        </div>
+
+                        <!-- Control 2: Color Palette -->
+                        <div>
+                            <label class="block text-xs font-mono uppercase text-neutral-300 mb-2">Systemic Color Palette</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button class="palette-btn active py-2 border border-kubicek-red bg-neutral-800 text-xs font-mono uppercase hover:bg-neutral-700" data-palette="classic">Classic (Red/Blue/Black)</button>
+                                <button class="palette-btn py-2 border border-neutral-700 bg-neutral-800 text-xs font-mono uppercase hover:bg-neutral-700" data-palette="terracotta">Terracotta & Arc</button>
+                                <button class="palette-btn py-2 border border-neutral-700 bg-neutral-800 text-xs font-mono uppercase hover:bg-neutral-700" data-palette="monochrome">Monochrome</button>
+                            </div>
+                        </div>
+
+                        <!-- Control 3: Shape Mode -->
+                        <div>
+                            <label class="block text-xs font-mono uppercase text-neutral-300 mb-2">Primary Geometry Rule</label>
+                            <select id="shapeRule" class="w-full bg-neutral-800 border border-neutral-700 text-white text-xs font-mono p-3 uppercase focus:outline-none focus:border-kubicek-red">
+                                <option value="mixed">Mixed Permutation (Circles + Angles)</option>
+                                <option value="arcs">Circular Arc Rotations</option>
+                                <option value="split">Diagonal Bisections & Cuts</option>
+                                <option value="vertical">Vertical Stripe Displacements</option>
+                            </select>
+                        </div>
+
+                        <!-- Control 4: Rotation Step -->
+                        <div>
+                            <div class="flex justify-between text-xs font-mono uppercase mb-2">
+                                <label for="rotateStep" class="text-neutral-300">Rotation Angle Step: <span id="rotVal" class="text-kubicek-red font-bold">90°</span></label>
+                            </div>
+                            <input type="range" id="rotateStep" min="0" max="180" step="45" value="90" class="w-full accent-kubicek-red bg-neutral-800">
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="pt-4 flex gap-4">
+                            <button id="generateLabBtn" class="flex-1 py-3.5 bg-kubicek-red text-white font-display font-bold text-xs uppercase tracking-wider hover:bg-red-700 transition-colors flex items-center justify-center space-x-2">
+                                <i data-lucide="shuffle" class="w-4 h-4"></i>
+                                <span>Generate Ticket</span>
+                            </button>
+                            <button id="downloadCanvasBtn" class="px-4 py-3.5 border border-neutral-700 text-neutral-300 font-mono text-xs uppercase hover:bg-neutral-800 transition-colors" title="Download High-Res SVG/PNG">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- Interactive Generator Canvas Display -->
+                    <div class="lg:col-span-7 flex justify-center items-center">
+                        <div class="w-full aspect-square max-w-[500px] border border-neutral-700 bg-neutral-950 p-4 relative">
+                            <canvas id="labCanvas" class="w-full h-full block bg-white cursor-crosshair"></canvas>
+                            <div class="absolute bottom-6 left-6 bg-black/80 px-3 py-1 text-[10px] font-mono text-neutral-400">
+                                Click Canvas to rotate clicked cell
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline / Career Phases Section -->
+        <section id="timeline" class="py-24 border-b border-neutral-200 dark:border-neutral-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-xs font-mono uppercase tracking-widest text-kubicek-red font-bold">Evolution of Form</span>
+                    <h2 class="font-display text-4xl font-bold tracking-tight mt-1">ARTISTIC PHASES & MILESTONES</h2>
+                </div>
+
+                <div class="relative border-l-2 border-neutral-300 dark:border-neutral-700 ml-4 md:ml-32 space-y-12">
+
+                    <!-- Phase 1 -->
+                    <div class="relative pl-8 md:pl-12 group">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 bg-white dark:bg-kubicek-darkBg border-2 border-kubicek-red rounded-full group-hover:scale-125 transition-transform"></div>
+                        <span class="md:absolute md:-left-32 md:top-1 font-mono text-sm font-bold text-kubicek-red block md:inline">1950s–1960s</span>
+                        <h3 class="font-display font-bold text-2xl mb-2">Informel & Lettrist Beginnings</h3>
+                        <p class="text-neutral-600 dark:text-neutral-400 font-light leading-relaxed max-w-3xl">
+                            Kubíček studied at the Academy of Arts, Architecture and Design in Prague (UMPRUM). Early works incorporated elements of graphic design, typography, dissembled lettering, and textured Informel relief painting before moving toward pure abstraction.
+                        </p>
+                    </div>
+
+                    <!-- Phase 2 -->
+                    <div class="relative pl-8 md:pl-12 group">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 bg-white dark:bg-kubicek-darkBg border-2 border-kubicek-blue rounded-full group-hover:scale-125 transition-transform"></div>
+                        <span class="md:absolute md:-left-32 md:top-1 font-mono text-sm font-bold text-kubicek-blue block md:inline">1967–1975</span>
+                        <h3 class="font-display font-bold text-2xl mb-2">Systemic Constructivism & The Split Line</h3>
+                        <p class="text-neutral-600 dark:text-neutral-400 font-light leading-relaxed max-w-3xl">
+                            Pioneered his signature methodology: dividing basic geometric figures (squares, circles, triangles) along central and diagonal axes, then shifting, rotating, or reflecting the resulting sub-elements. Joined the "Klub konkrétistů" (Club of Concretists).
+                        </p>
+                    </div>
+
+                    <!-- Phase 3 -->
+                    <div class="relative pl-8 md:pl-12 group">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 bg-white dark:bg-kubicek-darkBg border-2 border-neutral-900 dark:border-white rounded-full group-hover:scale-125 transition-transform"></div>
+                        <span class="md:absolute md:-left-32 md:top-1 font-mono text-sm font-bold text-neutral-900 dark:text-white block md:inline">1980s–2000s</span>
+                        <h3 class="font-display font-bold text-2xl mb-2">Complex Visual Permutations & Relief Sculptures</h3>
+                        <p class="text-neutral-600 dark:text-neutral-400 font-light leading-relaxed max-w-3xl">
+                            Expanded his rules into multi-part acrylic canvases, metal relief sculptures, and architectural interventions. His work gained extensive international recognition across Germany, Switzerland, Poland, and Japan.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Exhibitions & Legacy -->
+        <section id="exhibitions" class="py-24 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/50 dark:bg-neutral-900/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+                    <div class="lg:col-span-4">
+                        <span class="text-xs font-mono uppercase tracking-widest text-kubicek-red font-bold">Museum Collections</span>
+                        <h2 class="font-display text-4xl font-bold tracking-tight mt-1 mb-4">GLOBAL PRESENCE</h2>
+                        <p class="text-neutral-600 dark:text-neutral-400 font-light leading-relaxed mb-6">
+                            Jan Kubíček's masterworks are housed in major international public and private collections celebrating geometric concrete art.
+                        </p>
+                        <div class="p-6 bg-white dark:bg-kubicek-cardDark border border-neutral-200 dark:border-neutral-800">
+                            <h4 class="font-display font-bold text-lg mb-2">Major Retrospective</h4>
+                            <p class="text-xs text-neutral-500 font-mono mb-3">Prague City Gallery (GHMP) • 2014</p>
+                            <p class="text-sm text-neutral-600 dark:text-neutral-300">A comprehensive exhibition showcasing over 50 years of paintings, objects, collages, and graphic works.</p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-6 bg-white dark:bg-kubicek-cardDark border border-neutral-200 dark:border-neutral-800">
+                                <span class="font-mono text-xs text-kubicek-red font-bold block mb-1">PRAGUE, CZECHIA</span>
+                                <h3 class="font-display font-bold text-xl mb-2">National Gallery Prague</h3>
+                                <p class="text-sm text-neutral-600 dark:text-neutral-400 font-light">Permanent holding of key 1970s split-circle canvases and lettrist prints.</p>
+                            </div>
+
+                            <div class="p-6 bg-white dark:bg-kubicek-cardDark border border-neutral-200 dark:border-neutral-800">
+                                <span class="font-mono text-xs text-kubicek-blue font-bold block mb-1">ZÜRICH, SWITZERLAND</span>
+                                <h3 class="font-display font-bold text-xl mb-2">Haus Konstruktiv</h3>
+                                <p class="text-sm text-neutral-600 dark:text-neutral-400 font-light">Represented in major Central European constructivist survey exhibitions.</p>
+                            </div>
+
+                            <div class="p-6 bg-white dark:bg-kubicek-cardDark border border-neutral-200 dark:border-neutral-800">
+                                <span class="font-mono text-xs text-kubicek-red font-bold block mb-1">BOCHUM, GERMANY</span>
+                                <h3 class="font-display font-bold text-xl mb-2">Kunstmuseum Bochum</h3>
+                                <p class="text-sm text-neutral-600 dark:text-neutral-400 font-light">Extensive holdings of systematic paintings and rotated square compositions.</p>
+                            </div>
+
+                            <div class="p-6 bg-white dark:bg-kubicek-cardDark border border-neutral-200 dark:border-neutral-800">
+                                <span class="font-mono text-xs text-black dark:text-white font-bold block mb-1">Kraków, Poland</span>
+                                <h3 class="font-display font-bold text-xl mb-2">MOCAK Museum of Contemporary Art</h3>
+                                <p class="text-sm text-neutral-600 dark:text-neutral-400 font-light">Documentation of Eastern European avant-garde and geometric systems.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-16 border-t border-neutral-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center space-x-4">
+                    <div class="w-10 h-10 bg-white text-black font-display font-bold text-xl flex items-center justify-center">
+                        K
+                    </div>
+                    <div>
+                        <span class="font-display font-bold tracking-wider text-xl block">JAN KUBÍČEK</span>
+                        <span class="text-xs text-neutral-500 font-mono">CONSTRUCTIVIST ARCHIVE & LEGACY</span>
+                    </div>
+                </div>
+
+                <div class="text-xs text-neutral-500 font-mono text-center md:text-right">
+                    <p>© Jan Kubíček Estate. Visual showcase & interactive sandbox.</p>
+                    <p class="mt-1 text-neutral-600">Built with HTML5 Canvas, Tailwind CSS & JavaScript</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal for Art Inspection -->
+    <div id="artModal" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md hidden flex items-center justify-center p-4 sm:p-8">
+        <div class="relative max-w-5xl w-full bg-white dark:bg-neutral-900 border border-neutral-800 shadow-2xl flex flex-col lg:flex-row overflow-hidden max-h-[90vh]">
+            <!-- Close Button -->
+            <button id="closeModal" class="absolute top-4 right-4 z-20 w-10 h-10 bg-black/80 text-white rounded-full flex items-center justify-center hover:bg-kubicek-red transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Image View -->
+            <div class="lg:w-3/5 bg-neutral-950 flex items-center justify-center p-6 min-h-[300px]">
+                <img id="modalImg" src="" alt="" class="max-h-[70vh] w-auto object-contain">
+            </div>
+
+            <!-- Details Panel -->
+            <div class="lg:w-2/5 p-8 flex flex-col justify-between overflow-y-auto">
+                <div class="space-y-4">
+                    <span id="modalCategory" class="text-xs font-mono font-bold px-2 py-1 bg-kubicek-red text-white uppercase inline-block"></span>
+                    <h3 id="modalTitle" class="font-display font-bold text-2xl sm:text-3xl text-neutral-900 dark:text-white"></h3>
+
+                    <div class="border-t border-b border-neutral-200 dark:border-neutral-800 py-4 space-y-2 text-xs font-mono">
+                        <div class="flex justify-between">
+                            <span class="text-neutral-500">ARTIST</span>
+                            <span class="font-bold text-neutral-900 dark:text-neutral-100">Jan Kubíček</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-neutral-500">PERIOD</span>
+                            <span id="modalPeriod" class="font-bold text-neutral-900 dark:text-neutral-100">Constructivist Phase</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-neutral-500">TECHNIQUE</span>
+                            <span id="modalMedium" class="font-bold text-neutral-900 dark:text-neutral-100">Acrylic / Canvas / Collage</span>
+                        </div>
+                    </div>
+
+                    <p id="modalDesc" class="text-sm text-neutral-600 dark:text-neutral-300 font-light leading-relaxed pt-2">
+                        Systematic exploration of geometry and proportion.
+                    </p>
+                </div>
+
+                <div class="pt-6">
+                    <button id="modalGenerateSim" class="w-full py-3 bg-neutral-900 dark:bg-white text-white dark:text-black font-display font-bold text-xs uppercase tracking-wider hover:bg-kubicek-red dark:hover:bg-kubicek-red dark:hover:text-white transition-colors">
+                        Simulate Style in Lab
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Artwork Data Metadata
+        const ARTWORK_DATA = {
+            "1": {
+                title: "Action / Circle System",
+                period: "1970s Systematic Phase",
+                medium: "Red-brown & Black Arcs on Canvas",
+                category: "CIRCLES & ARCS",
+                desc: "A quintessential example of Kubíček's arc systems. Overlapping red-brown and black semi-circular arcs create a fluid geometric rhythm across a dual-panel white canvas, balancing tension and order.",
+                src: "input_file_0.png"
+            },
+            "2": {
+                title: "Vertical Structure & Color Division",
+                period: "2007 Mature Phase",
+                medium: "Acrylic on Canvas",
+                category: "VERTICAL DIVISIONS",
+                desc: "Bold red and bright blue vertical rectangles intersected by narrow displaced stripes. Demonstrates Kubíček's late refinement of vertical symmetry breaking.",
+                src: "input_file_1.png"
+            },
+            "3": {
+                title: "Diagonal Progression & Element Division",
+                period: "1980s Grid System",
+                medium: "Acrylic on Canvas",
+                category: "ANGULAR & DIAGONALS",
+                desc: "A complex three-tier vertical canvas exploring diagonal grid progressions. Red, blue, black, and beige angled elements lock together in a rigorous mathematical dance.",
+                src: "input_file_2.png"
+            },
+            "4": {
+                title: "Circle & Square Intersection",
+                period: "1970s Concrete Art",
+                medium: "Blue & Grey Concentric Arcs",
+                category: "CIRCLES & ARCS",
+                desc: "Massive blue concentric ring forms overlaid atop a rotated black square grid. The interaction between rounded curves and sharp 45-degree angles forms a powerful optical force.",
+                src: "input_file_3.png"
+            },
+            "5": {
+                title: "Split Rhombus & Linear Cut",
+                period: "1980s Linear Division",
+                medium: "Acrylic on Black Canvas",
+                category: "ANGULAR & DIAGONALS",
+                desc: "A striking vibrant blue diamond (rhombus) bisected horizontally by a crisp white hairline cut on a deep black field. Pure minimalism and extreme precision.",
+                src: "input_file_4.png"
+            },
+            "6": {
+                title: "Red Canvas with Central Axial Line",
+                period: "1990s Minimalist Red Period",
+                medium: "Acrylic on Canvas",
+                category: "VERTICAL DIVISIONS",
+                desc: "A monochromatic saturated red field divided by a singular vertical white and blue stripe down the center axis. Represents the ultimate reduction of line and plane.",
+                src: "input_file_5.png"
+            },
+            "7": {
+                title: "Vertical Line Division",
+                period: "1969 Early Paper Collage",
+                medium: "Paper Strips & Ink on Paper",
+                category: "HISTORIC COLLAGE",
+                desc: "An early foundational work from 1969 using delicate paper collage strips to study the displacement of black and white vertical lines across a neutral cream ground.",
+                src: "input_file_6.png"
+            }
+        };
+
+        // Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('themeToggle');
+        themeToggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Lightbox Modal Logic
+        const artModal = document.getElementById('artModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalCategory = document.getElementById('modalCategory');
+        const modalPeriod = document.getElementById('modalPeriod');
+        const modalMedium = document.getElementById('modalMedium');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalGenerateSim = document.getElementById('modalGenerateSim');
+
+        document.querySelectorAll('.gallery-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const id = card.getAttribute('data-id');
+                const data = ARTWORK_DATA[id];
+                if (data) {
+                    modalImg.src = data.src;
+                    modalTitle.textContent = data.title;
+                    modalCategory.textContent = data.category;
+                    modalPeriod.textContent = data.period;
+                    modalMedium.textContent = data.medium;
+                    modalDesc.textContent = data.desc;
+                    artModal.classList.remove('hidden');
+                }
+            });
+        });
+
+        closeModal.addEventListener('click', () => {
+            artModal.classList.add('hidden');
+        });
+
+        artModal.addEventListener('click', (e) => {
+            if (e.target === artModal) {
+                artModal.classList.add('hidden');
+            }
+        });
+
+        modalGenerateSim.addEventListener('click', () => {
+            artModal.classList.add('hidden');
+            document.getElementById('generator').scrollIntoView({ behavior: 'smooth' });
+            generateLabVariation();
+        });
+
+        // Gallery Filter Buttons
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.art-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-black', 'dark:bg-white', 'text-white', 'dark:text-black');
+                    b.classList.add('border-neutral-300', 'dark:border-neutral-700');
+                });
+                btn.classList.add('active', 'bg-black', 'dark:bg-white', 'text-white', 'dark:text-black');
+
+                const filter = btn.getAttribute('data-filter');
+
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        /* ========================================================
+           HERO DYNAMIC CANVAS GENERATOR
+        ======================================================== */
+        const heroCanvas = document.getElementById('heroCanvas');
+        const heroCtx = heroCanvas.getContext('2d');
+
+        function resizeHeroCanvas() {
+            const rect = heroCanvas.parentElement.getBoundingClientRect();
+            heroCanvas.width = rect.width * 2; // High DPI
+            heroCanvas.height = rect.height * 2;
+            drawHeroArt();
+        }
+
+        let heroSeed = Math.random();
+
+        function drawHeroArt() {
+            const w = heroCanvas.width;
+            const h = heroCanvas.height;
+            const ctx = heroCtx;
+
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, w, h);
+
+            // Draw Constructivist System (Kubíček Arc + Split Diamond)
+            const cols = 2;
+            const rows = 2;
+            const cellW = w / cols;
+            const cellH = h / rows;
+
+            const colors = ['#E53935', '#1E88E5', '#121212', '#A0522D'];
+
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    ctx.save();
+                    ctx.translate(c * cellW + cellW/2, r * cellH + cellH/2);
+
+                    const rot = (Math.floor(heroSeed * 10 + r * 2 + c) % 4) * (Math.PI / 2);
+                    ctx.rotate(rot);
+
+                    // Draw inner geometry
+                    ctx.strokeStyle = colors[(r + c) % colors.length];
+                    ctx.lineWidth = cellW * 0.08;
+
+                    // Arcs
+                    ctx.beginPath();
+                    ctx.arc(-cellW/2, -cellH/2, cellW * 0.6, 0, Math.PI / 2);
+                    ctx.stroke();
+
+                    // Split central line
+                    ctx.fillStyle = '#121212';
+                    ctx.beginPath();
+                    ctx.rect(-cellW * 0.2, -cellH * 0.4, cellW * 0.4, cellH * 0.8);
+                    ctx.fill();
+
+                    // Accent cutout
+                    ctx.fillStyle = '#E53935';
+                    ctx.beginPath();
+                    ctx.arc(0, 0, cellW * 0.2, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.restore();
+                }
+            }
+
+            // Grid lines overlay
+            ctx.strokeStyle = "rgba(0,0,0,0.15)";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(0, 0, w, h);
+            ctx.beginPath();
+            ctx.moveTo(w/2, 0); ctx.lineTo(w/2, h);
+            ctx.moveTo(0, h/2); ctx.lineTo(w, h/2);
+            ctx.stroke();
+        }
+
+        document.getElementById('reseedHero').addEventListener('click', () => {
+            heroSeed = Math.random();
+            drawHeroArt();
+        });
+
+        heroCanvas.addEventListener('click', () => {
+            heroSeed = Math.random();
+            drawHeroArt();
+        });
+
+        /* ========================================================
+           INTERACTIVE PERMUTATION LAB CANVAS
+        ======================================================== */
+        const labCanvas = document.getElementById('labCanvas');
+        const labCtx = labCanvas.getContext('2d');
+
+        let labGridCount = 3;
+        let labPalette = 'classic';
+        let labShapeRule = 'mixed';
+        let labRotationStep = 90;
+        let cellRotations = [];
+
+        function initLabGrid() {
+            cellRotations = [];
+            for (let i = 0; i < labGridCount * labGridCount; i++) {
+                cellRotations.push(Math.floor(Math.random() * 4));
+            }
+        }
+
+        function resizeLabCanvas() {
+            const rect = labCanvas.parentElement.getBoundingClientRect();
+            labCanvas.width = rect.width * 2;
+            labCanvas.height = rect.height * 2;
+            drawLabArt();
+        }
+
+        function getPaletteColors() {
+            if (labPalette === 'classic') {
+                return ['#E53935', '#1E88E5', '#121212', '#FAFAFA', '#888888'];
+            } else if (labPalette === 'terracotta') {
+                return ['#A0522D', '#121212', '#E53935', '#F5F5F5', '#4A3B32'];
+            } else {
+                return ['#121212', '#888888', '#D4D4D4', '#FFFFFF', '#262626'];
+            }
+        }
+
+        function drawLabArt() {
+            const w = labCanvas.width;
+            const h = labCanvas.height;
+            const ctx = labCtx;
+
+            const palette = getPaletteColors();
+
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = palette[3];
+            ctx.fillRect(0, 0, w, h);
+
+            const size = labGridCount;
+            const cellW = w / size;
+            const cellH = h / size;
+
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    const idx = r * size + c;
+                    const rotAngle = (cellRotations[idx] || 0) * (labRotationStep * Math.PI / 180);
+
+                    ctx.save();
+                    ctx.translate(c * cellW + cellW / 2, r * cellH + cellH / 2);
+                    ctx.rotate(rotAngle);
+
+                    // Render geometry according to rule
+                    if (labShapeRule === 'arcs' || (labShapeRule === 'mixed' && idx % 2 === 0)) {
+                        // Arc permutation
+                        ctx.fillStyle = palette[idx % palette.length];
+                        ctx.beginPath();
+                        ctx.arc(-cellW/2, -cellH/2, cellW * 0.8, 0, Math.PI / 2);
+                        ctx.lineTo(-cellW/2, -cellH/2);
+                        ctx.fill();
+
+                        ctx.strokeStyle = palette[(idx + 1) % palette.length];
+                        ctx.lineWidth = cellW * 0.1;
+                        ctx.beginPath();
+                        ctx.arc(0, 0, cellW * 0.35, 0, Math.PI * 1.5);
+                        ctx.stroke();
+
+                    } else if (labShapeRule === 'split' || (labShapeRule === 'mixed' && idx % 3 === 0)) {
+                        // Diagonal split diamond
+                        ctx.fillStyle = palette[idx % palette.length];
+                        ctx.beginPath();
+                        ctx.moveTo(0, -cellH/2);
+                        ctx.lineTo(cellW/2, 0);
+                        ctx.lineTo(0, cellH/2);
+                        ctx.lineTo(-cellW/2, 0);
+                        ctx.closePath();
+                        ctx.fill();
+
+                        ctx.strokeStyle = palette[3]; // cut line
+                        ctx.lineWidth = 4;
+                        ctx.beginPath();
+                        ctx.moveTo(-cellW/2, 0);
+                        ctx.lineTo(cellW/2, 0);
+                        ctx.stroke();
+
+                    } else {
+                        // Vertical displacement stripe
+                        ctx.fillStyle = palette[idx % palette.length];
+                        ctx.fillRect(-cellW * 0.25, -cellH/2, cellW * 0.5, cellH);
+
+                        ctx.fillStyle = palette[(idx + 2) % palette.length];
+                        ctx.fillRect(-cellW * 0.05, -cellH/2, cellW * 0.1, cellH);
+                    }
+
+                    ctx.restore();
+                }
+            }
+
+            // Outer Frame & Grid Lines
+            ctx.strokeStyle = palette[2];
+            ctx.lineWidth = 4;
+            ctx.strokeRect(0, 0, w, h);
+
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = "rgba(0,0,0,0.2)";
+            for (let i = 1; i < size; i++) {
+                ctx.beginPath();
+                ctx.moveTo(i * cellW, 0); ctx.lineTo(i * cellW, h);
+                ctx.moveTo(0, i * cellH); ctx.lineTo(w, i * cellH);
+                ctx.stroke();
+            }
+        }
+
+        // Input Listeners
+        const gridInput = document.getElementById('gridCount');
+        const gridValSpan = document.getElementById('gridVal');
+        gridInput.addEventListener('input', (e) => {
+            labGridCount = parseInt(e.target.value);
+            gridValSpan.textContent = `${labGridCount}x${labGridCount}`;
+            initLabGrid();
+            drawLabArt();
+        });
+
+        const rotInput = document.getElementById('rotateStep');
+        const rotValSpan = document.getElementById('rotVal');
+        rotInput.addEventListener('input', (e) => {
+            labRotationStep = parseInt(e.target.value);
+            rotValSpan.textContent = `${labRotationStep}°`;
+            drawLabArt();
+        });
+
+        document.getElementById('shapeRule').addEventListener('change', (e) => {
+            labShapeRule = e.target.value;
+            drawLabArt();
+        });
+
+        document.querySelectorAll('.palette-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.palette-btn').forEach(b => {
+                    b.classList.remove('border-kubicek-red');
+                    b.classList.add('border-neutral-700');
+                });
+                btn.classList.remove('border-neutral-700');
+                btn.classList.add('border-kubicek-red');
+                labPalette = btn.getAttribute('data-palette');
+                drawLabArt();
+            });
+        });
+
+        function generateLabVariation() {
+            initLabGrid();
+            drawLabArt();
+        }
+
+        document.getElementById('generateLabBtn').addEventListener('click', generateLabVariation);
+
+        // Interactive Click on Lab Cell to rotate
+        labCanvas.addEventListener('click', (e) => {
+            const rect = labCanvas.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const clickY = e.clientY - rect.top;
+
+            const col = Math.floor((clickX / rect.width) * labGridCount);
+            const row = Math.floor((clickY / rect.height) * labGridCount);
+            const idx = row * labGridCount + col;
+
+            if (idx >= 0 && idx < cellRotations.length) {
+                cellRotations[idx] = (cellRotations[idx] + 1) % 4;
+                drawLabArt();
+            }
+        });
+
+        // Download Canvas Image
+        document.getElementById('downloadCanvasBtn').addEventListener('click', () => {
+            const link = document.createElement('a');
+            link.download = `kubicek-permutation-${Date.now()}.png`;
+            link.href = labCanvas.toDataURL('image/png');
+            link.click();
+        });
+
+        // Window Load & Resize handlers
+        window.addEventListener('load', () => {
+            resizeHeroCanvas();
+            initLabGrid();
+            resizeLabCanvas();
+        });
+
+        window.addEventListener('resize', () => {
+            resizeHeroCanvas();
+            resizeLabCanvas();
+        });
+    </script>
+</body>
+</html>

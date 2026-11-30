@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>title</title>
+    <link rel="shortcut icon" type="image/x-icon" href="img/favicon.png"> <!-- Favicon -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+
+    <!--SEO-->
+      <meta name="author" content="">
+      <meta name="description" content="">
+      <meta name="keywords" content="">
+    <!--end -->
+
+    <script src="https://kit.fontawesome.com/65a5635b7a.js" crossorigin="anonymous"></script><!--FONT-AWESOME - ICONS-->
+
+    <!--BOOTSTRAP 5-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!--end of BOOTSTRAP-->
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"integrity="sha256-H+K7U5CnXl1h5ywQfKtSj8PCmoN9aaq30gDh27Xc0jk="crossorigin="anonymous"></script><!-- Jquery -->
+    <link rel="stylesheet" type="text/css" href="style.css"><!--CUSTOM CSS-->
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Saira+Stencil:ital,wght@0,100..900;1,100..900&family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+
+html {
+  cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj4KICA8Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iZ3JleSIgLz4KPC9zdmc+")16 16, auto;
+}
+
+
+::selection {
+  background: rgba(255, 0, 0, 0.8);
+  color: black;
+}
+::-moz-selection {
+  background: rgba(255, 0, 0, 0.8);
+  color: black;
+}
+
+.scroll-left {
+  direction: rtl;
+  overflow-y: scroll;
+}
+
+.scroll-left > * {
+  direction: ltr;
+}
+::-webkit-scrollbar {
+    width: 12px;
+    height: 2% !important;
+  }
+
+  /* Track */
+  ::-webkit-scrollbar-track {
+    margin-top: 0px !important;
+  }
+
+  /* Handle height can be increased but not decrased byond defalut... piece of shit! */
+  ::-webkit-scrollbar-thumb {
+    background: grey;
+    /* box-shadow: 3px 2px 1px 2px white; */
+
+  }
+
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background: white;
+    border: 1px solid black;
+  }
+/*end of scroller*/
+
+
+/*FIREFOX VERSION*/
+/* Firefox only has 2 properties - This is  */
+/* Firefox only */
+@supports (-moz-appearance: none) {
+  * {
+    scrollbar-width: thin; /*Think removes the default arrows at the top and bottom of the scroller  */
+    scrollbar-color: lightgrey transparent;
+  }
+}
+
+
+/* Cursor */
+#cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    background: black;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: width 0.1s linear, height 0.1s linear;
+    will-change: width, height, transform;
+  }
+
+
+
+
+
+
+
+
+
+
+
+/* k23 file */
+:root {
+    --bg: #f7f6f4;
+    --text: #1a1a1a;
+    --muted: #6a6a6a;
+    --border: #d8d6d2;
+    --font: "Georgia", serif;
+    --sans: system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+  }
+
+  .chapter-title,
+  .preview-meta-title {
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .chapter-subtitle,
+  .preview-meta-caption {
+    font-family: var(--font);
+    color: var(--muted);
+  }
+
+  .chapter.active .chapter-title {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .preview-image-wrapper {
+  background: transparent;
+  border-radius: 4px;
+  height: 100vh !important;        /* fixed height prevents layout shift */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#preview-image{
+  max-height: 75vh !important;
+
+
+}
+
+.preview-image-wrapper img {
+  width: 100%;
+  object-fit: contain;  /* keeps aspect ratio without resizing container */
+}
+
+
+
+
+
+
+
+
+/* Menu */
+  div.sticky {
+    position: sticky;
+    top: 0;
+    background-color: transparent;
+  }
+  .menu_elem_less_margin{
+    margin-bottom: -12px !important;
+  }
+  .menu_elem {
+    width: 10px;
+    height: 20px;
+    margin-bottom: -30px;
+    transform: rotate(-45deg);
+    background-color: transparent;
+    box-sizing: content-box !important;
+  }
+  .menu_elem1 {
+    border-left: 15px solid rgb(65, 65, 65);
+    border-bottom: 15px solid rgb(65, 65, 65);
+  }
+  .menu_elem2 {
+    border-left: 15px solid rgb(94, 94, 94);
+    border-bottom: 15px solid rgb(94, 94, 94);
+  }
+  .menu_elem3 {
+    border-left: 15px solid rgb(175, 175, 175);
+    border-bottom: 15px solid rgb(175, 175, 175);
+  }
+  .menu_js::after {
+    content: '';
+    position: absolute;
+    inset: -55px;   /* expands clickable area outward */
+  }
+  .menu_js{
+    z-index: 2000;
+  }
+
+
+
+/* Big screen  */
+@media screen and (min-width: 768px) and (max-width: 2440px){
+  div.sticky {
+    position: sticky;
+    top: 0;
+    background-color: transparent;
+  }
+  .menu_elem_less_margin{
+    margin-bottom: -22px !important;
+  }
+  .menu_elem {
+    width: 20px;
+    height: 42px;
+    margin-bottom: -30px;
+    transform: rotate(-45deg);
+    background-color: transparent;
+    box-sizing: content-box !important;
+  }
+  .menu_elem1 {
+    border-left: 35px solid rgb(65, 65, 65);
+    border-bottom: 35px solid rgb(65, 65, 65);
+  }
+  .menu_elem2 {
+    border-left: 35px solid rgb(94, 94, 94);
+    border-bottom: 35px solid rgb(94, 94, 94);
+  }
+  .menu_elem3 {
+    border-left: 35px solid rgb(175, 175, 175);
+    border-bottom: 35px solid rgb(175, 175, 175);
+  }
+  .menu_js::after {
+    content: '';
+    position: absolute;
+    inset: -55px;   /* expands clickable area outward */
+  }
+  .menu_js{
+    z-index: 2000;
+  }
+}
+
+
+
+
+/* General */
+.font_typewriter{
+  font-family: "Special Elite", system-ui;
+  line-height: 18px;
+  letter-spacing: 1px;
+}
+.bg-grey{
+  background-color:grey;
+}
+.bg-lightgrey{
+  background-color:lightgrey;
+}
+.bg-white{
+  background-color:white;
+}
+
+.img_grayscale{
+  filter: grayscale(100%);
+}
+
+
+
+
+.arrow-right, .arrow-left{
+  position: relative;
+  width: 0px;
+  height: 0px;
+  margin: 0 10px
+}
+/* Shared styles for pseudo-elements */
+.arrow-right::before,
+.arrow-right::after,
+.arrow-left::before,
+.arrow-left::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 72px;
+  height: 1px;
+  background: black;
+  transform-origin: left center;
+}
+
+.arrow-right::before { top: 50%; transform: rotate(140deg); }
+.arrow-right::after  { top: 50%; transform: rotate(-140deg); }
+.arrow-left::before { top: 50%; transform: rotate(-40deg); }
+.arrow-left::after  { top: 50%; transform: rotate(40deg); }
+
+
+
+
+
+
+
+
+.box {
+  width: 99vh;
+  height: 99vh;
+  background: transparent;
+  border-left: 240px solid black;
+  border-top: 240px solid black;
+  border-radius: 100% 0 0 0;
+  position:absolute;
+}
+
+.box2{
+  position:absolute;
+  width: 99vh;
+  height: 99vh;
+  background: transparent;
+  border-left: 240px solid black;
+  border-top: 240px solid black;
+  border-radius: 100% 0 0 0;
+  transform: rotate(5deg);
+  transform-origin: 100% 100%;
+}
+
+
+
+
+
+.custom_arrow{
+    width: 65px;
+    height: 65px;
+    margin-bottom: -30px;
+    transform: rotate(45deg);
+    background-color: transparent;
+    box-sizing: content-box !important;
+    border-left: 40px solid rgb(65, 65, 65);
+    border-bottom: 40px solid rgb(65, 65, 65);
+    outline: 2px white solid;
+    outline-offset: -20px;
+    margin-left: -250px;
+    box-shadow: -20px 20px 0px 2px lightgrey;
+  }
+
+</style>
+
+
+  </head>
+<body>
+
+
+<!--
+  google:
+  'jan kubíček koupit obraz'
+  https://art-jankubicek.cz didnt make the first page... do you not want to sell the paintings?
+-->
+
+<!--* menu -->
+
+  <div class="sticky mx-3 mx-md-5">
+  <div class="position-absolute top-0 menu_js pt-2 pt-md-3">
+    <div class="menu_elem_less_margin menu_elem menu_elem1"></div>
+    <div class="menu_elem_less_margin menu_elem menu_elem2"></div>
+    <div class="menu_elem_less_margin menu_elem menu_elem3"></div>
+  </div>
+</div>
+
+
+
+  <div class="row m-0 p-0">
+    <!--* Jan Kubicek section -->
+    <div class="col-2 bg-dark vertical_col_2" style="height: 110vh;"></div>
+    <div class="col-1 bg-grey vertical_col_1" style="height: 110vh;"></div>
+    <div class="col-9 bg-white" style="height: 110vh;">
+        <div class="row h-100">
+          <div class="col-10 offset-1 p-3 d-flex justify-content-center align-items-center fs-6 " style="height: 120vh;">
+
+            <div class="p-3" style="margin-top: -15vh;">
+              <h2 class="py-3" style="letter-spacing: 3px; font-size: 11vw; line-height: 9vw; font-weight: 900; color: black; text-transform: uppercase;">Jan Kubíček</h2>
+              <p class="lead">Malíř, čelní představil konstruktivismu - 1927-2013</p>
+            </div>
+
+          </div>
+        </div>
+    </div>
+    <div class="row m-0 p-0">
+      <div class="m-0 p-0 col-2 bg-dark height_to_match_col_width1"></div>
+      <div class="m-0 p-0 col-10 bg-grey height_to_match_col_width1"></div>
+    </div>
+    <!--* END OF Jan Kubicek section -->
+
+
+
+
+    <!-- * Biography strip -->
+    <div class="row m-0 p-0">
+    <div class="col-12 bg-dark m-0 p-0">
+    <div class="row mx-0 w-100 h-100" style="padding: 10vh 0;">
+
+      <div class="row" >
+        <div class="col-xl-3 col-md-10 col-12 offset-md-2 text-secondary font_typewriter p-1">
+          <h3 class="text-secondary">2014</h3>
+          <img class="w-100 img_grayscale mb-5" src="jk3.jpg" alt="">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum, odio deserunt voluptatum sint officiis nulla perferendis error veritatis quisquam sed quos ipsa sapiente rerum, <kbd class="text-light bg-black">Lorem ipsum dolor sit amet consectetur.</kbd> porro a nihil nobis ea culpa recusandae ab expedita? Eligendi sunt possimus aliquam, ea sit blanditiis!
+        </div>
+        <div class="col-xl-3 col-md-10 col-12 offset-md-2 col-12 offset-2 offset-xl-0  mt-5 text-secondary px-xl-5 font_typewriter p-1">
+          Lorem ipsum dolor, sit amet consectetur adipisicing elit. Magni cupiditate expedita quidem pariatur. Dolore porro vero commodi voluptate, sunt, eveniet expedita necessitatibus magni praesentium atque alias temporibus corporis repellat velit laudantium soluta quaerat veritatis omnis quo, vel sit sed. Sunt, quis beatae velit
+
+          <br><br><h3 class="text-secondary">1998</h3>
+          quibusdam distinctio nostrum tempore. Maxime, dolore itaque? <kbd class="text-light bg-black">Lorem ipsum dolor sit amet.</kbd>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eos aliquam aspernatur odit numquam molestias quibusdam autem quia hic vero eum est, aperiam molestiae placeat dolorem! Dolores delectus fugiat nobis cum in reprehenderit necessitatibus ducimus ut, quo cumque commodi ad quibusdam ab ullam illum vitae, placeat voluptatem velit debitis! Pariatur aut aspernatur ab? Praesentium delectus magni eos enim quidem harum quod, ratione ea Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quia, repudiandae?
+        </div>
+
+        <div class="col-xl-3 col-md-10 col-12 offset-md-2 col-12 mt-5 offset-2 offset-xl-0 text-secondary px-xl-5 font_typewriter p-1">
+          <h3 class="text-secondary">1998</h3>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae corrupti alias optio aspernatur delectus mollitia atque provident reprehenderit, aliquam adipisci eos? Repellat hic ratione ea facere laboriosam expedita, natus sit neque iure explic Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptatem corrupti
+            <br><br><h3 class="text-secondary">1971</h3>
+            itaque, amet dignissimos excepturi, labore reiciendis eius consequatur dolores eveniet magni, deserunt cupiditate quis alias suscipit nihil voluptatum odit commodi?
+        </div>
+
+      </div>
+    </div>
+    </div>
+    <!-- * END OF: Biography strip -->
+
+
+
+    <div class="row m-0 p-0 height_to_match_col_width1">
+      <div class="col-xl-9 col-10 h-100 bg-lightgrey"></div>
+      <div class="col-1 h-100 bg-lightgrey"></div> <!-- The column has to be included else (if col-10 is used instead) there will be cca 1px misalignment  -->
+      <div class="col-xl-2 col-1 h-100 bg-dark">
+      </div>
+    </div>
+
+
+
+    <!--* The black space -->
+    <div class="m-0 col-10 col-xl-9 bg-white" style="height: 115vh;">
+        <div class="row h-100">
+          <div class="col-10 offset-1 p-3 fs-6 " style="height: 115vh;">
+            <div class="position-relative h-100">
+
+                <div class="row container mx-4 h-100">
+                  <!-- *Chapters menu -->
+                  <div class="col-12 col-lg-5">
+                    <div class="position-absolute" style="top: 50%; transform: translateY(-50%);">
+                      <h1 class="fs-4 text-uppercase mb-3">Dílo</h1>
+                      <section class="border-top" id="chapters"></section>
+                    </div>
+                  </div>
+                  <!-- *Image -->
+                  <aside class="col-12 col-lg-7 h-100">
+                    <div class="h-100 d-flex align-items-center justify-content-center">
+                      <div class="preview-image-wrapper overflow-hidden">
+                        <img id="preview-image" src="jk1.jpg" alt="" class="img-fluid" />
+                      </div>
+                    </div>
+
+
+
+                    <!-- * Gallery preview -->
+                    <div class="d-flex justify-content-center bg-lightgrey bottom_strip" style="margin-top: -15vh;">
+                      <img class="py-2 px-3" style="height: 100px; width: auto;" src="x4.jpg" alt="">
+                      <img class="py-2 px-3" style="height: 100px; width: auto;" src="x3.jpg" alt="">
+                      <img class="py-2 px-3" style="height: 100px; width: auto;" src="x2.jpg" alt="">
+                      <img class="py-2 px-3" style="height: 100px; width: auto;" src="x1.jpg" alt="">
+                    </div>
+                  </aside>
+                </div>
+
+
+
+              <script>
+                const chapters = [
+                  {
+                    title: "Origins",
+                    subtitle: "Počátky",
+                    image: "x1.jpg",
+                    caption: "Oil on canvas, 1994. One of the first works in which the emerging geometry appears."
+                  },
+                  {
+                    title: "Od písma ke znaku",
+                    subtitle: "Muted tones, restrained gesture",
+                    image: "x2.jpg",
+                    caption: "A period marked by reduced palette and introspective compositions."
+                  },
+                  {
+                    title: "Konstruktivismus",
+                    subtitle: "A decisive shift in palette",
+                    image: "x3.jpg",
+                    caption: "The first sustained exploration of light as structural element rather than backdrop."
+                  },
+                  {
+                    title: "Řád a náhoda",
+                    subtitle: "Flow, reflection, dissolution",
+                    image: "kubicek_img3.jpg",
+                    caption: "A series of works responding to the same stretch of river over several years."
+                  },
+                  {
+                    title: "Forma a akce",
+                    subtitle: "Flow, reflection, dissolution",
+                    image: "x4.jpg",
+                    caption: "A series of works responding to the same stretch of river over several years."
+                  },
+                  {
+                    title: "Řád a náhoda",
+                    subtitle: "Flow, reflection, dissolution",
+                    image: "x4.jpg",
+                    caption: "A series of works responding to the same stretch of river over several years."
+                  },
+                  {
+                    title: "Dislokace, dimenze, přeskupování",
+                    subtitle: "Flow, reflection, dissolution",
+                    image: "x4.jpg",
+                    caption: "A series of works responding to the same stretch of river over several years."
+                  },
+                  {
+                    title: "Pozdní dílo",
+                    subtitle: "Flow, reflection, dissolution",
+                    image: "x4.jpg",
+                    caption: "A series of works responding to the same stretch of river over several years."
+                  },
+                ];
+
+                const container = document.getElementById("chapters");
+                const previewImage = document.getElementById("preview-image");
+                const previewTitle = document.getElementById("preview-title");
+                const previewCaption = document.getElementById("preview-caption");
+
+                function renderChapters() {
+                  chapters.forEach((ch, i) => {
+                    const el = document.createElement("div");
+                    el.className = "chapter py-3 border-bottom";
+                    el.style.cursor = "pointer";
+
+                    el.innerHTML = `
+                      <div class="chapter-title fs-6">${ch.title}</div>
+                      <div class="chapter-subtitle fs-6">${ch.subtitle}</div>
+                    `;
+
+                    el.addEventListener("mouseenter", () => {
+                      if (window.innerWidth > 800) setActive(i);
+                    });
+
+                    el.addEventListener("click", () => setActive(i));
+
+                    container.appendChild(el);
+                  });
+                }
+
+                function setActive(i) {
+                  const ch = chapters[i];
+                  previewImage.src = ch.image;
+                  previewTitle.textContent = ch.title;
+                  previewCaption.textContent = ch.caption;
+
+                  document.querySelectorAll(".chapter").forEach((el, idx) => {
+                    el.classList.toggle("active", idx === i);
+                  });
+                }
+
+                renderChapters();
+                setActive(0);
+              </script>
+
+
+              <!-- *Arc -->
+              <!-- <div class="box"></div> -->
+
+              <!-- <div class="box2"></div> -->
+              <!-- <div class="position-absolute" style="background-color: rgba(102,102, 102, 0.8); margin: 0; position: absolute; top: 50%; left: 50%; -ms-transform: translate(-50%, -50%); transform: translate(-50%, -50%); height: 30vh; width: 30vh;">asdiojdso</div> -->
+            </div>
+
+              <div class="position-relative">
+
+
+<!-- *custom arrow
+  <div class="absolute mx-3 mx-md-5">
+    <div class="position-absolute top-0 menu_js pt-2 pt-md-3">
+      <div class="custom_arrow"></div>
+    </div>
+  </div>
+ -->
+
+
+
+              </div>
+          </div>
+
+        </div>
+    </div>
+
+
+    <!-- *Sidelines  -->
+    <div class="m-0 col-1 bg-lightgrey" style="height: 115vh;"></div>
+    <div class="m-0 col-1 col-xl-2 bg-dark" style="height: 115vh;">
+
+      <div class="d-none d-xl-block">
+        <div class="px-2 text-end  my-5 font_typewriter  text-secondary  ">
+          <h3>1963</h3>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae corrupti alias optio aspernatur delectus mollitia atque provident reprehenderit, aliquam adipisci eos? Repellat hic ratione ea facere laboriosam expedita, natus sit neque iure explic Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptatem corrupti itaque,
+        </div>
+
+        <div class="px-2 text-start  font_typewriter  text-secondary" style="margin-top: 150px;">
+          <h3>1953</h3>
+            Loremnte rerum, <kbd class="text-light bg-black">Lorem ipsum dolor sit amet consectetur.</kbd> porro a nihil nobis ea culpa recusandae ab expedita? Eligendi sunt itaque,
+        </div>
+
+        <div class="px-2 text-end  font_typewriter  text-secondary" style="margin-top: 150px;">
+          <h3>1963</h3>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae corrupti alias optio aspernatur delectus mollitia atque provident reprehenderit, aliquam adipisci eos? Repellat hic ratione ea facere laboriosam expedita, natus sit neque iure explic Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptatem corrupti itaque,
+        </div>
+      </div>
+
+    </div>
+
+
+    <div class="row m-0 p-0 height_to_match_col_width1">
+      <div class="m-0 col-xl-9 col-10 bg-lightgrey"></div>
+      <div class="m-0 col-1 bg-lightgrey"></div>
+      <div class="m-0 col-xl-2 col-1 bg-dark"></div>
+    </div>
+
+    <div class="m-0 col-12 bg-dark py-5">
+
+      <div class="row py-5">
+        <div class="px-3 col-xl-3 col-12 font_typewriter offset-1 text-secondary p-1">
+          <h3 class="text-secondary">2014</h3>
+          <img src="jk3.jpg" style="width: 100%; filter: grayscale(100%); margin-bottom: 20px; " alt="">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum, odio deserunt voluptatum sint officiis nulla perferendis error veritatis quisquam sed quos ipsa sapiente rerum, <kbd class="text-light bg-black">Lorem ipsum dolor sit amet consectetur.</kbd> porro a nihil nobis ea culpa recusandae ab expedita?
+        </div>
+        <div class="px-3 col-xl-3 col-12 font_typewriter  mt-5 text-secondary" >
+          <!-- <h3 class="text-light">1968</h3> -->
+          Lorem ipsum dolor, sit amet consectetur adipisicing elit. Magni cupiditate expedita quidem pariatur. Dolore porro vero commodi voluptate, sunt, eveniet expedita necessitatibus magni praesentium atque alias temporibus corporis repellat velit laudantium soluta quaerat veritatis omnis quo, vel sit sed. Sunt, quis beatae velit quibusdam distinctio nostrum tempore. Maxime, dolore itaque? <kbd class="text-light bg-black">Lorem ipsum dolor sit amet.</kbd>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eos aliquam aspernatur odit numquam molestias quibusdam autem quia hic vero eum est, aperiam molestiae placeat dolorem! Dolores delectus fugiat
+          <br> <br><br><h3 class="text-secondary">2014</h3>
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci dolore eius deleniti magnam modi ut atque optio inventore doloribus recusandae? Lorem ipsum dolor sit amet consectetur, adipisicing elit. Fugiat, aspernatur.
+        </div>
+
+        <div class="px-3 col-xl-3 col-12 mt-5 font_typewriter  text-secondary  ">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae corrupti alias optio aspernatur delectus mollitia atque provident reprehenderit, aliquam adipisci eos? Repellat hic ratione ea facere laboriosam expedita, natus sit neque iure explic Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptatem corrupti
+            <br> <br><br><h3 class="text-secondary">2014</h3>itaque, amet dignissimos excepturi, labore reiciendis eius consequatur dolores eveniet magni, deserunt cupiditate quis alias suscipit nihil voluptatum odit commodi?
+            itaque, amet dignissimos excepturi, labore reiciendis eius consequatur dolores eveniet magni, deserunt cupiditate quis alias suscipit nihil voluptatum odit commodi?
+            itaque, amet dignissimos excepturi, labore reiciendis eius consequatur dolores eveniet magni, deserunt cupiditate quis alias suscipit nihil voluptatum odit commodi?
+        </div>
+
+
+      </div>
+    </div>
+
+    <div class="row m-0 p-0 height_to_match_col_width1">
+      <div class="m-0 col-1 bg-dark"></div>
+      <div class="m-0 col-11 bg-grey"></div>
+    </div>
+
+    <div class="m-0 col-1 bg-dark" style="height: 120vh;"></div>
+    <div class="m-0 col-1 bg-grey" style="height: 120vh;"></div>
+    <!-- <div class="m-0 col-10 position-relative"> -->
+    <div class="m-0 col-10 position-relative" style="filter: grayscale(100%); height: 120vh; background-image: url('tomas_soucek_foto.jpg'); background-size: cover; background-repeat: no-repeat;">
+
+    <div class="h-100 d-flex justify-content-center align-items-center">
+      <div class="scroll-left" style="height: 40vw; width: 40vw; background:rgba(180,180,180, 0.4); overflow-y: scroll; border-bottom: 1px grey solid; outline: 30px solid rgba(180,180,180, 0.4);">
+        <div class="text-dark  px-3 px-xl-5 lead">
+        <h1 class="fs-4 text-uppercase mb-3">Výstavy</h1>
+          <p class="fs-5" style="">
+            <h4 class="chapter-title fs-6">2021</h4>
+             <span class="chapter-subtitle fs-6">Jan Kubíček: Řád a náhoda, GASK, Kutná Hora (duben–říjen)</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2020</h4>
+             <span class="chapter-subtitle fs-6">Jan Kubíček: Fotografická tvorba, Galerie města Kolína</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">Jan Kubíček: Fotografie, Galerie Pecka, Praha</span><br>
+             <span class="chapter-subtitle fs-6">Jan Kubíček: Akce, Fotograf Gallery, Praha</span><br>
+             <span class="chapter-subtitle fs-6">Jan Kubíček: Dělené kruhy a půlkruhy, Dynamo design, Praha</span><br>
+             <h4 class="chapter-title fs-6">2017</h4>
+             <span class="chapter-subtitle fs-6">Jan Kubíček, Galerie Zavodny, Mikulov</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2016</h4>
+             <span class="chapter-subtitle fs-6">Jan Kubíček: Fotografie, Galerie Josefa Sudka, Praha</span><br>
+             <span class="chapter-subtitle fs-6">Jan Kubíček: Cesta do budoucnosti, Galerie Miroslava Kubíka, Litomyšl</span><br>
+             <span class="chapter-subtitle fs-6">Hans Jörg Glattfelder / Jan Kubíček, Galerie Žaloudek, Praha</span><br>
+             <span class="chapter-subtitle fs-6">Jan Kubíček: Ein Prager Konstruktivist, Hubertus Schoeller Stiftung, Düren, Německo</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2015</h4>
+             <span class="chapter-subtitle fs-6">Jan Kubíček: Výběr z rané tvorby, Galerie města Kolína</span><br>
+             <span class="chapter-subtitle fs-6">Jan Kubíček: Ein tschechischer Konstruktivist, Erfurt, Německo</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2014</h4>
+             <span class="chapter-subtitle fs-6">2014Jan Kubíček. Galerie Caesar, Olomouc</span><br>
+             <span class="chapter-subtitle fs-6">Jan Kubíček: Retrospektiva. Galerie hlavního města Prahy, Praha</span><br>
+             <span class="chapter-subtitle fs-6">Jan Kubíček: Objekty. Galerie Kuzebauch, Praha</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2013</h4>
+             <span class="chapter-subtitle fs-6">Vzpomínka na Jana Kubíčka. Museum Kampa, Praha</span><br>
+             <span class="chapter-subtitle fs-6">Pavel Hayek und Jan Kubíček. Galerie Hoffmann, Görbelheimer Mühle, Friedberg, Německo</span><br>
+             <span class="chapter-subtitle fs-6">Jan Kubíček: Systémy, struktury a progrese. AP atelier arch. Pleskota, Praha</span><br>
+             <span class="chapter-subtitle fs-6">Jan Kubíček, Kateřina Zvelebilová: Dvě brány, jeden svět. Galerie 1. patro, Praha</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2012</h4>
+             <span class="chapter-subtitle fs-6">Jan Kubíček: Systémy a geokonstrukce. Museum Kampa, Praha</span><br>
+             <h4 class="chapter-title fs-6">2011</h4>
+             <span class="chapter-subtitle fs-6">Jan Kubíček: Geokonstrukce, systémy a náhody. Galerie Zlatá husa, Praha</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">2010Jan Kubíček: Forma - akce (ze soukromé sbírky). Geofyzikální ústav ve spolupráci s Archivem výtvarného umění o.s., Praha</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">Jan Kubíček (hlavní host 8. fotografického festivalu Funkeho Kolín), Dvořákovo muzeum Kolínska, Kolín 2009</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">Jan Kubíček/Kateřina Zvelebilová: Spolu. Regionální muzeum Kolín</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">Jan Kubíček: Cykly (1951–1985) - Fotografie. Muzeum Boskovicka, Boskovice</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">Jan Kubíček: Cykly (1951–1985) - Fotografie. Galerie Zlatá husa, Praha</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">2009Jan Kubíček: Fotografie a fotogramy z let 1962–1985. Dvořákovo muzeum Kolínska, Kolín</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">2008Jan Kubíček: Geokonstrukce. Galerie Pecka, Praha</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">2006Jan Kubíček: Grafika. Galerie moderního umění v Hradci Králové, Hradec Králové</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">2001Jan Kubíček: Obrazy. Galerie Caesar, Olomouc</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">Jan Kubíček: Retro. Lounská výstavní síň Telecom, Louny</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">2000Jan Kubíček: Forma, projekt, řád. Galerie Václava Špály, Praha</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">Cena Vladimíra Boudníka 1999. Staroměstská radnice, Praha</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">1998Pavel Hayek, Jan Kubíček. Galerie Aspekt, Brno</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">Jan Kubíček: Obrazy. Výstavní síň Sokolská 26, Ostrava</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">1995Jan Kubíček: Systémy a série. Výstavní síň Husova, Praha</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">Jan Kubíček: Obrazy z počátku 60. let. Galerie 60‘/70‘, Praha</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">1994Jan Kubíček. Galerie Ruce, Praha</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">1993Jan Kubíček: Gemälde 1958–1993. Wilhelm-Hack-Museum, Ludwigshafen am Rhein</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">1992Jan Kubíček: Principy, systémy, konstrukce. Dům umění města Brna, Brno</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">1990Jan Kubíček: Bilder - objekte - zeichnungen 1968–1990. Galerie Hoffmann, Friedberg</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">1989Jan Kubíček. Kulturní středisko Opatov, Praha</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">1988Jan Kubíček: Fotografie/Fotogramy. Malá galerie Na Hradbách, Kolín</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">1986Jan Kubíček: Forma – akce. Divadlo hudby OKS, Olomouc</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">Jan Kubíček: Ilustrace. Artotéka, Obvodní knihovna v Praze 4, Praha</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">1985Jan Kubíček: Fotografie a Fotogramy. Kabinet fotografie J. Funkeho, Dům pánů z Kunštátu, Brno</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">1984Jan Kubíček: Ilustrace. Rodný dům Václava Šolce, Sobotka</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">1979Jacques Baruch Gallery, Chicago</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">1970Jan Kubíček. Galerie B. Rejta, Louny</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">1969Jan Kubíček. Galerie Schűtze, Bad Godesberg</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">Jan Kubíček. Galerie V. Špály, Praha</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">1968Jan Kubicek. Galerie du Disque Rouge, Brusel</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">Jan Kubicek. Galerie Teufel, Koblenz</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">1967Jan Kubíček: Obrazy. Galerie Jaroslava Krále, Brno</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">Jan Kubíček. Regionální muzeum v Kolíně, Kolín</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">1966Jan Kubíček: Grafika, kresby, ilustrace. Lidová knihovna Třebíč</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">1965Jan Kubíček: Grafiky, koláže a kresby. Galerie Hollar, Praha</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">1962Kresby a grafiky Jana Kubíčka. Divadlo Na Zábradlí, Praha</span><br>
+             <hr>
+             <h4 class="chapter-title fs-6">2019</h4>
+             <span class="chapter-subtitle fs-6">1953Jiří Balcar a Jan Kubíček. Regionální muzeum v Kolíně (s J. Balcarem)</span><br>
+             <hr>
+          </p>
+        </div>
+      </div>
+    </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="row m-0 p-0 height_to_match_col_width1">
+      <div class="m-0 col-1 bg-dark"></div>
+      <div class="m-0 col-11 bg-grey"></div>
+    </div>
+    <div class="12 bg-dark" style="height: 50vh;"></div>
+
+
+      <div class="col-6 offset-3 position-relative" style="padding: 10vh 0px;">
+        <!--* Top L -->
+        <div style="position: absolute; border-left: 40px solid grey; border-top: 40px solid grey; background: transparent; margin: -80px; height: 100px; width: 80px; box-shadow: -32px -32px 0px 1px black;"></div>
+
+        <p class="fs-3 p-3">
+          <span  style="background-color: rgba(85, 85, 85, 0.2); color: black; font-weight: 200"> Lorem ipsum dolor sit amet consectetur adipisicing elit. Saepe, repellat! Necessitatibus a in eaque ducimus, unde sed dolorem tempore libero dicta. Sed ipsam nihil odit tenetur neque ipsum temporibus culpa beatae aliquid harum nam consectetur quaerat fugiat inventore debitis nesciunt, tempore vel earum? Provident delectus dolores sed, illum in et ipsum amet deserunt voluptas inventore corrupti labore voluptate cumque. Laudantium ipsa expedita itaque id nulla et cupiditate perspiciatis laborum at facere natus sit, dolor error quo quibusdam voluptates fuga sint delectus incidunt ad voluptatibus porro? Doloribus minima ipsa quibusdam corrupti, culpa nihil praesentium eius? Quaerat enim tenetur voluptatem aliquid tempore. Lorem ipsum dolor sit, amet consectetur adipisicing elit. Animi, veritatis id exercitationem deleniti distinctio, temporibus, ipsa quo mollitia repellat impedit sint accusantium. Mollitia numquam facere nulla aut! Ea consequatur cupiditate earum asperiores tempore voluptatibus aspernatur, excepturi aliquid adipisci harum eveniet commodi amet sapiente cumque dolores totam quidem neque impedit quisquam possimus enim iste reiciendis deleniti error. Dolor eligendi eaque molestias facere perspiciatis magnam repellat ipsum excepturi magni iusto libero vel placeat accusamus aspernatur alias harum sed quae laboriosam, impedit fugiat et pariatur facilis enim aut. Obcaecati nihil dolores veritatis laudantium tempore ut eaque fugiat, iure voluptas maiores quod temporibus ducimus?
+          </span>
+        </p>
+        <!--* Bottom L -->
+        <div style="position: absolute; bottom: 0; right: 0; border-right: 40px solid grey; border-bottom: 40px solid grey; background: transparent; margin: -30px; height: 100px; width: 80px; box-shadow: 32px 32px 0px 1px black;"></div>
+      </div>
+
+    </div>
+
+
+
+    </div>
+  </div>
+
+
+
+  <script>
+    const col1 = document.querySelector('div.col-1');
+    const hor_cols1 = document.querySelectorAll('div.height_to_match_col_width1');
+
+    function syncHeight() {
+      hor_cols1.forEach(item=>{
+        item.style.height = col1.offsetWidth + 'px'; // offsetWidth is width including padding and borders
+      })
+
+    }
+
+    window.addEventListener('resize', syncHeight);
+    syncHeight();
+  </script>
+
+<!--CUSTOM JS-->
+<script src="script.js"></script>
+</body>
+</html>

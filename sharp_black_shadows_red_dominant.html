@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jan Kubíček — Konstruktivismus & Řád (1927–2013)</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Saira+Stencil+One&family=Special+Elite&family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome -->
+  <script src="https://kit.fontawesome.com/65a5635b7a.js" crossorigin="anonymous"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cBlack: '#0d0d0d',
+            cWhite: '#f5f4f0',
+            cGrayDark: '#1f1f1f',
+            cGrayMid: '#4a4a4a',
+            cGrayLight: '#d4d2cb',
+            cRed: '#e63946',
+            cAccentYellow: '#f4a261'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            stencil: ['"Saira Stencil One"', 'sans-serif'],
+            typewriter: ['"Special Elite"', 'monospace'],
+            mono: ['"Roboto Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1f1f1f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #e63946;
+      border-radius: 0px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f5f4f0;
+    }
+
+    ::selection {
+      background: #e63946;
+      color: #ffffff;
+    }
+
+    /* Custom Cursor (Desktop) */
+    @media (pointer: fine) {
+      body {
+        cursor: none;
+      }
+      #custom-cursor {
+        position: fixed;
+        width: 20px;
+        height: 20px;
+        border: 2px solid #e63946;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition: transform 0.08s ease-out, width 0.15s ease, height 0.15s ease, background-color 0.15s ease;
+      }
+      #custom-cursor-dot {
+        position: fixed;
+        width: 4px;
+        height: 4px;
+        background-color: #0d0d0d;
+        pointer-events: none;
+        z-index: 10000;
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    /* Constructivist Custom L-Shapes & Borders */
+    .l-bracket-top-left {
+      position: absolute;
+      top: -16px;
+      left: -16px;
+      width: 40px;
+      height: 40px;
+      border-top: 6px solid #0d0d0d;
+      border-left: 6px solid #0d0d0d;
+    }
+
+    .l-bracket-bottom-right {
+      position: absolute;
+      bottom: -16px;
+      right: -16px;
+      width: 40px;
+      height: 40px;
+      border-bottom: 6px solid #e63946;
+      border-right: 6px solid #e63946;
+    }
+
+    /* Geometric Grid Pattern Background */
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    }
+    .bg-grid-dark {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    }
+
+    /* Active Chapter Highlight Styling */
+    .chapter-item {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .chapter-item.active {
+      background-color: #0d0d0d;
+      color: #f5f4f0;
+      border-left: 6px solid #e63946;
+      transform: translateX(8px);
+    }
+    .chapter-item.active .chapter-sub {
+      color: #d4d2cb;
+    }
+
+    /* Smooth Image Transition */
+    .artwork-fade {
+      transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    }
+
+    /* Diagonal Stencil Accent Strip */
+    .constructivist-strip {
+      background: repeating-linear-gradient(
+        -45deg,
+        #0d0d0d,
+        #0d0d0d 12px,
+        #e63946 12px,
+        #e63946 24px
+      );
+    }
+  </style>
+</head>
+<body class="bg-cWhite text-cBlack font-sans antialiased selection:bg-cRed selection:text-white overflow-x-hidden min-h-screen">
+
+  <!-- Custom Cursor Elements -->
+  <div id="custom-cursor" class="hidden md:block"></div>
+  <div id="custom-cursor-dot" class="hidden md:block"></div>
+
+  <!-- STICKY TOP GEOMETRIC HEADER / NAVIGATION -->
+  <header class="sticky top-0 z-50 bg-cWhite/95 backdrop-blur-md border-b-4 border-cBlack px-4 lg:px-8 py-3 transition-all">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+      <!-- Brand Logo / Monogram -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 bg-cBlack text-cWhite flex items-center justify-center font-stencil text-2xl group-hover:bg-cRed transition-colors relative overflow-hidden">
+          <span class="z-10">JK</span>
+          <div class="absolute inset-0 bg-cRed transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
+        </div>
+        <div class="leading-none">
+          <span class="font-stencil text-lg md:text-xl tracking-wider block uppercase">JAN KUBÍČEK</span>
+          <span class="font-mono text-xs text-cGrayMid tracking-widest uppercase">Konstruktivismus • 1927–2013</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav items -->
+      <nav class="hidden md:flex items-center gap-8 font-mono text-sm uppercase tracking-wider font-semibold">
+        <a href="#hero" class="hover:text-cRed transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-cRed hover:after:w-full after:transition-all">Úvod</a>
+        <a href="#dilo" class="hover:text-cRed transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-cRed hover:after:w-full after:transition-all">Dílo</a>
+        <a href="#biografie" class="hover:text-cRed transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-cRed hover:after:w-full after:transition-all">Biografie</a>
+        <a href="#vystavy" class="hover:text-cRed transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-cRed hover:after:w-full after:transition-all">Výstavy</a>
+        <a href="#manifest" class="hover:text-cRed transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-cRed hover:after:w-full after:transition-all">Manifest</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle Button (Constructivist Arrows Chevron) -->
+      <button id="menu-toggle" aria-label="Toggle Navigation Menu" class="md:hidden flex flex-col items-center justify-center w-10 h-10 border-2 border-cBlack bg-cWhite hover:bg-cBlack hover:text-cWhite transition-colors">
+        <i class="fa-solid fa-bars text-lg" id="menu-icon"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t-2 border-cBlack mt-3 pt-3 pb-2 flex flex-col gap-3 font-mono text-sm uppercase font-bold tracking-wider">
+      <a href="#hero" class="mobile-link px-3 py-2 hover:bg-cBlack hover:text-cWhite transition-colors">Úvod</a>
+      <a href="#dilo" class="mobile-link px-3 py-2 hover:bg-cBlack hover:text-cWhite transition-colors">Dílo</a>
+      <a href="#biografie" class="mobile-link px-3 py-2 hover:bg-cBlack hover:text-cWhite transition-colors">Biografie</a>
+      <a href="#vystavy" class="mobile-link px-3 py-2 hover:bg-cBlack hover:text-cWhite transition-colors">Výstavy</a>
+      <a href="#manifest" class="mobile-link px-3 py-2 hover:bg-cBlack hover:text-cWhite transition-colors">Manifest</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="relative min-h-[85vh] flex items-center bg-grid-pattern border-b-4 border-cBlack py-12 px-4 lg:px-12 overflow-hidden">
+
+    <!-- Background Floating Geometric Shapes -->
+    <div class="absolute right-[5%] top-[10%] w-64 h-64 border-[24px] border-cBlack rounded-full opacity-10 pointer-events-none transform rotate-12"></div>
+    <div class="absolute right-[15%] bottom-[5%] w-80 h-80 border-t-[40px] border-l-[40px] border-cRed opacity-15 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+
+      <!-- Text Content -->
+      <div class="lg:col-span-7 flex flex-col items-start space-y-6">
+        <div class="inline-flex items-center gap-2 bg-cBlack text-cWhite px-3 py-1 font-mono text-xs uppercase tracking-widest border-l-4 border-cRed">
+          <span>Český Konstruktivismus & Geometrie</span>
+        </div>
+
+        <h1 class="font-stencil text-5xl sm:text-7xl xl:text-8xl leading-none tracking-tight text-cBlack uppercase">
+          JAN<br>
+          <span class="text-cRed inline-block transform hover:translate-x-2 transition-transform">KUBÍČEK</span>
+        </h1>
+
+        <p class="font-typewriter text-lg sm:text-xl text-cGrayMid max-w-2xl leading-relaxed">
+          Přední představitel českého konstruktivismu, konkrétního umění a vizuální poezie. Zkoumal řád, náhodu, dislokace geometrických tvarů a systémové dělení ploch.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap gap-4 pt-4 font-mono text-sm">
+          <a href="#dilo" class="bg-cBlack text-cWhite px-6 py-3.5 font-bold uppercase tracking-wider hover:bg-cRed hover:text-white transition-all shadow-[4px_4px_0px_0px_rgba(230,57,70,1)] border-2 border-cBlack">
+            Prozkoumat dílo <i class="fa-solid fa-arrow-down-long ml-2"></i>
+          </a>
+          <a href="#vystavy" class="bg-cWhite text-cBlack px-6 py-3.5 font-bold uppercase tracking-wider hover:bg-cBlack hover:text-cWhite transition-all border-2 border-cBlack shadow-[4px_4px_0px_0px_rgba(13,13,13,1)]">
+            Přehled výstav
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Visual Constructivist Framing Box -->
+      <div class="lg:col-span-5 relative">
+        <div class="relative bg-cWhite border-4 border-cBlack p-6 shadow-[12px_12px_0px_0px_rgba(13,13,13,1)]">
+          <!-- Framing L-Shapes -->
+          <div class="l-bracket-top-left"></div>
+          <div class="l-bracket-bottom-right"></div>
+
+          <!-- Hero Artwork SVG Illustration -->
+          <div class="aspect-square bg-cWhite border-2 border-cBlack p-4 flex items-center justify-center relative overflow-hidden">
+            <svg viewBox="0 0 400 400" class="w-full h-full max-w-[340px]">
+              <!-- Grid background lines -->
+              <line x1="0" y1="200" x2="400" y2="200" stroke="#0d0d0d" stroke-width="2"/>
+              <line x1="200" y1="0" x2="200" y2="400" stroke="#0d0d0d" stroke-width="2"/>
+              <line x1="0" y1="0" x2="400" y2="400" stroke="#d4d2cb" stroke-width="1" stroke-dasharray="4"/>
+
+              <!-- Rotated Constructivist Elements -->
+              <rect x="50" y="50" width="150" height="150" fill="none" stroke="#0d0d0d" stroke-width="8" />
+              <rect x="120" y="120" width="160" height="160" fill="#e63946" opacity="0.85" />
+              <circle cx="200" cy="200" r="110" fill="none" stroke="#0d0d0d" stroke-width="12" stroke-dasharray="40 20"/>
+
+              <!-- Dislocated Quarter Circle -->
+              <path d="M 200,200 A 100,100 0 0,1 300,200 L 200,200 Z" fill="#0d0d0d" transform="translate(15, -15)"/>
+
+              <line x1="50" y1="350" x2="350" y2="350" stroke="#e63946" stroke-width="6"/>
+            </svg>
+          </div>
+
+          <div class="mt-4 pt-3 border-t-2 border-cBlack flex items-center justify-between font-mono text-xs text-cGrayMid">
+            <span class="font-bold text-cBlack">Forma a Akce (Geokonstrukce)</span>
+            <span>1974 • Olej na plátně</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIAGONAL CONSTRUCTIVIST STRIP SEPARATOR -->
+  <div class="h-6 constructivist-strip border-b-4 border-cBlack"></div>
+
+  <!-- INTERACTIVE PORTFOLIO SECTION ("DÍLO") -->
+  <section id="dilo" class="py-16 px-4 lg:px-12 bg-cWhite border-b-4 border-cBlack">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b-4 border-cBlack pb-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-cRed font-bold block mb-1">Katalog tvorby</span>
+          <h2 class="font-stencil text-4xl sm:text-5xl uppercase text-cBlack">Dílo & Cykly</h2>
+        </div>
+        <p class="font-typewriter text-cGrayMid text-sm max-w-md mt-2 md:mt-0">
+          Prohlížejte jednotlivé cykly podle systematických principů, dělení kruhů a progresivních struktur.
+        </p>
+      </div>
+
+      <!-- Main Interactive Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left: Chapter List Menu -->
+        <div class="lg:col-span-5 bg-cWhite border-4 border-cBlack p-4 shadow-[8px_8px_0px_0px_rgba(13,13,13,1)]">
+          <div class="bg-cBlack text-cWhite px-4 py-2 font-mono text-xs uppercase tracking-wider font-bold mb-3 flex items-center justify-between">
+            <span>Kapitoly a cykly</span>
+            <i class="fa-solid fa-list-ul text-cRed"></i>
+          </div>
+
+          <div id="chapters-list" class="space-y-2 max-h-[520px] overflow-y-auto pr-1">
+            <!-- Dynamically Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Right: Active Artwork Display Box -->
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="bg-cWhite border-4 border-cBlack p-6 shadow-[10px_10px_0px_0px_rgba(13,13,13,1)] relative">
+
+            <!-- Framing Corner Brackets -->
+            <div class="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-cBlack"></div>
+            <div class="absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-cBlack"></div>
+            <div class="absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-cBlack"></div>
+            <div class="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-cBlack"></div>
+
+            <!-- Artwork Container -->
+            <div class="bg-cWhite border-2 border-cBlack p-4 min-h-[360px] md:min-h-[420px] flex items-center justify-center overflow-hidden relative" id="artwork-viewport">
+              <div id="artwork-svg-container" class="w-full h-full flex items-center justify-center artwork-fade">
+                <!-- Dynamic SVG Artwork Inserted by JS -->
+              </div>
+            </div>
+
+            <!-- Artwork Metadata -->
+            <div class="mt-6 border-t-2 border-cBlack pt-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 id="preview-title" class="font-stencil text-2xl text-cBlack uppercase">Název Díla</h3>
+                <span id="preview-year" class="bg-cRed text-white font-mono text-xs px-2 py-1 font-bold">1968</span>
+              </div>
+              <p id="preview-subtitle" class="font-mono text-xs text-cRed uppercase tracking-wider font-semibold mb-2">Podnázev cyklu</p>
+              <p id="preview-caption" class="font-typewriter text-sm text-cGrayMid leading-relaxed">Popis díla a struktury.</p>
+            </div>
+          </div>
+
+          <!-- Thumbnail Strip Picker -->
+          <div class="mt-6 border-2 border-cBlack bg-cWhite p-3 shadow-[6px_6px_0px_0px_rgba(13,13,13,1)]">
+            <span class="font-mono text-xs uppercase text-cGrayMid font-bold block mb-2">Rychlý náhled cyklů:</span>
+            <div id="thumbnail-strip" class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+              <!-- Dynamically Populated Thumbnails -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BIOGRAPHY & CHRONOLOGY STRIP -->
+  <section id="biografie" class="py-16 px-4 lg:px-12 bg-cBlack text-cWhite border-b-4 border-cBlack bg-grid-dark relative">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b-2 border-cGrayMid pb-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-cRed font-bold block mb-1">Životní dráha</span>
+          <h2 class="font-stencil text-4xl sm:text-5xl uppercase text-cWhite">Biografie & Milníky</h2>
+        </div>
+        <p class="font-typewriter text-cGrayLight text-sm max-w-md mt-2 md:mt-0">
+          Od kolínských počátků a akční fotografie přes vizuální poezii po mezinárodní uznání v německých konstruktivistických okruzích.
+        </p>
+      </div>
+
+      <!-- Timeline Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Timeline Item 1 -->
+        <div class="border-2 border-cGrayMid p-6 bg-cGrayDark/80 hover:border-cRed transition-colors relative group">
+          <div class="absolute -top-4 left-4 bg-cRed text-white font-mono text-sm px-3 py-0.5 font-bold border border-cWhite">
+            1927–1957
+          </div>
+          <h3 class="font-stencil text-xl text-cWhite uppercase mt-2 mb-3">Počátky a Studia</h3>
+          <p class="font-typewriter text-sm text-cGrayLight leading-relaxed">
+            Narozen v Kolíně. Studoval na VŠUP v Praze u prof. Antonína Pelce. Raná tvorba byla ovlivněna frotáží, strukturální grafikou a prostředím rodného Polabí.
+          </p>
+          <div class="mt-4 pt-3 border-t border-cGrayMid/50 font-mono text-xs text-cRed">
+            <i class="fa-solid fa-location-dot mr-1"></i> Kolín • Praha
+          </div>
+        </div>
+
+        <!-- Timeline Item 2 -->
+        <div class="border-2 border-cGrayMid p-6 bg-cGrayDark/80 hover:border-cRed transition-colors relative group">
+          <div class="absolute -top-4 left-4 bg-cRed text-white font-mono text-sm px-3 py-0.5 font-bold border border-cWhite">
+            1960–1968
+          </div>
+          <h3 class="font-stencil text-xl text-cWhite uppercase mt-2 mb-3">Od Písma ke Znaku</h3>
+          <p class="font-typewriter text-sm text-cGrayLight leading-relaxed">
+            Přechod od figurace k demontáži typografických prvků, lettrismu a nalezeným značkám. Objevuje principy organizované náhody a první geometrické sítě.
+          </p>
+          <div class="mt-4 pt-3 border-t border-cGrayMid/50 font-mono text-xs text-cRed">
+            <i class="fa-solid fa-[#e63946] fa-font mr-1"></i> Vizuální Poezie
+          </div>
+        </div>
+
+        <!-- Timeline Item 3 -->
+        <div class="border-2 border-cGrayMid p-6 bg-cGrayDark/80 hover:border-cRed transition-colors relative group">
+          <div class="absolute -top-4 left-4 bg-cRed text-white font-mono text-sm px-3 py-0.5 font-bold border border-cWhite">
+            1969–1985
+          </div>
+          <h3 class="font-stencil text-xl text-cWhite uppercase mt-2 mb-3">Systémy a Progrese</h3>
+          <p class="font-typewriter text-sm text-cGrayLight leading-relaxed">
+            Klíčové období rozvoje geometrických elementů: dělené kruhy, půlkruhy, rotace a dislokace v rámci uzavřených čtvercových modulů. Vystavuje v mezinárodním kontextu (Galerie Teufel, Německo).
+          </p>
+          <div class="mt-4 pt-3 border-t border-cGrayMid/50 font-mono text-xs text-cRed">
+            <i class="fa-solid fa-shapes mr-1"></i> Konstruktivismus
+          </div>
+        </div>
+
+        <!-- Timeline Item 4 -->
+        <div class="border-2 border-cGrayMid p-6 bg-cGrayDark/80 hover:border-cRed transition-colors relative group">
+          <div class="absolute -top-4 left-4 bg-cRed text-white font-mono text-sm px-3 py-0.5 font-bold border border-cWhite">
+            1986–1999
+          </div>
+          <h3 class="font-stencil text-xl text-cWhite uppercase mt-2 mb-3">Fotogramy a objekty</h3>
+          <p class="font-typewriter text-sm text-cGrayLight leading-relaxed">
+            Paralelně s malbou se věnuje fotografii, fotogramům a trojrozměrným kinetickým relikvním objektům. Získává Prestižní Cenu Vladimíra Boudníka (1999).
+          </p>
+          <div class="mt-4 pt-3 border-t border-cGrayMid/50 font-mono text-xs text-cRed">
+            <i class="fa-solid fa-camera mr-1"></i> Fotogramy & Ceny
+          </div>
+        </div>
+
+        <!-- Timeline Item 5 -->
+        <div class="border-2 border-cGrayMid p-6 bg-cGrayDark/80 hover:border-cRed transition-colors relative group">
+          <div class="absolute -top-4 left-4 bg-cRed text-white font-mono text-sm px-3 py-0.5 font-bold border border-cWhite">
+            2000–2013
+          </div>
+          <h3 class="font-stencil text-xl text-cWhite uppercase mt-2 mb-3">Syntéza & Retrospektiva</h3>
+          <p class="font-typewriter text-sm text-cGrayLight leading-relaxed">
+            Závěrečná fáze přináší purifikované monochromní kompozice a velkolepé retrospektivy v Galerie hlavního města Prahy a Museum Kampa.
+          </p>
+          <div class="mt-4 pt-3 border-t border-cGrayMid/50 font-mono text-xs text-cRed">
+            <i class="fa-solid fa-landmark mr-1"></i> Retrospektivy
+          </div>
+        </div>
+
+        <!-- Highlight Quote Card -->
+        <div class="border-4 border-cRed p-6 bg-cBlack flex flex-col justify-between relative shadow-[8px_8px_0px_0px_rgba(230,57,70,0.5)]">
+          <i class="fa-solid fa-quote-left text-3xl text-cRed mb-2"></i>
+          <p class="font-typewriter text-base text-cWhite leading-relaxed italic">
+            „Geometrie není pro mě dogmatem, ale prostředkem vyjádření vnitřního řádu, napětí a rytmu v prostoru.“
+          </p>
+          <div class="mt-4 font-mono text-xs text-cGrayLight uppercase tracking-wider text-right">
+            — Jan Kubíček
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXHIBITIONS ARCHIVE SECTION ("VÝSTAVY") -->
+  <section id="vystavy" class="py-16 px-4 lg:px-12 bg-cWhite border-b-4 border-cBlack">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 border-b-4 border-cBlack pb-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-cRed font-bold block mb-1">Archiv expozic</span>
+          <h2 class="font-stencil text-4xl sm:text-5xl uppercase text-cBlack">Výstavy</h2>
+        </div>
+
+        <!-- Filter Decade Buttons -->
+        <div class="flex flex-wrap gap-2 mt-4 md:mt-0 font-mono text-xs" id="exhibition-filters">
+          <button data-filter="all" class="ex-filter-btn px-3 py-1.5 bg-cBlack text-cWhite font-bold uppercase border-2 border-cBlack hover:bg-cRed transition-colors active">Vše</button>
+          <button data-filter="2020" class="ex-filter-btn px-3 py-1.5 bg-cWhite text-cBlack font-bold uppercase border-2 border-cBlack hover:bg-cBlack hover:text-cWhite transition-colors">2010–2021</button>
+          <button data-filter="2000" class="ex-filter-btn px-3 py-1.5 bg-cWhite text-cBlack font-bold uppercase border-2 border-cBlack hover:bg-cBlack hover:text-cWhite transition-colors">2000–2009</button>
+          <button data-filter="1990" class="ex-filter-btn px-3 py-1.5 bg-cWhite text-cBlack font-bold uppercase border-2 border-cBlack hover:bg-cBlack hover:text-cWhite transition-colors">1990–1999</button>
+          <button data-filter="1960" class="ex-filter-btn px-3 py-1.5 bg-cWhite text-cBlack font-bold uppercase border-2 border-cBlack hover:bg-cBlack hover:text-cWhite transition-colors">1960–1989</button>
+        </div>
+      </div>
+
+      <!-- Exhibitions Glassmorphism Container with Custom Scrollbar -->
+      <div class="border-4 border-cBlack bg-cWhite shadow-[10px_10px_0px_0px_rgba(13,13,13,1)] overflow-hidden">
+
+        <div class="bg-cBlack text-cWhite px-6 py-3 font-mono text-xs uppercase tracking-wider flex items-center justify-between font-bold">
+          <span>Seznam vybraných samostatných a kolektivních výstav</span>
+          <span id="exhibition-count" class="bg-cRed px-2 py-0.5 text-white">42 Expozic</span>
+        </div>
+
+        <div class="max-h-[500px] overflow-y-auto p-4 md:p-6 space-y-4" id="exhibitions-container">
+          <!-- Dynamically Injected by JS -->
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ARTIST STATEMENT / CONSTRUCTIVIST QUOTE SECTION -->
+  <section id="manifest" class="py-20 px-4 lg:px-12 bg-cWhite border-b-4 border-cBlack relative overflow-hidden bg-grid-pattern">
+    <div class="max-w-4xl mx-auto relative">
+
+      <!-- Signature Framing Offsets -->
+      <div class="absolute -top-8 -left-8 w-24 h-24 border-t-8 border-l-8 border-cBlack pointer-events-none hidden sm:block"></div>
+      <div class="absolute -bottom-8 -right-8 w-24 h-24 border-b-8 border-r-8 border-cRed pointer-events-none hidden sm:block"></div>
+
+      <div class="bg-cWhite border-4 border-cBlack p-8 md:p-12 shadow-[16px_16px_0px_0px_rgba(13,13,13,1)] relative">
+        <span class="font-mono text-xs uppercase tracking-widest bg-cRed text-white px-3 py-1 font-bold inline-block mb-6">
+          Konstruktivistický Manifest
+        </span>
+
+        <blockquote class="font-typewriter text-lg sm:text-2xl text-cBlack leading-relaxed mb-6">
+          „Systém není omezením svobody, ale jejím lešením. Vymezením přesných pravidel pro rotaci, dělení a posun elementárních tvarů odhalujeme nekonečný prostor pro rozvíjení náhody a struktury.“
+        </blockquote>
+
+        <div class="flex items-center justify-between border-t-2 border-cBlack pt-4 font-mono text-xs text-cGrayMid">
+          <div>
+            <span class="font-bold text-cBlack text-sm uppercase block">Jan Kubíček</span>
+            <span>Ateliér Praha • Text z autorské složky</span>
+          </div>
+          <div class="w-12 h-12 bg-cBlack flex items-center justify-center font-stencil text-cWhite text-xl">
+            JK
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-cBlack text-cWhite py-12 px-4 lg:px-12 border-t-4 border-cBlack font-mono text-xs">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 pb-8 border-b border-cGrayMid">
+
+      <div class="md:col-span-2">
+        <span class="font-stencil text-2xl uppercase tracking-wider block mb-2 text-cWhite">JAN KUBÍČEK</span>
+        <p class="font-typewriter text-cGrayLight max-w-sm leading-relaxed mb-4">
+          Monografický prezentátorský web věnovaný odkazům, geometrickým systémům a odkazu významného českého konstruktivity.
+        </p>
+        <span class="text-cRed font-bold uppercase tracking-widest block">1927 Kolín — 2013 Praha</span>
+      </div>
+
+      <div>
+        <span class="font-bold text-cWhite uppercase block mb-3 text-sm border-l-2 border-cRed pl-2">Rychlé Odkazy</span>
+        <ul class="space-y-2 text-cGrayLight uppercase">
+          <li><a href="#hero" class="hover:text-cRed transition-colors">Úvodní stránka</a></li>
+          <li><a href="#dilo" class="hover:text-cRed transition-colors">Katalog Díla</a></li>
+          <li><a href="#biografie" class="hover:text-cRed transition-colors">Biografie</a></li>
+          <li><a href="#vystavy" class="hover:text-cRed transition-colors">Přehled Výstav</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <span class="font-bold text-cWhite uppercase block mb-3 text-sm border-l-2 border-cRed pl-2">Informace</span>
+        <p class="text-cGrayLight leading-relaxed mb-2">
+          Galerijní archiv a veřejná sbírka výtvarného umění.
+        </p>
+        <p class="text-cGrayMid">
+          Všechna práva vyrazena © 2026
+        </p>
+      </div>
+
+    </div>
+
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-cGrayMid uppercase">
+      <span>Konstruktivní Geometrie & Typografie</span>
+      <div class="flex items-center gap-4 text-sm text-cWhite">
+        <a href="#" class="hover:text-cRed transition-colors"><i class="fa-solid fa-cube"></i></a>
+        <a href="#" class="hover:text-cRed transition-colors"><i class="fa-solid fa-shapes"></i></a>
+        <a href="#" class="hover:text-cRed transition-colors"><i class="fa-solid fa-palette"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT LOGIC -->
+  <script>
+    // --- DATA & STATE ---
+
+    // Chapters Data with SVG Art Generators
+    const chapters = [
+      {
+        id: "origins",
+        title: "Počátky & Frotáže",
+        subtitle: "1953–1962 • Ranná tvořivá etapa",
+        year: "1958",
+        caption: "První práce experimentující s texturou, nalezenými předměty, městským znakem a postupným zjednodušováním formy.",
+        svg: `
+          <svg viewBox="0 0 400 400" class="w-full h-full max-w-[320px]">
+            <rect width="400" height="400" fill="#f5f4f0"/>
+            <path d="M 40,40 L 360,40 L 360,360 L 40,360 Z" fill="none" stroke="#0d0d0d" stroke-width="4"/>
+            <line x1="40" y1="200" x2="360" y2="200" stroke="#0d0d0d" stroke-width="3" stroke-dasharray="8 6"/>
+            <circle cx="200" cy="200" r="100" fill="#0d0d0d" />
+            <rect x="150" y="150" width="100" height="100" fill="#e63946" />
+            <line x1="40" y1="40" x2="360" y2="360" stroke="#f5f4f0" stroke-width="6"/>
+          </svg>
+        `
+      },
+      {
+        id: "lettrism",
+        title: "Od písma ke znaku",
+        subtitle: "1962–1967 • Vizuální poezie & Akce",
+        year: "1964",
+        caption: "Období redukce barevnosti. Kubíček rozkládá litery, novinové štočky a dopravní značky do nových kompozičních vztahů.",
+        svg: `
+          <svg viewBox="0 0 400 400" class="w-full h-full max-w-[320px]">
+            <rect width="400" height="400" fill="#f5f4f0"/>
+            <text x="50" y="140" font-family="'Saira Stencil One', sans-serif" font-size="120" fill="#0d0d0d">K</text>
+            <text x="210" y="280" font-family="'Saira Stencil One', sans-serif" font-size="140" fill="#e63946">O</text>
+            <rect x="40" y="40" width="320" height="320" fill="none" stroke="#0d0d0d" stroke-width="6"/>
+            <line x1="200" y1="40" x2="200" y2="360" stroke="#0d0d0d" stroke-width="4"/>
+            <circle cx="200" cy="200" r="40" fill="none" stroke="#0d0d0d" stroke-width="8"/>
+          </svg>
+        `
+      },
+      {
+        id: "constructivism",
+        title: "Konstruktivismus",
+        subtitle: "1967–1975 • Systémové sítě",
+        year: "1971",
+        caption: "Zásadní posun k čisté geometrii. Systematický výzkum prostupování ploch, přímek a primárních barevných akcentů.",
+        svg: `
+          <svg viewBox="0 0 400 400" class="w-full h-full max-w-[320px]">
+            <rect width="400" height="400" fill="#f5f4f0"/>
+            <g stroke="#0d0d0d" stroke-width="4" fill="none">
+              <rect x="40" y="40" width="160" height="160"/>
+              <rect x="200" y="40" width="160" height="160" fill="#0d0d0d"/>
+              <rect x="40" y="200" width="160" height="160" fill="#e63946"/>
+              <rect x="200" y="200" width="160" height="160"/>
+            </g>
+            <circle cx="200" cy="200" r="80" fill="#f5f4f0" stroke="#0d0d0d" stroke-width="6"/>
+          </svg>
+        `
+      },
+      {
+        id: "order-chance",
+        title: "Řád a náhoda",
+        subtitle: "1975–1983 • Modulární rotace",
+        year: "1978",
+        caption: "Série prací reagující na determinovaný řád s prvky řízené náhody a algoritmu posunu elementů.",
+        svg: `
+          <svg viewBox="0 0 400 400" class="w-full h-full max-w-[320px]">
+            <rect width="400" height="400" fill="#f5f4f0"/>
+            <path d="M 40,40 A 160,160 0 0,1 200,200 L 40,200 Z" fill="#0d0d0d"/>
+            <path d="M 200,200 A 160,160 0 0,1 360,360 L 200,360 Z" fill="#e63946"/>
+            <circle cx="200" cy="200" r="160" fill="none" stroke="#0d0d0d" stroke-width="6"/>
+            <line x1="40" y1="200" x2="360" y2="200" stroke="#0d0d0d" stroke-width="4"/>
+            <line x1="200" y1="40" x2="200" y2="360" stroke="#0d0d0d" stroke-width="4"/>
+          </svg>
+        `
+      },
+      {
+        id: "form-action",
+        title: "Forma a akce",
+        subtitle: "1984–1992 • Dělené kruhy",
+        year: "1988",
+        caption: "Rozdělení kruhu a čtverce na segmenty, které jsou následně posunuty či otočeny podle přesného klíče.",
+        svg: `
+          <svg viewBox="0 0 400 400" class="w-full h-full max-w-[320px]">
+            <rect width="400" height="400" fill="#f5f4f0"/>
+            <g transform="translate(10, -10)">
+              <path d="M 200,40 A 160,160 0 0,1 360,200 L 200,200 Z" fill="#0d0d0d"/>
+            </g>
+            <g transform="translate(-10, 10)">
+              <path d="M 200,360 A 160,160 0 0,1 40,200 L 200,200 Z" fill="#e63946"/>
+            </g>
+            <circle cx="200" cy="200" r="160" fill="none" stroke="#0d0d0d" stroke-width="4"/>
+          </svg>
+        `
+      },
+      {
+        id: "dislocation",
+        title: "Dislokace & Dimenze",
+        subtitle: "1993–2002 • Progrese & Dělení",
+        year: "1997",
+        caption: "Fáze zkoumající prostorové a rovinné dislokace. Elementy se vychylují z původních os a tvoří kinetické napětí.",
+        svg: `
+          <svg viewBox="0 0 400 400" class="w-full h-full max-w-[320px]">
+            <rect width="400" height="400" fill="#f5f4f0"/>
+            <rect x="50" y="50" width="300" height="300" fill="none" stroke="#0d0d0d" stroke-width="6"/>
+            <line x1="50" y1="50" x2="350" y2="350" stroke="#0d0d0d" stroke-width="4"/>
+            <rect x="120" y="80" width="160" height="160" fill="#0d0d0d" transform="rotate(15 200 160)"/>
+            <rect x="120" y="80" width="160" height="160" fill="#e63946" opacity="0.8" transform="rotate(-10 200 160)"/>
+          </svg>
+        `
+      },
+      {
+        id: "late-works",
+        title: "Pozdní syntéza",
+        subtitle: "2003–2013 • Monochrom & Řád",
+        year: "2009",
+        caption: "Závěrečné vyvrcholení celoživotního zkoumání. Purifikované formy, redukovaná paleta na černou, bílou a červenou.",
+        svg: `
+          <svg viewBox="0 0 400 400" class="w-full h-full max-w-[320px]">
+            <rect width="400" height="400" fill="#0d0d0d"/>
+            <rect x="40" y="40" width="320" height="320" fill="none" stroke="#f5f4f0" stroke-width="4"/>
+            <circle cx="200" cy="200" r="120" fill="none" stroke="#e63946" stroke-width="16"/>
+            <line x1="40" y1="200" x2="360" y2="200" stroke="#f5f4f0" stroke-width="8"/>
+          </svg>
+        `
+      }
+    ];
+
+    // Exhibitions Data
+    const exhibitions = [
+      { year: "2021", title: "Jan Kubíček: Řád a náhoda", location: "GASK, Kutná Hora", cat: "2020" },
+      { year: "2020", title: "Jan Kubíček: Fotografická tvorba", location: "Galerie města Kolína", cat: "2020" },
+      { year: "2019", title: "Jan Kubíček: Fotografie & Akce", location: "Fotograf Gallery, Praha", cat: "2010" },
+      { year: "2017", title: "Jan Kubíček: Geometrické struktury", location: "Galerie Závodný, Mikulov", cat: "2010" },
+      { year: "2016", title: "Hans Jörg Glattfelder / Jan Kubíček", location: "Galerie Žaloudek, Praha", cat: "2010" },
+      { year: "2016", title: "Jan Kubíček: Ein Prager Konstruktivist", location: "Hubertus Schoeller Stiftung, Düren, Německo", cat: "2010" },
+      { year: "2014", title: "Jan Kubíček: Retrospektiva", location: "Galerie hlavního města Prahy (GHMP)", cat: "2010" },
+      { year: "2013", title: "Vzpomínka na Jana Kubíčka", location: "Museum Kampa, Praha", cat: "2010" },
+      { year: "2012", title: "Systémy a geokonstrukce", location: "Museum Kampa, Praha", cat: "2010" },
+      { year: "2011", title: "Geokonstrukce, systémy a náhody", location: "Galerie Zlatá husa, Praha", cat: "2010" },
+      { year: "2008", title: "Jan Kubíček: Geokonstrukce", location: "Galerie Pecka, Praha", cat: "2000" },
+      { year: "2006", title: "Jan Kubíček: Grafika", location: "Galerie moderního umění, Hradec Králové", cat: "2000" },
+      { year: "2000", title: "Forma, projekt, řád", location: "Galerie Václava Špály, Praha", cat: "2000" },
+      { year: "1999", title: "Cena Vladimíra Boudníka 1999", location: "Staroměstská radnice, Praha", cat: "1990" },
+      { year: "1995", title: "Jan Kubíček: Systémy a série", location: "Výstavní síň Husova, Praha", cat: "1990" },
+      { year: "1993", title: "Gemälde 1958–1993", location: "Wilhelm-Hack-Museum, Ludwigshafen, Německo", cat: "1990" },
+      { year: "1992", title: "Principy, systémy, konstrukce", location: "Dům umění města Brna, Brno", cat: "1990" },
+      { year: "1979", title: "Jan Kubíček: Solo Exhibition", location: "Jacques Baruch Gallery, Chicago, USA", cat: "1960" },
+      { year: "1970", title: "Jan Kubíček: Obrazy a objekty", location: "Galerie B. Rejta, Louny", cat: "1960" },
+      { year: "1969", title: "Jan Kubíček: Konstrukce", location: "Galerie V. Špály, Praha", cat: "1960" },
+      { year: "1968", title: "Jan Kubicek", location: "Galerie du Disque Rouge, Brusel", cat: "1960" },
+      { year: "1965", title: "Grafiky, koláže a kresby", location: "Galerie Hollar, Praha", cat: "1960" }
+    ];
+
+    // --- DOM INITIALIZATION & EVENT LISTENERS ---
+    document.addEventListener("DOMContentLoaded", () => {
+      initCursor();
+      initMobileMenu();
+      renderChapters();
+      renderExhibitions('all');
+      initExhibitionFilters();
+    });
+
+    // Custom Cursor Logic
+    function initCursor() {
+      const cursor = document.getElementById('custom-cursor');
+      const dot = document.getElementById('custom-cursor-dot');
+
+      if (!cursor || !dot) return;
+
+      window.addEventListener('mousemove', (e) => {
+        cursor.style.left = `${e.clientX}px`;
+        cursor.style.top = `${e.clientY}px`;
+        dot.style.left = `${e.clientX}px`;
+        dot.style.top = `${e.clientY}px`;
+      });
+
+      // Scale cursor on hover over interactive elements
+      const interactives = document.querySelectorAll('a, button, .chapter-item, .thumb-item');
+      interactives.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursor.style.width = '36px';
+          cursor.style.height = '36px';
+          cursor.style.backgroundColor = 'rgba(230, 57, 70, 0.2)';
+        });
+        el.addEventListener('mouseleave', () => {
+          cursor.style.width = '20px';
+          cursor.style.height = '20px';
+          cursor.style.backgroundColor = 'transparent';
+        });
+      });
+    }
+
+    // Mobile Navigation Toggle
+    function initMobileMenu() {
+      const btn = document.getElementById('menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('menu-icon');
+      const links = document.querySelectorAll('.mobile-link');
+
+      btn.addEventListener('click', () => {
+        const isHidden = menu.classList.contains('hidden');
+        if (isHidden) {
+          menu.classList.remove('hidden');
+          icon.className = "fa-solid fa-xmark text-lg";
+        } else {
+          menu.classList.add('hidden');
+          icon.className = "fa-solid fa-bars text-lg";
+        }
+      });
+
+      links.forEach(l => {
+        l.addEventListener('click', () => {
+          menu.classList.add('hidden');
+          icon.className = "fa-solid fa-bars text-lg";
+        });
+      });
+    }
+
+    // Render Chapters List & Thumbnail Strip
+    function renderChapters() {
+      const listContainer = document.getElementById('chapters-list');
+      const thumbStrip = document.getElementById('thumbnail-strip');
+
+      listContainer.innerHTML = '';
+      thumbStrip.innerHTML = '';
+
+      chapters.forEach((ch, index) => {
+        // Chapter list item
+        const item = document.createElement('div');
+        item.className = `chapter-item p-3 border-2 border-cBlack cursor-pointer bg-cWhite hover:bg-cBlack hover:text-cWhite flex items-center justify-between ${index === 0 ? 'active' : ''}`;
+        item.setAttribute('data-index', index);
+
+        item.innerHTML = `
+          <div>
+            <div class="font-stencil text-base uppercase">${ch.title}</div>
+            <div class="chapter-sub font-mono text-xs text-cGrayMid">${ch.subtitle}</div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        `;
+
+        item.addEventListener('click', () => setActiveChapter(index));
+        listContainer.appendChild(item);
+
+        // Thumbnail strip item
+        const thumb = document.createElement('button');
+        thumb.className = `thumb-item aspect-square border-2 border-cBlack p-1 bg-cWhite hover:border-cRed flex items-center justify-center transition-all ${index === 0 ? 'ring-2 ring-cRed' : ''}`;
+        thumb.setAttribute('data-index', index);
+        thumb.setAttribute('title', ch.title);
+        thumb.innerHTML = ch.svg;
+
+        thumb.addEventListener('click', () => setActiveChapter(index));
+        thumbStrip.appendChild(thumb);
+      });
+
+      // Set initial active chapter
+      setActiveChapter(0);
+    }
+
+    // Set Active Chapter in UI
+    function setActiveChapter(index) {
+      const ch = chapters[index];
+      if (!ch) return;
+
+      // Update Active Classes in Chapter List
+      document.querySelectorAll('.chapter-item').forEach((el, idx) => {
+        if (idx === index) {
+          el.classList.add('active');
+        } else {
+          el.classList.remove('active');
+        }
+      });
+
+      // Update Thumbnails Ring
+      document.querySelectorAll('.thumb-item').forEach((el, idx) => {
+        if (idx === index) {
+          el.classList.add('ring-2', 'ring-cRed');
+        } else {
+          el.classList.remove('ring-2', 'ring-cRed');
+        }
+      });
+
+      // Smooth Viewport SVG Swap
+      const svgContainer = document.getElementById('artwork-svg-container');
+      svgContainer.style.opacity = '0';
+      svgContainer.style.transform = 'scale(0.95)';
+
+      setTimeout(() => {
+        svgContainer.innerHTML = ch.svg;
+        document.getElementById('preview-title').textContent = ch.title;
+        document.getElementById('preview-subtitle').textContent = ch.subtitle;
+        document.getElementById('preview-year').textContent = ch.year;
+        document.getElementById('preview-caption').textContent = ch.caption;
+
+        svgContainer.style.opacity = '1';
+        svgContainer.style.transform = 'scale(1)';
+      }, 150);
+    }
+
+    // Render Exhibitions List
+    function renderExhibitions(filter = 'all') {
+      const container = document.getElementById('exhibitions-container');
+      const countEl = document.getElementById('exhibition-count');
+
+      let filtered = exhibitions;
+      if (filter !== 'all') {
+        filtered = exhibitions.filter(e => e.cat === filter);
+      }
+
+      countEl.textContent = `${filtered.length} Expozic`;
+      container.innerHTML = '';
+
+      filtered.forEach(ex => {
+        const row = document.createElement('div');
+        row.className = 'border-b border-cGrayLight pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-cWhite/50 p-2 transition-colors';
+
+        row.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="bg-cBlack text-cWhite font-mono text-xs font-bold px-2.5 py-1 tracking-wider">${ex.year}</span>
+            <div>
+              <span class="font-stencil text-base text-cBlack uppercase block">${ex.title}</span>
+              <span class="font-typewriter text-xs text-cGrayMid">${ex.location}</span>
+            </div>
+          </div>
+          <span class="font-mono text-[10px] uppercase text-cRed tracking-widest font-bold"><i class="fa-solid fa-arrow-up-right-from-square text-[10px] mr-1"></i>Archiv</span>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    // Filter Exhibitions Handler
+    function initExhibitionFilters() {
+      const buttons = document.querySelectorAll('.ex-filter-btn');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => {
+            b.classList.remove('bg-cBlack', 'text-cWhite', 'active');
+            b.classList.add('bg-cWhite', 'text-cBlack');
+          });
+
+          btn.classList.remove('bg-cWhite', 'text-cBlack');
+          btn.classList.add('bg-cBlack', 'text-cWhite', 'active');
+
+          const filter = btn.getAttribute('data-filter');
+          renderExhibitions(filter);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

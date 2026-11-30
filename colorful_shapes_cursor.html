@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Constructivist Cursor Trail</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 200vh;
+      background: #f4f4f4;
+      cursor: none;
+    }
+
+    .cursor {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: black;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1000;
+    }
+
+    .trail {
+      position: fixed;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="cursor"></div>
+
+<script>
+  const cursor = document.querySelector(".cursor");
+
+  const colors = ["black", "red", "blue"];
+  const shapes = ["square", "circle", "arc"];
+
+  let lastTime = 0;
+  const delay = 35; // ↓ lower density (increase if needed)
+
+  document.addEventListener("mousemove", (e) => {
+    const now = Date.now();
+    if (now - lastTime < delay) return;
+    lastTime = now;
+
+    // move cursor
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+
+    const el = document.createElement("div");
+    el.className = "trail";
+
+    // size range: 4px → 50px
+    const size = Math.random() * (50 - 4) + 4;
+
+    // random shape & color
+    const shape = shapes[Math.floor(Math.random() * shapes.length)];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+
+    // filled vs outline
+    const outline = Math.random() > 0.5;
+
+    el.style.width = size + "px";
+    el.style.height = size + "px";
+    el.style.left = e.clientX + "px";
+    el.style.top = e.clientY + "px";
+
+    if (outline) {
+      el.style.border = `2px solid ${color}`;
+      el.style.background = "transparent";
+    } else {
+      el.style.background = color;
+    }
+
+    // SHAPES
+    if (shape === "circle") {
+      el.style.borderRadius = "50%";
+    }
+
+    if (shape === "square") {
+      // optional slight rotation
+      const rot = Math.random() * 45;
+      el.style.transform += ` rotate(${rot}deg)`;
+    }
+
+    if (shape === "arc") {
+      el.style.borderRadius = "50%";
+      el.style.background = "transparent";
+
+      const thickness = 2 + Math.random() * 3;
+
+      el.style.border = `${thickness}px solid ${color}`;
+      el.style.borderColor = `${color} transparent transparent transparent`;
+
+      const rot = Math.random() * 360;
+      el.style.transform += ` rotate(${rot}deg)`;
+    }
+
+    document.body.appendChild(el);
+
+    // fade out
+    setTimeout(() => {
+      el.style.transition = "opacity 0.4s";
+      el.style.opacity = "0";
+    }, 50);
+
+    setTimeout(() => {
+      el.remove();
+    }, 500);
+  });
+</script>
+
+</body>
+</html>
