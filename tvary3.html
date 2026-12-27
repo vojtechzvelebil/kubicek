@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jan Kubíček 100 — Limitovaná Geo-reprodukce</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg: #121214;
+      --panel: #1a1a1f;
+      --border: #32323a;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #3f6ec6;
+      --red: #E53935;
+      --blue: #1E88E5;
+      --yellow: #FACC15;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* --- JUBILEE HEADER STYLES --- */
+
+    .doodle-shape {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .doodle-stage:hover .doodle-float-a {
+      transform: translateY(-6px) rotate(8deg);
+    }
+
+    .doodle-stage:hover .doodle-float-b {
+      transform: translateY(6px) rotate(-10deg);
+    }
+
+    .doodle-stage:hover .doodle-candle {
+      transform: translateY(-5px) scale(1.06);
+    }
+
+    @keyframes flamePulse {
+      0%, 100% { transform: scaleY(1) translateY(0); opacity: 0.95; }
+      50% { transform: scaleY(1.18) translateY(-2px); opacity: 1; }
+    }
+
+    .doodle-flame {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: flamePulse 1.6s ease-in-out infinite;
+    }
+
+    /* --- GEO REPRODUKCE STAGE STYLES --- */
+    .geo-stage {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: start;
+      gap: 32px;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .stage-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .edition-counter {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #18181b;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .edition-counter strong {
+      font-size: 16px;
+      color: #fff;
+    }
+
+    .artwork-wrap {
+      position: relative;
+      width: 400px;
+      max-width: 90vw;
+      aspect-ratio: 1 / 1;
+      background: #e9e9e7;
+      border: 2px solid var(--border);
+      box-shadow: 10px 10px 0 #000;
+      overflow: visible;
+    }
+
+    .artwork-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.45s ease;
+    }
+
+    .artwork-wrap.is-deconstructed .artwork-img {
+      opacity: 0.14;
+    }
+
+    .shapes-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .geo-shape {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center center;
+      transition:
+        opacity 0.35s ease,
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+
+    .artwork-wrap.is-active .geo-shape {
+      opacity: 1;
+    }
+
+    /* Fáze 1: rovnoměrné rozpohybování 4 tvarů */
+    .artwork-wrap.is-exploded .shape-1 { transform: translate(-28px, -22px) rotate(-8deg); }
+    .artwork-wrap.is-exploded .shape-2 { transform: translate(28px, -20px) rotate(8deg); }
+    .artwork-wrap.is-exploded .shape-3 { transform: translate(-26px, 24px) rotate(-10deg); }
+    .artwork-wrap.is-exploded .shape-4 { transform: translate(26px, 26px) rotate(10deg); }
+
+    /* Fáze 2: zmenšení a přesun do obálky */
+    .geo-shape.to-envelope {
+      opacity: 0 !important;
+      transform: translate(var(--tx, 460px), var(--ty, 0px)) rotate(var(--rot, 15deg)) scale(0.16) !important;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-geo {
+      appearance: none;
+      border: 2px solid var(--text);
+      background: var(--text);
+      color: var(--bg);
+      padding: 13px 22px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-geo:hover:not(:disabled) {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .btn-geo:active:not(:disabled) { transform: scale(0.97); }
+    .btn-geo:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+      font-size: 12px;
+      padding: 9px 16px;
+    }
+
+    .btn-order {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-order:hover:not(:disabled) {
+      background: #c62828;
+      border-color: #c62828;
+    }
+
+    /* Right column: Counter + Envelope Panel */
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 300px;
+      max-width: 90vw;
+    }
+
+    .delivery-panel {
+      width: 100%;
+      background: var(--panel);
+      border: 2px solid var(--border);
+      box-shadow: 10px 10px 0 #000;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      opacity: 0;
+      transform: translateY(16px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .delivery-panel.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 176px;
+      height: 118px;
+      background: #f4f4f5;
+      border: 2px solid #121214;
+      box-shadow: 6px 6px 0 #000;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 48px;
+      background: #d4d4d8;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid #121214;
+      opacity: 0.75;
+    }
+
+    .mini-shapes {
+      display: grid;
+      grid-template-columns: repeat(2, 34px);
+      gap: 10px;
+      margin-top: 24px;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.35s ease 0.1s, transform 0.35s ease 0.1s;
+    }
+
+    .delivery-panel.has-shapes .mini-shapes {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .mini-shapes svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+      overflow: visible;
+    }
+
+    .price-badge {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .price-badge span {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* Responsive wrapping rule:
+       On small screens (< 940px), stack vertically and place the "Remaining" counter BELOW the envelope */
+    @media (max-width: 939px) {
+      .geo-stage {
+        flex-direction: column;
+      }
+      .right-column {
+        flex-direction: column-reverse;
+      }
+    }
+
+    /* --- CHECKOUT MODAL --- */
+    .modal-backdrop-custom {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1050;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop-custom.is-open {
+      display: flex;
+    }
+
+    .checkout-card {
+      background: #18181b;
+      border: 2px solid #3f3f46;
+      box-shadow: 12px 12px 0 #000;
+      width: 100%;
+      max-width: 560px;
+      padding: 28px;
+      position: relative;
+      margin: auto;
+    }
+
+    .form-input-dark {
+      width: 100%;
+      background: #121214;
+      border: 1px solid #3f3f46;
+      color: #fff;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-input-dark:focus {
+      border-color: var(--blue);
+    }
+
+    .addon-box {
+      border: 1px solid #3f3f46;
+      background: #121214;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .addon-box:hover {
+      border-color: var(--blue);
+    }
+  </style>
+</head>
+<body>
+
+<section id="centenary-edition" class="border-y border-zinc-800 relative overflow-hidden">
+  <div class="py-8 px-4 md:px-12 ">
+    <div class="max-w-7xl mx-auto doodle-stage">
+
+
+
+      <!-- JUBILEE DOODLE BANNER -->
+      <div class="bg-zinc-950/90 p-4 md:p-6 border border-white mb-8">
+        <svg viewBox="0 0 1280 430" class="w-full h-auto block" role="img" aria-label="Jan Kubíček 100 — geometrický dort a nápis">
+          <rect x="18" y="18" width="1244" height="394" fill="#121214" stroke="#27272A" stroke-width="2" />
+          <line x1="56" y1="356" x2="1224" y2="356" stroke="#3F3F46" stroke-width="3" />
+
+          <g font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="82" letter-spacing="4">
+            <text x="86" y="188" fill="#FFFFFF">JAN</text>
+            <rect x="86" y="206" width="110" height="10" fill="#E53935" />
+            <rect x="204" y="206" width="48" height="10" fill="#1E88E5" />
+
+            <text x="86" y="314" fill="#FFFFFF">KUBÍČEK</text>
+          </g>
+
+          <g id="geometric-cake" transform="translate(770, 94)">
+            <g class="doodle-shape doodle-candle">
+              <rect x="88" y="54" width="22" height="58" fill="#FFFFFF" />
+              <rect x="88" y="72" width="22" height="8" fill="#E53935" />
+              <polygon points="99,22 110,48 88,48" fill="#FACC15" class="doodle-flame" />
+
+              <rect x="174" y="38" width="22" height="74" fill="#1E88E5" />
+              <rect x="174" y="60" width="22" height="8" fill="#FFFFFF" />
+              <polygon points="185,6 196,32 174,32" fill="#FACC15" class="doodle-flame" />
+
+              <rect x="260" y="54" width="22" height="58" fill="#E53935" />
+              <rect x="260" y="76" width="22" height="8" fill="#FACC15" />
+              <polygon points="271,22 282,48 260,48" fill="#FACC15" class="doodle-flame" />
+            </g>
+
+            <rect x="64" y="112" width="242" height="56" fill="#27272A" stroke="#FFFFFF" stroke-width="2" />
+            <polygon points="64,112 112,112 64,160" fill="#1E88E5" />
+            <rect x="148" y="124" width="74" height="32" fill="#E53935" />
+            <circle cx="272" cy="140" r="16" fill="#FACC15" />
+
+            <rect x="34" y="168" width="302" height="52" fill="#18181B" stroke="#C2C2C8" stroke-width="2" />
+            <rect x="34" y="168" width="302" height="10" fill="#FFFFFF" />
+            <polygon points="104,220 138,178 172,220" fill="#E53935" />
+            <rect x="218" y="184" width="78" height="22" fill="#1E88E5" />
+
+            <rect x="8" y="220" width="354" height="42" fill="#FFFFFF" />
+            <rect x="8" y="246" width="354" height="16" fill="#121214" />
+
+            <text style="font-size: 80px; text-shadow: 9px 0px black;" x="185" y="206" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-weight="900" letter-spacing="10" fill="#FFFFFF">100</text>
+          </g>
+        </svg>
+      </div>
+
+
+            <!-- MERGED HEADER FROM JUBILEE + EDITION COPY -->
+            <div class="flex flex-wrap items-end justify-between gap-6 pb-6 mb-8 border-b border-zinc-800">
+              <div class="max-w-3xl">
+                <span class="font-mono text-xs uppercase tracking-widest text-red-500 font-bold">
+                  • 1927–2027 • JUBILEJNÍ SÉRIE
+                </span>
+                <h3 class="font-display text-3xl md:text-3xl text-white font-black uppercase mt-1">
+                  100 LET JANA KUBÍČKA
+                </h1>
+                <p class="text-zinc-300 text-base md:text-lg mt-3 leading-relaxed">
+                  <strong>Limitovaná edice skládacích miniatur obrazů</strong> ke stému výročí narození Jana Kubíčka.
+                  Rozložte vybrané dílo na základní geometrické elementy, sestavte originální obraz, nebo si vytvořte vlastní kompozici.
+                </p>
+              </div>
+
+            </div>
+
+      <!-- INTERACTIVE GEO-REPRODUKCE STAGE -->
+      <div class="geo-stage pb-8">
+
+        <!-- LEFT COLUMN: Total Edition Counter + Painting -->
+        <div class="stage-column">
+          <div class="edition-counter">
+            <span class="text-zinc-400">Limit edice:</span>
+            <span> 100 kompozic |<span class="text-xs font-normal">  zbývá: 89</span> </span>
+          </div>
+
+          <div class="artwork-wrap" id="artworkWrap">
+            <!-- Fallback inline SVG preview if x1.jpg is missing locally, overridden by x1.jpg when present -->
+            <img
+              src="x1.jpg"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22><rect width=%22600%22 height=%22600%22 fill=%22%23e9e9e7%22/><circle cx=%22300%22 cy=%22300%22 r=%22240%22 fill=%22none%22 stroke=%22%237c8085%22 stroke-width=%22144%22/><rect x=%22110%22 y=%22110%22 width=%22380%22 height=%22380%22 fill=%22none%22 stroke=%22%23141518%22 stroke-width=%22144%22/><path d=%22M 110 300 A 190 190 0 0 1 490 300%22 fill=%22none%22 stroke=%22%233f6ec6%22 stroke-width=%22144%22/><path d=%22M 110 300 A 190 190 0 0 0 490 300%22 fill=%22none%22 stroke=%22%237aa6cc%22 stroke-width=%22144%22/></svg>';"
+              alt="Obraz Jan Kubíček — Geo-reprodukce"
+              class="artwork-img"
+            />
+
+            <svg class="shapes-overlay" viewBox="0 0 600 600" aria-hidden="true">
+              <!-- 1. Kruh s dutým středem -->
+              <circle
+                class="geo-shape shape-1"
+                cx="300" cy="300" r="240"
+                fill="none" stroke="#7c8085" stroke-width="144"
+              />
+              <!-- 2. Čtverec s dutým středem -->
+              <rect
+                class="geo-shape shape-2"
+                x="110" y="110" width="380" height="380"
+                fill="none" stroke="#141518" stroke-width="144"
+              />
+              <!-- 3. Půlkruh A -->
+              <path
+                class="geo-shape shape-3"
+                d="M 110 300 A 190 190 0 0 1 490 300"
+                fill="none" stroke="#3f6ec6" stroke-width="144" stroke-linecap="butt"
+              />
+              <!-- 4. Půlkruh B -->
+              <path
+                class="geo-shape shape-4"
+                d="M 110 300 A 190 190 0 0 0 490 300"
+                fill="none" stroke="#7aa6cc" stroke-width="144" stroke-linecap="butt"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <!-- CENTER COLUMN: Action Button -->
+
+        <div class="controls">
+
+          <button type="button" class="btn-geo" id="geoBtn">Rozložit a zabalit
+          </button>
+          <button type="button" class="btn-geo btn-ghost" id="resetBtn" hidden>resetovat ukázku</button>
+        </div>
+
+        <!-- RIGHT COLUMN: Remaining Counter + Envelope & Order Panel
+             (On small screens, CSS flex-direction: column-reverse puts the counter below the envelope) -->
+        <div class="right-column">
+
+
+          <aside class="delivery-panel" id="deliveryPanel" aria-live="polite">
+            <div class="envelope-box" id="envelopeBox">
+              <div class="envelope-flap"></div>
+              <div class="mini-shapes" aria-hidden="true">
+                <svg viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="34" fill="none" stroke="#7c8085" stroke-width="31" />
+                </svg>
+                <svg viewBox="0 0 100 100">
+                  <rect x="18" y="18" width="64" height="64" fill="none" stroke="#141518" stroke-width="31" />
+                </svg>
+                <svg viewBox="0 0 100 100">
+                  <path d="M 14 58 A 36 36 0 0 1 86 58" fill="none" stroke="#3f6ec6" stroke-width="31" />
+                </svg>
+                <svg viewBox="0 0 100 100">
+                  <path d="M 14 42 A 36 36 0 0 0 86 42" fill="none" stroke="#7aa6cc" stroke-width="31" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="text-center">
+              <div class="price-badge">
+                100,- Kč
+                <span>Sada 4 tvarů + šablona zdarma</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn-geo btn-order" id="openCheckoutBtn">objednat</button>
+            <div class="text-xs text-zinc-400 text-center" id="orderHint">
+              Limit 1 ks na osobu
+            </div>
+          </aside>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- E-SHOP CHECKOUT MODAL -->
+<div class="modal-backdrop-custom" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+  <div class="checkout-card">
+    <div class="flex items-start justify-between border-b border-zinc-800 pb-4 mb-5">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-red-500 font-bold">Limitovaná edice 100 let</span>
+        <h2 id="checkoutTitle" class="font-display text-2xl font-bold text-white uppercase mt-0.5">Dokončení objednávky</h2>
+      </div>
+      <button type="button" id="closeModalBtn" class="text-zinc-400 hover:text-white text-2xl leading-none px-2" aria-label="Zavřít">&times;</button>
+    </div>
+
+    <form id="checkoutForm" novalidate>
+      <!-- ORDER SUMMARY -->
+      <div class="bg-zinc-950 border border-zinc-800 p-4 mb-5 space-y-3">
+        <div class="text-xs uppercase tracking-wider text-zinc-400 font-bold">Souhrn objednávky (max. 1 ks / osoba)</div>
+
+        <!-- Item 1: Main set -->
+        <div class="flex justify-between items-center text-sm">
+          <div>
+            <div class="text-white font-semibold">1× Geo-reprodukce (4 geometrické tvary v obálce)</div>
+            <div class="text-xs text-zinc-400">Číslovaná jubilejní edice</div>
+          </div>
+          <div class="font-display font-bold text-white">100,- Kč</div>
+        </div>
+
+        <!-- Item 2: Free Manual Card with SVG preview -->
+        <div class="flex justify-between items-center text-sm pt-2 border-t border-zinc-800/80">
+          <div class="flex items-center gap-3">
+            <!-- Miniature preview of the lightly drawn square template card -->
+            <svg viewBox="0 0 60 60" class="w-10 h-10 bg-zinc-100 border border-zinc-500 shrink-0 p-1" aria-hidden="true">
+              <circle cx="30" cy="30" r="22" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="3 2" />
+              <rect x="12" y="12" width="36" height="36" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="3 2" />
+              <path d="M 12 30 A 18 18 0 0 1 48 30" fill="none" stroke="#9ca3af" stroke-width="1.5" />
+            </svg>
+            <div>
+              <div class="text-emerald-400 font-semibold">1× Čtvercová karta s předkreslenou šablonou</div>
+              <div class="text-xs text-zinc-400">Jemná vodicí linka pro přesné složení originální kompozice</div>
+            </div>
+          </div>
+          <div class="font-display font-bold text-emerald-400 uppercase text-xs">Zdarma</div>
+        </div>
+
+        <!-- Item 3: Optional Frame Add-on -->
+        <div class="pt-2 border-t border-zinc-800/80">
+          <label class="addon-box">
+            <input type="checkbox" id="frameCheckbox" class="mt-1 accent-blue-600 w-4 h-4">
+            <div class="flex-1 flex justify-between items-center gap-2">
+              <div>
+                <div class="text-sm font-semibold text-white">Přidat galerijní čtvercový rám</div>
+                <div class="text-xs text-zinc-400">Připraveno k okamžitému zavěšení složeného díla</div>
+              </div>
+              <div class="font-display font-bold text-white whitespace-nowrap">+ 250,- Kč</div>
+            </div>
+          </label>
+        </div>
+
+        <!-- Total -->
+        <div class="flex justify-between items-center pt-3 border-t border-zinc-700">
+          <span class="font-display uppercase text-sm tracking-wider text-zinc-300">Celkem k úhradě</span>
+          <span class="font-display text-2xl font-black text-white" id="totalPriceDisplay">100,- Kč</span>
+        </div>
+      </div>
+
+      <!-- CUSTOMER DETAILS -->
+      <div class="space-y-3 mb-5">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-zinc-400 mb-1" for="custName">Jméno a příjmení *</label>
+          <input type="text" id="custName" class="form-input-dark" placeholder="Jan Novák" required>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-zinc-400 mb-1" for="custEmail">E-mail (unikátní) *</label>
+            <input type="email" id="custEmail" class="form-input-dark" placeholder="jan.novak@email.cz" required>
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-zinc-400 mb-1" for="custPhone">Telefon (unikátní) *</label>
+            <input type="tel" id="custPhone" class="form-input-dark" placeholder="+420 777 123 456" required>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-zinc-400 mb-1" for="custAddress">Doručovací adresa *</label>
+          <input type="text" id="custAddress" class="form-input-dark" placeholder="Ulice, č.p., Město, PSČ" required>
+        </div>
+      </div>
+
+      <!-- VALIDATION / STATUS MESSAGE -->
+      <div id="checkoutAlert" class="hidden p-3 mb-4 text-sm border"></div>
+
+      <div class="flex items-center justify-end gap-3">
+        <button type="button" id="cancelCheckoutBtn" class="btn-geo btn-ghost">Zrušit</button>
+        <button type="submit" id="submitOrderBtn" class="btn-geo btn-order !w-auto">Objednat</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  // --- STATE & STORAGE (Front-end simulation without backend DB) ---
+  const MAX_EDITIONS = 100;
+  const SHAPES_PER_SET = 4;
+  const BASE_PRICE = 100;
+  const FRAME_PRICE = 250;
+
+  // Persist orders in localStorage so uniqueness checks & stock count work across page reloads
+  const STORAGE_KEY = 'kubicek_100_orders_v1';
+  let orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+  // --- DOM ELEMENTS ---
+  const wrap = document.getElementById('artworkWrap');
+  const geoBtn = document.getElementById('geoBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const deliveryPanel = document.getElementById('deliveryPanel');
+  const openCheckoutBtn = document.getElementById('openCheckoutBtn');
+  const orderHint = document.getElementById('orderHint');
+
+  const remainingSetsEl = document.getElementById('remainingSets');
+  const remainingShapesEl = document.getElementById('remainingShapes');
+
+  const checkoutModal = document.getElementById('checkoutModal');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+  const cancelCheckoutBtn = document.getElementById('cancelCheckoutBtn');
+  const checkoutForm = document.getElementById('checkoutForm');
+  const frameCheckbox = document.getElementById('frameCheckbox');
+  const totalPriceDisplay = document.getElementById('totalPriceDisplay');
+  const checkoutAlert = document.getElementById('checkoutAlert');
+  const submitOrderBtn = document.getElementById('submitOrderBtn');
+
+  const shapes = Array.from(document.querySelectorAll('.geo-shape'));
+  let isRunning = false;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  // --- UPDATE STOCK DISPLAY ---
+  function updateStockUI() {
+    const remaining = Math.max(0, MAX_EDITIONS - orders.length);
+    remainingSetsEl.textContent = remaining;
+    remainingShapesEl.textContent = remaining * SHAPES_PER_SET;
+
+    if (remaining === 0) {
+      openCheckoutBtn.disabled = true;
+      openCheckoutBtn.textContent = 'Vyprodáno';
+      orderHint.textContent = 'Všech 100 sad bylo rozebráno.';
+    }
+  }
+
+  // --- GEO-REPRODUKCE ANIMATION ---
+  async function runGeoReproduction() {
+    if (isRunning) return;
+    isRunning = true;
+    geoBtn.disabled = true;
+    deliveryPanel.classList.remove('has-shapes');
+
+    wrap.classList.add('is-active', 'is-deconstructed');
+    await wait(140);
+
+    wrap.classList.add('is-exploded');
+    await wait(700);
+
+    deliveryPanel.classList.add('is-visible');
+    await wait(220);
+
+    const wrapRect = wrap.getBoundingClientRect();
+    const envRect = document.getElementById('envelopeBox').getBoundingClientRect();
+    const targetX = (envRect.left + envRect.width / 2) - (wrapRect.left + wrapRect.width / 2);
+    const targetY = (envRect.top + envRect.height / 2) - (wrapRect.top + wrapRect.height / 2);
+
+    shapes.forEach((el, i) => {
+      el.style.setProperty('--tx', `${targetX + (i - 1.5) * 10}px`);
+      el.style.setProperty('--ty', `${targetY}px`);
+      el.style.setProperty('--rot', `${(i % 2 === 0 ? 1 : -1) * 18}deg`);
+      setTimeout(() => el.classList.add('to-envelope'), i * 100);
+    });
+
+    await wait(950);
+    deliveryPanel.classList.add('has-shapes');
+    resetBtn.hidden = false;
+    isRunning = false;
+  }
+
+  function resetScene() {
+    isRunning = false;
+    geoBtn.disabled = false;
+    resetBtn.hidden = true;
+    wrap.classList.remove('is-active', 'is-deconstructed', 'is-exploded');
+    deliveryPanel.classList.remove('is-visible', 'has-shapes');
+    shapes.forEach((el) => {
+      el.classList.remove('to-envelope');
+      el.style.removeProperty('--tx');
+      el.style.removeProperty('--ty');
+      el.style.removeProperty('--rot');
+    });
+  }
+
+  geoBtn.addEventListener('click', runGeoReproduction);
+  resetBtn.addEventListener('click', resetScene);
+
+  // --- CHECKOUT LOGIC ---
+  function updateTotal() {
+    const total = BASE_PRICE + (frameCheckbox.checked ? FRAME_PRICE : 0);
+    totalPriceDisplay.textContent = `${total},- Kč`;
+  }
+
+  function showAlert(message, isError = true) {
+    checkoutAlert.textContent = message;
+    checkoutAlert.classList.remove('hidden', 'bg-red-950/70', 'border-red-600', 'text-red-200', 'bg-emerald-950/70', 'border-emerald-600', 'text-emerald-200');
+    if (isError) {
+      checkoutAlert.classList.add('bg-red-950/70', 'border-red-600', 'text-red-200');
+    } else {
+      checkoutAlert.classList.add('bg-emerald-950/70', 'border-emerald-600', 'text-emerald-200');
+    }
+  }
+
+  function openModal() {
+    if (orders.length >= MAX_EDITIONS) return;
+    checkoutAlert.classList.add('hidden');
+    submitOrderBtn.disabled = false;
+    frameCheckbox.checked = false;
+    updateTotal();
+    checkoutModal.classList.add('is-open');
+  }
+
+  function closeModal() {
+    checkoutModal.classList.remove('is-open');
+  }
+
+  openCheckoutBtn.addEventListener('click', openModal);
+  closeModalBtn.addEventListener('click', closeModal);
+  cancelCheckoutBtn.addEventListener('click', closeModal);
+  frameCheckbox.addEventListener('change', updateTotal);
+
+  checkoutModal.addEventListener('click', (e) => {
+    if (e.target === checkoutModal) closeModal();
+  });
+
+  // Normalize phone numbers (strip spaces, dashes, leading +420 / 00420) for strict duplicate detection
+  function normalizePhone(raw) {
+    let digits = raw.replace(/\D/g, '');
+    if (digits.startsWith('00420')) digits = digits.slice(5);
+    else if (digits.startsWith('420') && digits.length > 9) digits = digits.slice(3);
+    return digits;
+  }
+
+  checkoutForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    if (orders.length >= MAX_EDITIONS) {
+      showAlert('Omlouváme se, limitovaná edice 100 sad je již zcela vyprodána.');
+      return;
+    }
+
+    const name = document.getElementById('custName').value.trim();
+    const email = document.getElementById('custEmail').value.trim().toLowerCase();
+    const rawPhone = document.getElementById('custPhone').value.trim();
+    const phone = normalizePhone(rawPhone);
+    const address = document.getElementById('custAddress').value.trim();
+
+    if (!name || !email || !rawPhone || !address) {
+      showAlert('Vyplňte prosím všechna povinná pole.');
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      showAlert('Zadejte prosím platnou e-mailovou adresu.');
+      return;
+    }
+
+    if (phone.length < 9) {
+      showAlert('Zadejte prosím platné telefonní číslo (minimálně 9 číslic).');
+      return;
+    }
+
+    // Strict uniqueness check (1 object per email AND per phone)
+    const emailExists = orders.some((o) => o.email === email);
+    const phoneExists = orders.some((o) => o.phone === phone);
+
+    if (emailExists || phoneExists) {
+      showAlert('Objednávku nelze dokončit: Zadaný e-mail nebo telefonní číslo již bylo použito. Každá osoba může objednat maximálně 1 sadu.');
+      return;
+    }
+
+    // Save order locally
+    const editionNumber = orders.length + 1;
+    const total = BASE_PRICE + (frameCheckbox.checked ? FRAME_PRICE : 0);
+
+    orders.push({
+      editionNumber,
+      name,
+      email,
+      phone,
+      address,
+      includeFrame: frameCheckbox.checked,
+      total,
+      createdAt: new Date().toISOString()
+    });
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+    updateStockUI();
+
+    submitOrderBtn.disabled = true;
+    showAlert(`Děkujeme! Vaše objednávka sady č. ${editionNumber}/100 (včetně šablony zdarma${frameCheckbox.checked ? ' a galerijního rámu' : ''}) za ${total},- Kč byla úspěšně zaznamenána.`, false);
+
+    setTimeout(() => {
+      checkoutForm.reset();
+      closeModal();
+      orderHint.textContent = `Rezervována sada č. ${editionNumber}/100`;
+    }, 2400);
+  });
+
+  // Initialize counts on load
+  updateStockUI();
+</script>
+
+</body>
+</html>
