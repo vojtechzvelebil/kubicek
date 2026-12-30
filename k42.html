@@ -1,0 +1,2516 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jan Kubíček — Konstruktivismus & Architektura L-Tvarů</title>
+
+    <!-- Bootstrap 5 & FontAwesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/65a5635b7a.js" crossorigin="anonymous"></script>
+
+    <!-- Leaflet CSS & JS for Interactive Pickup Points Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&family=Space+Grotesk:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- JQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+
+    <style>
+        :root {
+            --color-dark: #121214;
+            --color-grey: #4A4A50;
+            --color-lightgrey: #C2C2C8;
+            --color-white: #FFFFFF;
+            --color-red: #E53935;
+            --color-blue: #1E88E5;
+        }
+
+        body {
+            background-color: var(--color-dark);
+            color: #E4E4E7;
+            font-family: 'Roboto', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj4KICA8Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iZ3JleSIgLz4KPC9zdmc+") 16 16, auto;
+        }
+
+        ::selection {
+            background: lightgrey;
+            color: #121214;
+        }
+
+        /* Typography styles */
+        .font-typewriter {
+            font-family: 'Special Elite', monospace;
+            line-height: 1.6;
+            letter-spacing: 0.5px;
+        }
+
+        .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* Color classes */
+        .bg-dark { background-color: var(--color-dark) !important; }
+        .bg-grey { background-color: var(--color-grey) !important; }
+        .bg-lightgrey { background-color: var(--color-lightgrey) !important; }
+        .bg-white { background-color: var(--color-white) !important; }
+
+        /* 1. Biography Photo Grayscale -> Color on Scroll */
+        .bio-photo {
+            filter: grayscale(100%);
+            transition: filter 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .bio-photo.in-view {
+            filter: grayscale(0%);
+        }
+
+        /* Biography Letter-by-Letter Grey -> White Transition */
+        .bio-char {
+            color: #6b7280;
+            transition: color 0.18s ease;
+        }
+        .bio-char.lit {
+            color: #ffffff;
+        }
+
+        /* 2. Repeatable Reveal Animation (from reveal_anim.html) */
+        .img-wrapper {
+            position: relative;
+            display: block;
+            overflow: hidden;
+        }
+        .img-wrapper.inline-wrapper {
+            display: inline-block;
+        }
+        .img-wrapper::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--reveal-color, #E53935);
+            transform: translateX(0);
+            transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+            z-index: 3;
+            pointer-events: none;
+        }
+        .img-wrapper img {
+            display: block;
+            opacity: 0;
+            transition: opacity 0.3s ease 0.1s;
+        }
+        .img-wrapper.loaded::before {
+            transform: translateX(101%);
+        }
+        .img-wrapper.loaded img {
+            opacity: 1;
+        }
+
+        /* 3. Typewriter Caret Effect */
+        .typing-active::after {
+            content: "▋";
+            display: inline-block;
+            margin-left: 2px;
+            animation: blinkCaret 0.7s infinite;
+            color: currentColor;
+        }
+        @keyframes blinkCaret {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* Sticky Constructivist Menu Button */
+        div.sticky-menu {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 3000;
+        }
+        .menu_elem {
+            width: 14px;
+            height: 28px;
+            margin-bottom: -18px;
+            transform: rotate(-45deg);
+            background-color: transparent;
+            box-sizing: content-box !important;
+        }
+        .menu_elem1 { border-left: 22px solid lightgrey; border-bottom: 22px solid lightgrey; }
+        .menu_elem2 { border-left: 22px solid #A1A1AA; border-bottom: 22px solid #A1A1AA; }
+        .menu_elem3 { border-left: 22px solid rgb(77,77,77); border-bottom: 22px solid rgb(77,77,77); }
+
+        /* Custom Scrollbar for Exhibition Frame */
+        .scroll-left {
+            direction: rtl;
+            overflow-y: scroll;
+        }
+        .scroll-left > * {
+            direction: ltr;
+        }
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #666;
+            border-radius: 0px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-red);
+        }
+
+        /* Large Dynamic L-Brackets */
+        .l-bracket-top-left {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            border-left: 36px solid var(--color-grey);
+            border-top: 36px solid var(--color-grey);
+            background: transparent;
+            height: 120px;
+            width: 100px;
+            box-shadow: -24px -24px 0px 2px #000;
+            z-index: 10;
+        }
+        .l-bracket-bottom-right {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            border-right: 36px solid lightgrey;
+            border-bottom: 36px solid lightgrey;
+            background: transparent;
+            height: 120px;
+            width: 100px;
+            box-shadow: 24px 24px 0px 2px #000;
+            z-index: 10;
+        }
+
+        /* Chapter List Hovering */
+        .chapter-title {
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+        }
+        .chapter.active .chapter-title {
+            font-weight: 700;
+            color: var(--color-red);
+        }
+
+        /* Cursor Particle */
+        .shape-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: fadeOutParticle 1.8s forwards;
+        }
+        @keyframes fadeOutParticle {
+            0% { opacity: 0.9; transform: scale(1) rotate(0deg); }
+            100% { opacity: 0; transform: scale(0.3) rotate(180deg); }
+        }
+
+        /* 4. CAPTCHA Slider Styles (from k-slide-captcha.html) */
+        .captcha-container {
+            position: relative;
+            width: 300px;
+            user-select: none;
+            margin: 0 auto;
+        }
+        .captcha-image {
+            width: 100%;
+            display: block;
+        }
+        .hole {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            top: 80px;
+            left: 180px;
+            background: rgba(255, 192, 203, 0.75);
+            border: 1px dashed red;
+        }
+        .piece {
+            position: absolute;
+            width: 51px;
+            height: 51px;
+            top: 80px;
+            left: 0;
+            cursor: grab;
+            border: 1px solid red;
+        }
+        .slider {
+            margin-top: 15px;
+            width: 100%;
+        }
+        .success_green_border {
+            border: 2px solid #22c55e !important;
+        }
+
+        /* 5. TVARY Map & Collector Styles */
+        #tvaryMap {
+            height: 460px;
+            width: 100%;
+            background: #18181b;
+            border: 1px solid #3f3f46;
+            z-index: 1;
+        }
+        .leaflet-container {
+            font-family: 'Space Grotesk', sans-serif !important;
+        }
+        .leaflet-popup-content-wrapper, .leaflet-popup-tip {
+            background: #121214 !important;
+            color: #ffffff !important;
+            border: 1px solid #3f3f46 !important;
+            border-radius: 0 !important;
+            box-shadow: 6px 6px 0px #000 !important;
+        }
+        .leaflet-popup-close-button {
+            color: #a1a1aa !important;
+        }
+        .shape-marker-icon {
+            background: transparent !important;
+            border: none !important;
+            transition: transform 0.2s ease;
+        }
+        .shape-marker-icon:hover {
+            transform: scale(1.25);
+            z-index: 1000 !important;
+        }
+        .shape-slot {
+            transition: all 0.25s ease;
+        }
+        .shape-slot.collected {
+            border-color: #ffffff !important;
+            background: #18181b !important;
+        }
+
+        .cursor {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: black;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+        }
+
+        .trail {
+            position: fixed;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+        }
+
+
+        .enter-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.enter-prompt:focus,
+.enter-prompt:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.enter-prompt svg {
+  display: block;
+  overflow: visible;
+}
+
+.wall-etch-stroke {
+  fill: rgba(255, 255, 255, 0.22);
+  stroke: rgba(25, 25, 27, 0.22);
+  stroke-width: 2;
+  transition: fill 0.28s ease, stroke 0.28s ease, filter 0.28s ease;
+}
+
+.wall-etch-depth {
+  fill: none;
+  stroke: rgba(25, 25, 27, 0.12);
+  stroke-width: 1.5;
+  transition: stroke 0.28s ease;
+}
+
+.wall-etch-text {
+  fill: rgba(25, 25, 27, 0.28);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  transition: fill 0.28s ease;
+}
+
+.wall-guide-caption {
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(25, 25, 27, 0.48);
+  transition: color 0.28s ease;
+}
+
+.key-glow .wall-etch-stroke {
+  fill: rgba(255, 255, 255, 0.72);
+  stroke: rgba(42, 42, 46, 0.85);
+  filter: drop-shadow(0 0 10px rgba(38, 38, 42, 0.55));
+}
+
+.key-glow .wall-etch-depth {
+  stroke: rgba(42, 42, 46, 0.5);
+}
+
+.key-glow .wall-etch-text,
+.key-glow .wall-guide-caption {
+  fill: #19191b;
+  color: #19191b;
+}
+
+    </style>
+</head>
+<body class="bg-kubicek-lightBg dark:bg-kubicek-darkBg text-neutral-900 dark:text-neutral-100 font-sans transition-colors duration-300">
+
+    <div class="cursor"></div>
+
+
+
+    <!-- Sticky Constructivist Menu Marker & Drawer Trigger -->
+    <div class="sticky-menu cursor-pointer" id="menuToggle" title="Menu Navigation">
+        <div class="menu_elem menu_elem1"></div>
+        <div class="menu_elem menu_elem2"></div>
+        <div class="menu_elem menu_elem3"></div>
+    </div>
+
+    <!-- Navigation Overlay Drawer -->
+    <div id="navDrawer" class="fixed inset-0 bg-black/95 z-50 transform -translate-x-full transition-transform duration-500 flex items-center justify-center">
+        <button id="closeDrawer" class="absolute top-8 right-8 text-white text-3xl hover:text-zinc-400">&times;</button>
+        <div class="text-center font-display space-y-5 text-2xl uppercase tracking-widest">
+            <div><a href="#hero" class="text-white hover:text-zinc-400 text-decoration-none">Úvod</a></div>
+            <div><a href="#biography" class="text-white hover:text-zinc-400 text-decoration-none">Profil & Biografie</a></div>
+            <div><a href="#dilo" class="text-white hover:text-zinc-400 text-decoration-none">Dílo & Kapitoly</a></div>
+            <div><a href="#tvary" class="text-white hover:text-zinc-400 text-decoration-none">Sběratelské Tvary & Mapa</a></div>
+            <div><a href="#exhibitions" class="text-white hover:text-zinc-400 text-decoration-none">Výstavy</a></div>
+            <div><a href="#essays" class="text-white hover:text-zinc-400 text-decoration-none">Analýza</a></div>
+            <div><a href="#contact" class="text-white hover:text-zinc-400 text-decoration-none">Kontakt</a></div>
+        </div>
+    </div>
+
+    <!-- MAIN STRUCTURAL CONTAINER WITH INTERLOCKING L-FRAMING COLS -->
+    <div class="container-fluid m-0 p-0 overflow-hidden">
+
+        <!-- ==========================================
+             SECTION 1: HERO - JAN KUBÍČEK
+        =========================================== -->
+        <div id="hero" class="row m-0 p-0 relative">
+          <div class="col-2 bg-dark" style="min-height: 100vh;"></div>
+          <div class="col-1 bg-lightgrey" style="min-height: 100vh;"></div>
+          <div class="col-9 bg-white text-dark flex items-center" style="min-height: 100vh; position: relative;">
+              <div class="row w-100">
+                  <div class="col-11 offset-1 p-4 md:p-12">
+                      <h1 class="font-display font-black text-6xl md:text-8xl lg:text-9xl leading-none text-black uppercase tracking-tight mb-4">
+                          JAN KUBÍČEK
+                      </h1>
+                      <p class="type-onload lead font-mono text-xl md:text-2xl text-zinc-700 mb-6">
+                          Malíř, grafik a čelní představitel geometrické abstrakce — 1927–2013
+                      </p>
+                      <p class="type-onload max-w-2xl text-zinc-600 text-sm md:text-base leading-relaxed mb-8">
+                          Objevte svět, v němž se řád setkává s náhodou.
+                      </p>
+                      <div>
+                          <!-- ENTER button (default when not in fullscreen) -->
+                          <div id="enterTrigger" class="enter-prompt key-glow" role="button" tabindex="0" aria-label="Vstoupit" style="position: absolute; bottom: 0; right: 0; margin: 10px; cursor: pointer;">
+                              <svg width="112" height="96" viewBox="0 0 76 68" aria-hidden="true" style="display:block;justify-self:start;overflow:visible;">
+                                  <polygon class="wall-etch-depth" points="28,4 74,4 74,66 4,66 4,34 28,34" />
+                                  <polygon class="wall-etch-stroke" points="25,1 71,1 71,63 1,63 1,31 25,31" />
+                                  <text class="wall-etch-text" x="47" y="34" font-size="11" letter-spacing="0.06em">ENTER</text>
+                              </svg>
+                              <span class="wall-guide-caption" style="display:block;width:100%;text-align:center;">Vstoupit</span>
+                          </div>
+
+                          <!-- Square arrow cluster + square H button (~40px) — shown when fullscreen is active -->
+                          <div id="exitTrigger" class="enter-prompt key-glow" role="button" tabindex="0" aria-label="Odejít" style="display: none; position: absolute; bottom: 0; right: 0; margin: 10px; cursor: pointer; text-align: center;">
+                              <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 6px;">
+                                  <button type="button" id="arrowUpBtn" aria-label="Nahoru" style="width: 40px; height: 40px; padding: 0; background: transparent; border: 0; cursor: pointer; display: block;">
+                                      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" style="display:block;overflow:visible;">
+                                          <rect class="wall-etch-depth" x="3" y="3" width="35" height="35" />
+                                          <rect class="wall-etch-stroke" x="1" y="1" width="35" height="35" />
+                                          <text class="wall-etch-text" x="18.5" y="19" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700">↑</text>
+                                      </svg>
+                                  </button>
+
+                                  <span class="wall-guide-caption" style="display: block; width: 100%; text-align: center; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;">
+                                      prozkoumat
+                                  </span>
+
+                                  <button type="button" id="arrowDownBtn" aria-label="Dolů" style="width: 40px; height: 40px; padding: 0; background: transparent; border: 0; cursor: pointer; display: block;">
+                                      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" style="display:block;overflow:visible;">
+                                          <rect class="wall-etch-depth" x="3" y="3" width="35" height="35" />
+                                          <rect class="wall-etch-stroke" x="1" y="1" width="35" height="35" />
+                                          <text class="wall-etch-text" x="18.5" y="19" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700">↓</text>
+                                      </svg>
+                                  </button>
+                              </div>
+
+                              <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" style="display:block;margin:0 auto;overflow:visible;">
+                                  <rect class="wall-etch-depth" x="3" y="3" width="35" height="35" />
+                                  <rect class="wall-etch-stroke" x="1" y="1" width="35" height="35" />
+                                  <text class="wall-etch-text" x="18.5" y="19" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" letter-spacing="0">H</text>
+                              </svg>
+                              <span class="wall-guide-caption" style="display:block;width:100%;text-align:center;">odejít</span>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+          <script>
+              (() => {
+                  const enterBtn = document.getElementById('enterTrigger');
+                  const exitBtn = document.getElementById('exitTrigger');
+                  const arrowUpBtn = document.getElementById('arrowUpBtn');
+                  const arrowDownBtn = document.getElementById('arrowDownBtn');
+                  const menuBtn = document.getElementById('menuToggle');
+
+                  let fallbackFullMode = false;
+                  let hasEnteredOnce = false;
+
+                  const isFullMode = () => Boolean(document.fullscreenElement) || fallbackFullMode;
+
+                  const applyModeUI = () => {
+                      const active = isFullMode();
+                      const shouldLockScroll = !hasEnteredOnce && !active;
+
+                      document.documentElement.style.overflow = shouldLockScroll ? 'hidden' : '';
+
+                      if (menuBtn) menuBtn.style.display = (active || hasEnteredOnce) ? '' : 'none';
+                      if (enterBtn) enterBtn.style.display = active ? 'none' : 'block';
+                      if (exitBtn) exitBtn.style.display = active ? 'block' : 'none';
+                  };
+
+                  const enterGallery = async () => {
+                      hasEnteredOnce = true;
+                      fallbackFullMode = true;
+                      applyModeUI();
+
+                      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+                          try {
+                              await document.documentElement.requestFullscreen();
+                          } catch (_) {}
+                      }
+                      applyModeUI();
+                  };
+
+                  const leaveGallery = async () => {
+                      fallbackFullMode = false;
+                      applyModeUI();
+
+                      if (document.fullscreenElement && document.exitFullscreen) {
+                          try {
+                              await document.exitFullscreen();
+                          } catch (_) {}
+                      }
+                      applyModeUI();
+                  };
+
+                  const scrollByStep = (direction) => {
+                      const step = Math.round(window.innerHeight * 0.75) * direction;
+                      window.scrollBy({ top: step, behavior: 'smooth' });
+                  };
+
+                  enterBtn?.addEventListener('click', enterGallery);
+
+                  exitBtn?.addEventListener('click', (e) => {
+                      if (e.target.closest('#arrowUpBtn, #arrowDownBtn')) return;
+                      leaveGallery();
+                  });
+
+                  arrowUpBtn?.addEventListener('click', (e) => {
+                      e.stopPropagation();
+                      scrollByStep(-1);
+                  });
+
+                  arrowDownBtn?.addEventListener('click', (e) => {
+                      e.stopPropagation();
+                      scrollByStep(1);
+                  });
+
+                  document.addEventListener('fullscreenchange', applyModeUI);
+
+                  window.addEventListener('resize', () => {
+                      const nativeFs = Boolean(document.fullscreenElement);
+                      const f11Approx =
+                          Math.abs(window.outerHeight - screen.height) <= 2 &&
+                          Math.abs(window.outerWidth - screen.width) <= 2;
+
+                      if (!nativeFs && !f11Approx && fallbackFullMode) {
+                          fallbackFullMode = false;
+                      }
+                      applyModeUI();
+                  });
+
+                  document.addEventListener('keydown', (e) => {
+                      if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+
+                      if (e.key === 'Enter' && !isFullMode()) {
+                          e.preventDefault();
+                          enterGallery();
+                      } else if ((e.key === 'h' || e.key === 'H') && isFullMode()) {
+                          e.preventDefault();
+                          leaveGallery();
+                      } else if (e.key === 'F11') {
+                          setTimeout(applyModeUI, 120);
+                      } else if (isFullMode() && e.key === 'ArrowUp') {
+                          e.preventDefault();
+                          scrollByStep(-1);
+                      } else if (isFullMode() && e.key === 'ArrowDown') {
+                          e.preventDefault();
+                          scrollByStep(1);
+                      }
+                  });
+
+                  applyModeUI();
+              })();
+          </script>
+      </div>
+
+
+
+
+
+        <!-- STRUCTURAL CONNECTING BAND 1 (Left-to-Right Shift) -->
+        <div class="row m-0 p-0 height_to_match_col_width1">
+            <div class="col-2 bg-dark p-0"></div>
+            <div class="col-10 bg-lightgrey p-0"></div>
+        </div>
+
+
+        <!-- ==========================================
+             SECTION 2: BIOGRAPHY STRIP (FULL BLACK BAND)
+        =========================================== -->
+        <div style="padding: 20vh 0px !important;" id="biography" class="row m-0 p-0">
+            <div class="col-12 bg-dark py-4 px-4 md:px-12">
+                <div class="max-w-7xl mx-auto">
+                    <div class="border-b border-zinc-800 pb-4 mb-12 flex justify-between items-end">
+                        <div>
+                            <span class="text-white font-mono text-xs uppercase tracking-widest">Jan Kubíček</span>
+                            <h2 class="font-display text-4xl text-white font-bold uppercase tracking-wider mt-1">BIOGRAFIE</h2>
+                        </div>
+                        <span class="font-mono text-xs text-zinc-500 hidden md:block">1927 – 2013</span>
+                    </div>
+
+                    <div class="row g-8" id="bioTextContainer">
+                        <!-- Bio Col 1 -->
+                        <div class="col-xl-4 col-md-6 col-12 font-typewriter space-y-4">
+
+                            <div class="img-wrapper mb-4 border border-zinc-800" style="--reveal-color: #E53935;">
+                                <img src="jk3.jpg" id="bioPhoto" class="w-full bio-photo" alt="Atelier" onerror="this.onerror=null; this.src='https://placehold.co/600x400/222/FFF?text=Jan+Kubicek+Atelier';">
+                            </div>
+                            <p class="bio-text-target">
+                                Narozen v Kolíně. Studium na UMPRUM v Praze u prof. Antonína Kybala (1949–1953). Počátky jeho tvorby byly ovlivněny kolínským sklářstvím a městským lettrismem.
+                            </p>
+                            <p class="bio-text-target">
+                                Informel a znaky — Koncem 50. let experimentuje se strukturální malbou, dopisy a kaligrafickými kódovými značkami.
+                            </p>
+                        </div>
+
+                        <!-- Bio Col 2 -->
+                        <div class="col-xl-4 col-md-6 col-12 font-typewriter space-y-4">
+                            <h3 class="text-2xl font-bold border-b border-zinc-800 pb-2 bio-text-target">1967</h3>
+                            <p class="bio-text-target">
+                               Výstava v  Galerii Jaroslava Krále v brněnském Domě umění představuje jeho nová konstruktivistická díla. Kurátorem je Zdeněk Felix.
+                            </p>
+
+                            <h3 class="text-2xl font-bold border-b border-zinc-800 pb-2 pt-4 bio-text-target">1968</h3>
+                            <p class="bio-text-target">
+                              Během srpnové okupace Jan Kubíček využívá chaosu na hranicích a bez povolení odváží své dílo na samostatnou výstavu do Galerie Teufel v Koblenzi. Ve stejné době v Čechách příznačně končí putovní výstava Nová citlivost. Kromě Jana Kubíčka a dalších členů konstruktivně orientované skupiny Křižovatka (Sýkora, Malich, Demartini, Kratina) se jí účastní i mnozí další novátorští výtvarníci. Expozici nejprve hostí Brno, poté Karlovy Vary a nakonec pražský Mánes.
+                            </p>
+                        </div>
+
+                        <!-- Bio Col 2 -->
+                        <div class="col-xl-4 col-md-6 col-12 font-typewriter space-y-4">
+                          <h3 class="text-2xl font-bold border-b border-zinc-800 pb-2 bio-text-target">1969-70 </h3>
+                          <p class="bio-text-target">
+                            Probíhá Kubíčkova radikální expozice v Galerii Václava Špály v Praze, první česká minimalistická instalace. Od té doby až do konce osmdesátých let Jan Kubíček své volné umění doma vystavovat nemohl.
+                          </p>
+                          <h3 class="text-2xl font-bold border-b border-zinc-800 pb-2 pt-4 bio-text-target">1989</h3>
+                          <p class="bio-text-target">
+                            Po téměř dvaceti letech Jan Kubíček opět vystavuje v Čechách své obrazy, v pražské galerii Opatov řízené tehdy Jaroslavem Krbůškem.
+                          </p>
+
+                          <h3 class="text-2xl font-bold border-b border-zinc-800 pb-2 pt-4 bio-text-target">1993</h3>
+                          <p class="bio-text-target">
+                             Rozsáhlý průřez umělcova díla představuje Wilhelm-Hack Museum v německém Ludwigshafenu (Jan Kubíček: Obrazy 1958-1993). Jan Kubíček po letech normalizace opět potkává umělce a přátele, s nimiž navázal kontakty koncem šedesátých let.
+                          </p>
+
+                      </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STRUCTURAL CONNECTING BAND 2 (Right-to-Left Shift) -->
+        <div class="row m-0 p-0 height_to_match_col_width1">
+            <div class="col-xl-9 col-10 bg-lightgrey p-0"></div>
+            <div class="col-1 bg-lightgrey p-0"></div>
+            <div class="col-xl-2 col-1 bg-dark p-0"></div>
+        </div>
+
+
+        <!-- ==========================================
+             SECTION 3: DÍLO & INTERACTIVE CHAPTERS
+        =========================================== -->
+        <div id="dilo" class="row m-0 p-0">
+            <!-- Central White Content Area -->
+            <div class="col-10 col-xl-9 bg-white text-dark py-16 px-4 md:px-12 min-h-screen">
+                <div class="max-w-6xl mx-auto">
+                    <div class="border-b border-zinc-300 pb-3 mb-8">
+                        <span class="type-onload text-zinc-500 font-mono text-xs uppercase tracking-widest font-bold block">Katalog Cyklů</span>
+                        <h2 class="font-display font-black text-4xl text-black uppercase">DÍLO & UMĚLECKÉ KAPITOLY</h2>
+                    </div>
+
+                    <div class="row g-8 items-center">
+                        <!-- Chapters Menu -->
+                        <div class="col-12 col-lg-5">
+                            <div class="border-t border-zinc-300" id="chapters-container">
+                                <!-- Dynamic Chapters render here -->
+                            </div>
+                        </div>
+
+                        <!-- Main Interactive Artwork Preview -->
+                        <div class="col-12 col-lg-7">
+                            <div class="bg-zinc-100 p-4 border border-zinc-300 flex flex-col items-center">
+                                <div class="w-full aspect-square bg-white border border-zinc-200 flex items-center justify-center overflow-hidden mb-4 p-4">
+                                    <div class="img-wrapper flex items-center justify-center w-full h-full" id="preview-wrapper" style="--reveal-color: #1E88E5;">
+                                        <img id="preview-image" src="pocatky.jpg" alt="Artwork Preview" class="max-h-full max-w-full object-contain mx-auto">
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <h3 id="preview-title" class="type-onload font-display font-bold text-xl text-black uppercase">Počátky</h3>
+                                    <p id="preview-caption" class="type-onload font-mono text-xs text-zinc-600 mt-1">Olejo-akryl na plátně, 1964. Rané zkoumání dělení čtvercové sítě.</p>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Gallery Strip -->
+                            <div class="flex justify-center bg-zinc-200 p-2 mt-4 border border-zinc-300 gap-2 overflow-x-auto">
+                                <div class="img-wrapper inline-wrapper cursor-pointer" style="--reveal-color: #E53935;" onclick="setActiveChapter(0)">
+                                    <img class="h-16 w-16 object-cover border border-zinc-400 hover:border-red-600" src="pocatky.jpg" alt="thumb">
+                                </div>
+                                <div class="img-wrapper inline-wrapper cursor-pointer" style="--reveal-color: #1E88E5;" onclick="setActiveChapter(1)">
+                                    <img class="h-16 w-16 object-cover border border-zinc-400 hover:border-red-600" src="od_pisma.jpg" alt="thumb">
+                                </div>
+                                <div class="img-wrapper inline-wrapper cursor-pointer" style="--reveal-color: #121214;" onclick="setActiveChapter(2)">
+                                    <img class="h-16 w-16 object-cover border border-zinc-400 hover:border-red-600" src="konstruktivismums.jpg" alt="thumb">
+                                </div>
+                                <div class="img-wrapper inline-wrapper cursor-pointer" style="--reveal-color: #E53935;" onclick="setActiveChapter(3)">
+                                    <img class="h-16 w-16 object-cover border border-zinc-400 hover:border-red-600" src="rad_nahoda.jpg" alt="thumb">
+                                </div>
+                                <div class="img-wrapper inline-wrapper cursor-pointer" style="--reveal-color: #1E88E5;" onclick="setActiveChapter(4)">
+                                    <img class="h-16 w-16 object-cover border border-zinc-400 hover:border-red-600" src="form_akce.jpg" alt="thumb">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidelines Columns -->
+            <div class="col-1 bg-lightgrey"></div>
+            <div class="col-1 col-xl-2 bg-dark p-4 hidden md:block"></div>
+        </div>
+
+        <!-- STRUCTURAL CONNECTING BAND 3 -->
+        <div class="row m-0 p-0 height_to_match_col_width1">
+            <div class="col-xl-9 col-10 bg-lightgrey p-0"></div>
+            <div class="col-1 bg-lightgrey p-0"></div>
+            <div class="col-xl-2 col-1 bg-dark p-0"></div>
+        </div>
+
+
+
+        <!-- ==========================================
+     SECTION: DALŠÍ TVORBA — FILE CABINET (~100vh)
+=========================================== -->
+<section id="dalsi-tvorba" class="row m-0 relative" style="min-height: 100vh;">
+  <style>
+    #dalsi-tvorba .dt-cabinet {
+      display: flex;
+      gap: 6px;
+      height: 590px;
+      max-height: 68vh;
+      width: 100%;
+      background: #0c0c0e;
+      border: 2px solid #27272a;
+      padding: 6px;
+      overflow-x: auto;
+    }
+
+    #dalsi-tvorba .dt-drawer {
+      position: relative;
+      flex: 1 1 0%;
+      min-width: 52px;
+      height: 100%;
+      border: 1px solid #3f3f46;
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+
+    #dalsi-tvorba .dt-drawer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(12, 12, 14, 0.94) 0%,
+        rgba(12, 12, 14, 0.55) 55%,
+        rgba(12, 12, 14, 0.28) 100%
+      );
+      transition: background 0.35s ease;
+    }
+
+    #dalsi-tvorba .dt-drawer.is-open {
+      flex: 3.4 1 0%;
+      border-color: white;
+    }
+
+    #dalsi-tvorba .dt-drawer.is-open::before {
+      background: linear-gradient(
+        to top,
+        rgba(12, 12, 14, 0.96) 0%,
+        rgba(12, 12, 14, 0.72) 60%,
+        rgba(12, 12, 14, 0.35) 100%
+      );
+    }
+
+    /* Pull-tab handle at the top like a real steel cabinet */
+    #dalsi-tvorba .dt-tab {
+      position: relative;
+      z-index: 2;
+      height: 44px;
+      background: #18181b;
+      border-bottom: 1px solid #3f3f46;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #e4e4e7;
+    }
+
+    #dalsi-tvorba .dt-drawer.is-open .dt-tab {
+      background: white;
+      color: black !important;
+      border-bottom-color: white;
+    }
+
+    /* Vertical spine label when collapsed */
+    #dalsi-tvorba .dt-spine {
+      position: relative;
+      z-index: 2;
+      height: calc(100% - 44px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #f4f4f5;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+
+    #dalsi-tvorba .dt-drawer.is-open .dt-spine {
+      display: none;
+    }
+
+    /* Detail panel revealed inside the expanded drawer */
+    #dalsi-tvorba .dt-detail {
+      display: none;
+      position: relative;
+      z-index: 2;
+      height: calc(100% - 44px);
+      padding: 22px 24px;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 12px;
+      color: #f4f4f5;
+    }
+
+    #dalsi-tvorba .dt-drawer.is-open .dt-detail {
+      display: flex;
+    }
+
+    #dalsi-tvorba .dt-detail h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    #dalsi-tvorba .dt-detail p {
+      font-family: 'Special Elite', monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #d4d4d8;
+      margin: 0;
+      max-width: 44ch;
+    }
+
+    #dalsi-tvorba .dt-meta-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a1a1aa;
+    }
+
+    @media (max-width: 640px) {
+      #dalsi-tvorba .dt-cabinet {
+        height: 440px;
+      }
+      #dalsi-tvorba .dt-drawer {
+        min-width: 52px;
+      }
+      #dalsi-tvorba .dt-spine {
+        font-size: 12px;
+        letter-spacing: 0.14em;
+      }
+    }
+  </style>
+
+  <div class="col-12 bg-daark text-white py-6 px-4 md:px-10 border-l border-zinc-800 flex items-center">
+    <div class="w-full max-w-6xl mx-auto">
+      <div class="border-b border-zinc-800 pb-3 mb-5 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-zinc-500 font-bold block">
+            ARCHIV
+          </span>
+          <h2 class="font-display font-black text-3xl md:text-5xl text-white uppercase mt-1 m-0">
+            DALŠÍ TVORBA
+          </h2>
+        </div>
+
+      </div>
+
+      <div class="dt-cabinet" id="dtCabinet" role="tablist" aria-label="Další tvorba Jana Kubíčka">
+        <button type="button" class="dt-drawer is-open" style="background-image: url('foto.jpg');" data-drawer>
+          <div class="dt-tab">01</div>
+          <div class="dt-spine">Fotografie</div>
+          <div class="dt-detail">
+            <div class="dt-meta-line">60.–80. léta • Helena Musilová (Funkeho Kolín)</div>
+            <h3>Fotografie</h3>
+            <p>Samostatné fotografické dílo a fotogramy rozvíjející prostorové řády mimo závěsný obraz.</p>
+            <div>
+              <a href="dalsi-tvorba.html#fotografie" class="btn btn-light rounded-0 px-4 py-2 font-mono text-xs uppercase tracking-widest font-bold bg-white text-black hover:bg-red-600 hover:text-white border-0" onclick="event.stopPropagation();">
+                Otevřít složku →
+              </a>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" class="dt-drawer" style="background-image: url('ilustrace.jpg');" data-drawer>
+          <div class="dt-tab">02</div>
+          <div class="dt-spine">Ilustrace</div>
+          <div class="dt-detail">
+            <div class="dt-meta-line">60.–80. léta • Albatros, leporela &amp; skládanky</div>
+            <h3>Ilustrace</h3>
+            <p>Knihy pro děti, vystřihovánky a pedagogické skládanky s konstruktivním principem.</p>
+            <div>
+              <a href="dalsi-tvorba.html#ilustrace" class="btn btn-light rounded-0 px-4 py-2 font-mono text-xs uppercase tracking-widest font-bold bg-white text-black hover:bg-red-600 hover:text-white border-0" onclick="event.stopPropagation();">
+                Otevřít složku →
+              </a>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" class="dt-drawer" style="background-image: url('plakat1.jpg');" data-drawer>
+          <div class="dt-tab">03</div>
+          <div class="dt-spine">Plakáty</div>
+          <div class="dt-detail">
+            <div class="dt-meta-line">Přelom 50. a 60. let • Film &amp; typografie</div>
+            <h3>Plakáty</h3>
+            <p>Filmové plakáty, knižní obálky a grafická úprava na pomezí užité a volné formy.</p>
+            <div>
+              <a href="dalsi-tvorba.html#plakaty" class="btn btn-light rounded-0 px-4 py-2 font-mono text-xs uppercase tracking-widest font-bold bg-white text-black hover:bg-red-600 hover:text-white border-0" onclick="event.stopPropagation();">
+                Otevřít složku →
+              </a>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" class="dt-drawer" style="background-image: url('obrazky.jpg');" data-drawer>
+          <div class="dt-tab">04</div>
+          <div class="dt-spine">Veselé obrázky</div>
+          <div class="dt-detail">
+            <div class="dt-meta-line">Studentská léta • ~50 tiskových vtipů</div>
+            <h3>Veselé obrázky</h3>
+            <p>Poetický humor a kreslené vtipy pro noviny a časopisy uchovávané v autorské složce.</p>
+            <div>
+              <a href="dalsi-tvorba.html#vesele-obrazky" class="btn btn-light rounded-0 px-4 py-2 font-mono text-xs uppercase tracking-widest font-bold bg-white text-black hover:bg-red-600 hover:text-white border-0" onclick="event.stopPropagation();">
+                Otevřít složku →
+              </a>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const drawers = Array.from(document.querySelectorAll('#dtCabinet [data-drawer]'));
+      drawers.forEach((drawer) => {
+        drawer.addEventListener('click', () => {
+          drawers.forEach((d) => d.classList.toggle('is-open', d === drawer));
+        });
+      });
+    })();
+  </script>
+</section>
+
+
+
+
+<!-- ==========================================
+     SECTION: DIGITÁLNÍ VÝSTAVA (CENTERED + SYMMETRICAL FRAME)
+=========================================== -->
+
+<section id="aktuality" class="row m-0 py-20 relative">
+  <style>
+    #aktuality .de-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-left: 1px solid #27272a;
+      border-right: 1px solid #27272a;
+    }
+    #aktuality .akt-slide {
+      height: 60vh;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+    }
+    #aktuality .akt-slide-inner {
+      width: 100%;
+      margin: auto;
+    }
+    #aktuality .de-notice-dark {
+      background: rgba(18, 18, 20, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2px solid rgba(255, 255, 255, 0.24);
+    }
+    #aktuality .de-notice-light {
+      background: rgba(244, 244, 245, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2px solid rgba(24, 24, 27, 0.85);
+    }
+    #aktuality .de-free-stamp {
+      position: relative;
+      background: rgba(229, 57, 53, 0.88);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+    }
+    #aktuality .de-free-row {
+      background: rgba(229, 57, 53, 0.22);
+      border-left: 4px solid #E53935;
+      padding: 8px 10px;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    #aktuality .de-input {
+      background: rgba(24, 24, 27, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      flex: 1 1 180px;
+      min-width: 0;
+      outline: none;
+    }
+    #aktuality .de-input:focus {
+      border-color: #E53935;
+    }
+    #aktuality .de-past-trigger {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      text-transform: inherit;
+      letter-spacing: inherit;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    #aktuality .de-past-trigger:hover {
+      color: #E53935;
+    }
+    #aktuality .akt-nav-btn {
+      background: #ffffff;
+      color: #09090b;
+      border: 2px solid #09090b;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    #aktuality .akt-nav-btn:hover {
+      background: #09090b;
+      color: #ffffff;
+    }
+    #aktuality .akt-event-card {
+      background: rgba(18, 18, 20, 0.92);
+      color: #f4f4f5;
+      border: 2px solid #09090b;
+      border-left: 8px solid #E53935;
+      padding: 28px;
+      box-shadow: 10px 10px 0 rgba(9, 9, 11, 0.18);
+      text-align: center;
+    }
+
+    #dePastModal {
+      position: fixed;
+      inset: 0;
+      z-index: 4000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(10, 10, 12, 0.84);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      overflow-y: auto;
+    }
+    #dePastModal.is-open {
+      display: flex;
+    }
+    #dePastModal .de-modal-panel {
+      width: 100%;
+      max-width: 980px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #121214;
+      border: 2px solid #3f3f46;
+      box-shadow: 14px 14px 0 #000;
+      padding: 24px;
+      color: #f4f4f5;
+      margin: auto;
+    }
+    #dePastModal .de-past-card {
+      position: relative;
+      min-height: 310px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 18px;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+    #dePastModal .de-glass-card {
+      width: 100%;
+      background: rgba(18, 18, 20, 0.52);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+    #dePastModal .de-fee-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background: rgba(229, 57, 53, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+  </style>
+
+  <div class="bg-white col-12 text-dark py-16 px-4 md:px-10 de-stage">
+    <div class="w-full max-w-5xl mx-auto">
+      <div class="border-b-2 border-black pb-3 mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span id="aktKicker" class="font-mono text-xs uppercase tracking-widest text-zinc-900 font-bold block">
+            AKTUALITY • NEJAKTUÁLNĚJŠÍ UDÁLOST
+          </span>
+          <h2 class="font-display font-black text-4xl md:text-5xl text-black uppercase mt-1">
+            AKTUALITY
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="aktCounter" class="font-mono text-xs uppercase tracking-widest text-black font-bold border border-black bg-white/60 px-3 py-1.5">
+            1 / 5
+          </span>
+          <button type="button" id="aktPrevBtn" class="akt-nav-btn" aria-label="Předchozí událost">
+            ← Předchozí
+          </button>
+          <button type="button" id="aktNextBtn" class="akt-nav-btn" aria-label="Další událost">
+            Další →
+          </button>
+        </div>
+      </div>
+
+      <!-- Slide 0: Vernisáž ke 100 letům od narození -->
+      <div id="aktJubileeView" class="akt-slide">
+        <div class="akt-slide-inner border-2 border-black bg-zinc-50">
+          <div class="row g-0 items-stretch">
+            <div class="col-12 col-lg-6 relative overflow-hidden border-b-2 lg:border-b-0 lg:border-r-2 border-black bg-zinc-200">
+              <img src="2.jpg" alt="Galerie — vernisáž ke 100 letům od narození Jana Kubíčka" class="w-full h-full min-h-[300px] max-h-[56vh] object-cover block">
+              <span class="absolute top-4 left-4 bg-[#E53935] text-white border-2 border-black px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-widest">
+                Vernisáž • 100 let od narození
+              </span>
+
+              <!-- Centered semi-transparent date card -->
+              <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+                <div style="color: white !important; text-shadow: 0px 0px 4px black; background: rgba(18, 18, 20, 0.3); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(8px);" class="text-white px-6 py-4 text-center ">
+                  <span class="font-mono text-[10px] uppercase tracking-wides block mb-1">
+                    Datum konání
+                  </span>
+                  <span class="font-display font-black text-3xl md:text-4xl tracking-tight uppercase block">
+                    1. 2. 2027
+                  </span>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="col-12 col-lg-6 p-6 md:p-8 flex flex-col justify-center items-center text-center gap-5 text-zinc-900">
+              <div class="space-y-2 max-w-md">
+                <span class="font-mono text-xs uppercase tracking-widest text-red-600 font-bold block">1927–2027</span>
+                <h3 class="font-display text-2xl md:text-4xl font-black uppercase text-black m-0">Vernisáž ke 100 letům od narození</h3>
+                <p class="font-mono text-sm text-zinc-700 m-0">
+                  Srdečně zveme na slavnostní vernisáž v galerii Hluboká u příležitosti 100. výročí narození Jana Kubíčka.
+                </p>
+              </div>
+
+              <div class="flex justify-center w-full">
+                <svg viewBox="0 0 380 270" class="w-full max-w-[320px] h-auto block" role="img" aria-label="100">
+                  <g id="geometric-cake" transform="translate(5, 4)">
+                    <g>
+                      <rect x="88" y="54" width="22" height="58" fill="#18181B" />
+                      <rect x="88" y="72" width="22" height="8" fill="#E53935" />
+                      <polygon points="99,22 110,48 88,48" fill="#FACC15" stroke="#18181B" stroke-width="1.5" />
+
+                      <rect x="174" y="38" width="22" height="74" fill="#1E88E5" />
+                      <rect x="174" y="60" width="22" height="8" fill="#FFFFFF" />
+                      <polygon points="185,6 196,32 174,32" fill="#FACC15" stroke="#18181B" stroke-width="1.5" />
+
+                      <rect x="260" y="54" width="22" height="58" fill="#E53935" />
+                      <rect x="260" y="76" width="22" height="8" fill="#FACC15" />
+                      <polygon points="271,22 282,48 260,48" fill="#FACC15" stroke="#18181B" stroke-width="1.5" />
+                    </g>
+
+                    <rect x="64" y="112" width="242" height="56" fill="#27272A" stroke="#18181B" stroke-width="2" />
+                    <polygon points="64,112 112,112 64,160" fill="#1E88E5" />
+                    <rect x="148" y="124" width="74" height="32" fill="#E53935" />
+                    <circle cx="272" cy="140" r="16" fill="#FACC15" />
+
+                    <rect x="34" y="168" width="302" height="52" fill="#18181B" stroke="#18181B" stroke-width="2" />
+                    <rect x="34" y="168" width="302" height="10" fill="#FFFFFF" />
+                    <polygon points="104,220 138,178 172,220" fill="#E53935" />
+                    <rect x="218" y="184" width="78" height="22" fill="#1E88E5" />
+
+                    <rect x="8" y="220" width="354" height="42" fill="#FFFFFF" stroke="#18181B" stroke-width="2" />
+                    <rect x="8" y="246" width="354" height="16" fill="#121214" />
+                    <polygon points="48,220 90,220 48,262" fill="#E53935" />
+                    <polygon points="322,220 362,220 322,262" fill="#1E88E5" />
+
+                    <text style="font-size: 80px; text-shadow: 6px 0px #18181B;" x="185" y="206" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-weight="900" letter-spacing="10" fill="#FFFFFF">100</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 1: Digitální výstava -->
+      <div id="aktDigitalView" class="akt-slide" style="display: none;">
+        <div class="akt-slide-inner row g-6 items-stretch justify-content-center">
+          <div class="col-12 col-lg-7">
+            <div class="de-notice-dark text-white p-6 md:p-8 h-full flex flex-col justify-center gap-6">
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs uppercase tracking-widest text-zinc-300">
+                  <span>1986–2003 • období</span>
+                  <span>28.2.–14.3.2027 • ONLINE GALERIE</span>
+                </div>
+                <div class="font-display text-2xl md:text-3xl font-bold uppercase text-white">
+                  DIGITÁLNÍ VÝSTAVA: 32 POZDNÍCH DĚL
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
+                <div class="de-free-stamp p-3 sm:-mt-2 sm:mb-2">
+                  <div class="text-[10px] uppercase tracking-widest opacity-90">Vernisáž</div>
+                  <div class="font-bold text-sm mt-0.5">ZDARMA</div>
+                  <div class="text-[11px] mt-0.5">28.2.–1.3.2027</div>
+                </div>
+                <div class="border border-zinc-500/70 bg-black/35 p-3">
+                  <div class="text-zinc-300">END</div>
+                  <div class="text-white font-bold mt-1">14.3.2027</div>
+                </div>
+                <div class="border border-zinc-500/70 bg-black/35 p-3">
+                  <div class="text-zinc-300">VSTUPNÉ</div>
+                  <div class="text-white font-bold mt-1">99 KČ</div>
+                </div>
+              </div>
+
+              <form class="border-t border-white/20 pt-4 space-y-2" onsubmit="event.preventDefault(); const msg = this.nextElementSibling; msg.textContent = '✓ Připomenutí úspěšně nastaveno. Těšíme se na Vás.';">
+                <label for="deEmailInput" class="block font-mono text-[11px] uppercase tracking-widest text-zinc-200">
+                  Zanechte nám na sebe e-mail — pošleme Vám pozvánku den předem + katalog výstavy Zdarma.
+                </label>
+                <div class="flex flex-wrap sm:flex-nowrap gap-2">
+                  <input id="deEmailInput" type="email" required placeholder="vas@email.cz" class="de-input" />
+                  <button type="submit" class="btn btn-dark rounded-0 px-5 py-2 font-mono text-xs uppercase tracking-widest font-bold bg-white text-black hover:bg-red-600 hover:text-white border-0 shrink-0">
+                    Připomenout
+                  </button>
+                </div>
+              </form>
+              <div class="font-mono text-xs text-red-300 min-h-[1rem]" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <div class="de-notice-light text-zinc-900 p-6 md:p-7 h-full flex flex-col justify-center gap-4 font-mono text-xs">
+              <div class="space-y-3 w-full">
+                <div class="border-b-2 border-zinc-900 pb-2 flex items-center justify-between font-bold uppercase tracking-widest text-black">
+                  <span>Otevírací doba</span>
+                  <span>WEB</span>
+                </div>
+                <ul class="list-unstyled space-y-3 text-zinc-900 m-0">
+                  <li class="py-2 flex justify-between gap-2 border-b border-zinc-900/25 pb-2">
+                    <strong>9:00 – 17:00</strong>
+                    <span>OTEVŘENO</span>
+                  </li>
+                  <li class="de-free-row flex items-center justify-between gap-2 text-black">
+                    <strong>Vernisáž</strong>
+                    <span class="px-2 py-0.5 bg-[#E53935] text-white font-bold uppercase">ZDARMA</span>
+                  </li>
+                  <li class="flex justify-between gap-2 pt-1">
+                    <strong>Vstupné</strong>
+                    <span class="font-bold">99 KČ</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="border-t border-zinc-900/30 pt-3 flex items-center justify-center text-zinc-900 font-bold uppercase tracking-widest w-full">
+                <button type="button" id="deOpenPastBtn" class="de-past-trigger">
+                  Uplynulé digitální výstavy
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slides 2..N: Other events -->
+      <div id="aktEventView" class="akt-slide" style="display: none;">
+        <div class="akt-slide-inner max-w-3xl mx-auto">
+          <article class="akt-event-card space-y-4">
+            <div class="flex flex-wrap items-center justify-center gap-4 font-mono text-xs uppercase tracking-widest text-zinc-400">
+              <span id="aktEventTag">ARCHIV AKTUALIT</span>
+              <span id="aktEventDate" class="text-red-400 font-bold"></span>
+            </div>
+            <h3 id="aktEventTitle" class="font-display text-3xl md:text-4xl font-bold uppercase text-white m-0"></h3>
+            <p id="aktEventPlace" class="font-mono text-sm text-zinc-200 m-0"></p>
+            <p id="aktEventMeta" class="font-mono text-xs text-zinc-400 m-0"></p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Past Digital Exhibitions -->
+  <div id="dePastModal" role="dialog" aria-modal="true" aria-labelledby="dePastModalTitle">
+    <div class="de-modal-panel">
+      <div class="flex items-start justify-between gap-4 border-b border-zinc-700 pb-4 mb-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-red-400 font-bold">
+            Archiv • Online galerie
+          </span>
+          <h3 id="dePastModalTitle" class="font-display text-2xl md:text-3xl font-bold uppercase text-white mt-1 m-0">
+            Uplynulé digitální výstavy
+          </h3>
+        </div>
+        <button type="button" id="deClosePastBtn" class="btn btn-outline-light rounded-0 font-mono text-xs uppercase px-3 py-2">
+          Zavřít
+        </button>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <article class="de-past-card" style="background-image: url('x1.jpg');">
+            <div class="de-glass-card space-y-3">
+              <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-300">
+                <span>1967–1976</span>
+                <span class="de-fee-badge">Vstupné 85 Kč</span>
+              </div>
+              <h4 class="font-display text-xl font-bold uppercase text-white m-0">
+                Bisekce &amp; L-profily
+              </h4>
+              <p class="font-mono text-xs text-zinc-200 m-0 leading-relaxed">
+                Digitální rekonstrukce raných kombinatorických studií a dělení čtverce.
+              </p>
+              <button type="button" class="btn btn-light rounded-0 w-100 font-mono text-xs uppercase tracking-widest font-bold py-2" onclick="deEnterPastExhibition('Bisekce & L-profily', 85)">
+                Vstoupit do výstavy • 85 Kč
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <article class="de-past-card" style="background-image: url('x2.jpg');">
+            <div class="de-glass-card space-y-3">
+              <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-300">
+                <span>1972–1982</span>
+                <span class="de-fee-badge">Vstupné 115 Kč</span>
+              </div>
+              <h4 class="font-display text-xl font-bold uppercase text-white m-0">
+                Půlkruhy &amp; dislokace
+              </h4>
+              <p class="font-mono text-xs text-zinc-200 m-0 leading-relaxed">
+                Online expozice proměnných posunů a inverzních oblouků.
+              </p>
+              <button type="button" class="btn btn-light rounded-0 w-100 font-mono text-xs uppercase tracking-widest font-bold py-2" onclick="deEnterPastExhibition('Půlkruhy & dislokace', 115)">
+                Vstoupit do výstavy • 115 Kč
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <article class="de-past-card" style="background-image: url('x3.jpg');">
+            <div class="de-glass-card space-y-3">
+              <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-300">
+                <span>1978–1989</span>
+                <span class="de-fee-badge">Vstupné 135 Kč</span>
+              </div>
+              <h4 class="font-display text-xl font-bold uppercase text-white m-0">
+                Řád, náhoda &amp; fotogramy
+              </h4>
+              <p class="font-mono text-xs text-zinc-200 m-0 leading-relaxed">
+                Kurátorský výběr světelných zápisů a strukturálních mřížek.
+              </p>
+              <button type="button" class="btn btn-light rounded-0 w-100 font-mono text-xs uppercase tracking-widest font-bold py-2" onclick="deEnterPastExhibition('Řád, náhoda & fotogramy', 135)">
+                Vstoupit do výstavy • 135 Kč
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <article class="de-past-card" style="background-image: url('x4.jpg');">
+            <div class="de-glass-card space-y-3">
+              <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-300">
+                <span>1985–1999</span>
+                <span class="de-fee-badge">Vstupné 155 Kč</span>
+              </div>
+              <h4 class="font-display text-xl font-bold uppercase text-white m-0">
+                Konstruktivní návraty
+              </h4>
+              <p class="font-mono text-xs text-zinc-200 m-0 leading-relaxed">
+                Archivní digitální prohlídka monumentálních variací před pozdním cyklem.
+              </p>
+              <button type="button" class="btn btn-light rounded-0 w-100 font-mono text-xs uppercase tracking-widest font-bold py-2" onclick="deEnterPastExhibition('Konstruktivní návraty', 155)">
+                Vstoupit do výstavy • 155 Kč
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div id="dePastStatus" class="font-mono text-xs text-emerald-400 mt-4 min-h-[1.25rem]" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const events = [
+        { type: 'jubilee' },
+        { type: 'digital' },
+        {
+          type: 'event',
+          tag: 'VÝSTAVA',
+          title: 'Konstruktivní tendence',
+          place: 'Galerie Benedikta Rejta v Lounech',
+          date: '16. 12. 2022 – 9. 4. 2023',
+          meta: 'Kurátor: Pavel Kappel'
+        },
+        {
+          type: 'event',
+          tag: 'VÝSTAVA',
+          title: 'Rytmus — Jiří Machalický',
+          place: 'Galerie U Bílého jednorožce, Klatovy',
+          date: '5. 11. 2022 – 15. 1. 2023',
+          meta: 'Doprovodný program a publikace'
+        },
+        {
+          type: 'event',
+          tag: 'PUBLIKACE / AUDIO',
+          title: 'Nabroušené pohádky',
+          place: 'Vydavatelství Tympanum',
+          date: '2021',
+          meta: 'Vyšlo CD čtených pohádek na obalu s kresbami Jana Kubíčka'
+        }
+      ];
+
+      let currentIdx = 0;
+
+      const kickerEl = document.getElementById('aktKicker');
+      const counterEl = document.getElementById('aktCounter');
+      const prevBtn = document.getElementById('aktPrevBtn');
+      const nextBtn = document.getElementById('aktNextBtn');
+      const jubileeView = document.getElementById('aktJubileeView');
+      const digitalView = document.getElementById('aktDigitalView');
+      const eventView = document.getElementById('aktEventView');
+      const tagEl = document.getElementById('aktEventTag');
+      const dateEl = document.getElementById('aktEventDate');
+      const titleEl = document.getElementById('aktEventTitle');
+      const placeEl = document.getElementById('aktEventPlace');
+      const metaEl = document.getElementById('aktEventMeta');
+
+      const renderEvent = () => {
+        const item = events[currentIdx];
+        counterEl.textContent = `${currentIdx + 1} / ${events.length}`;
+
+        jubileeView.style.display = 'none';
+        digitalView.style.display = 'none';
+        eventView.style.display = 'none';
+
+        if (item.type === 'jubilee') {
+          kickerEl.textContent = 'AKTUALITY • NEJAKTUÁLNĚJŠÍ UDÁLOST';
+          jubileeView.style.display = 'flex';
+          return;
+        }
+
+        if (item.type === 'digital') {
+          kickerEl.textContent = 'AKTUALITY • ONLINE GALERIE';
+          digitalView.style.display = 'flex';
+          return;
+        }
+
+        kickerEl.textContent = 'AKTUALITY • ARCHIV UDÁLOSTÍ';
+        eventView.style.display = 'flex';
+        tagEl.textContent = item.tag;
+        dateEl.textContent = item.date;
+        titleEl.textContent = item.title;
+        placeEl.textContent = item.place;
+        metaEl.textContent = item.meta;
+      };
+
+      const step = (delta) => {
+        currentIdx = (currentIdx + delta + events.length) % events.length;
+        renderEvent();
+      };
+
+      prevBtn?.addEventListener('click', () => step(-1));
+      nextBtn?.addEventListener('click', () => step(1));
+      renderEvent();
+
+      const modal = document.getElementById('dePastModal');
+      const openBtn = document.getElementById('deOpenPastBtn');
+      const closeBtn = document.getElementById('deClosePastBtn');
+      const statusEl = document.getElementById('dePastStatus');
+
+      const openModal = () => {
+        statusEl.textContent = '';
+        modal.classList.add('is-open');
+      };
+      const closeModal = () => modal.classList.remove('is-open');
+
+      openBtn?.addEventListener('click', openModal);
+      closeBtn?.addEventListener('click', closeModal);
+      modal?.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal?.classList.contains('is-open')) closeModal();
+      });
+
+      window.deEnterPastExhibition = (title, fee) => {
+        statusEl.textContent = `✓ Vstupenka pro „${title}“ (${fee} Kč) připravena k úhradě.`;
+      };
+    })();
+  </script>
+</section>
+
+
+
+
+<div class="row d-flex">
+  <img class="col-1" src="kat1.jpg" alt="">
+  <img class="col-1" src="kat2.jpg" alt="">
+  <img class="col-1" src="kat3.jpg" alt="">
+  <img class="col-1" src="kat4.jpg" alt="">
+  <img class="col-1" src="kat5.jpg" alt="">
+  <img class="col-1" src="kat6.jpg" alt="">
+  <img class="col-1" src="kat7.jpg" alt="">
+  <img class="col-1" src="kat8.jpg" alt="">
+  <img class="col-1" src="kat9.jpg" alt="">
+  <div class="col-3 d-flex px-3 align-items-center text-white">
+    <div>
+    Literatura<br><span>Kompletní seznam > </span></div>
+  </div>
+</div>
+
+
+        <!-- ==========================================
+             SECTION 5: VÝSTAVY (EXHIBITION HISTORY)
+        =========================================== -->
+        <!-- <div   class="row m-0 p-0">
+
+
+            <div class="bg-lightgrey col-12 relative py-16 px-4 md:px-12 flex items-center justify-center  border-l border-zinc-800" >
+
+                <div class="w-full max-w-4xl">
+                    <div class="border-b border-zinc-700 pb-3 mb-6">
+                        <span class="type-onload text-black font-mono text-xs uppercase tracking-widest font-bold block">Archiv Expozic</span>
+                        <h2 class="font-display text-4xl text-black font-bold uppercase">VÝSTAVNÍ HISTORIE (1953–2021)</h2>
+                    </div>
+
+                    <div class="scroll-left bg-black/30 border border-zinc-700 p-6 md:p-8" style="max-height: 65vh;">
+                        <div class="space-y-6 font-typewriter text-zinc-300">
+
+                            <div class="border-b border-zinc-800 pb-3">
+                                <h4 class="chapter-title text-white font-bold text-lg">2021</h4>
+                                <span class="type-onload chapter-subtitle text-sm block">Jan Kubíček: Řád a náhoda, GASK, Kutná Hora (duben–říjen)</span>
+                            </div>
+
+                            <div class="border-b border-zinc-800 pb-3">
+                                <h4 class="chapter-title text-white font-bold text-lg">2020</h4>
+                                <span class="type-onload chapter-subtitle text-sm block">Jan Kubíček: Fotografická tvorba, Galerie města Kolína</span>
+                            </div>
+
+                            <div class="border-b border-zinc-800 pb-3">
+                                <h4 class="chapter-title text-white font-bold text-lg">2019</h4>
+                                <span class="type-onload chapter-subtitle text-sm block">Jan Kubíček: Fotografie, Galerie Pecka, Praha</span>
+                                <span class="type-onload chapter-subtitle text-sm block">Jan Kubíček: Akce, Fotograf Gallery, Praha</span>
+                                <span class="type-onload chapter-subtitle text-sm block">Jan Kubíček: Dělené kruhy a půlkruhy, Dynamo design, Praha</span>
+                            </div>
+
+                            <div class="border-b border-zinc-800 pb-3">
+                                <h4 class="chapter-title text-white font-bold text-lg">2016</h4>
+                                <span class="type-onload chapter-subtitle text-sm block">Jan Kubíček: Ein Prager Konstruktivist, Hubertus Schoeller Stiftung, Düren, Německo</span>
+                            </div>
+
+                            <div class="border-b border-zinc-800 pb-3">
+                                <h4 class="chapter-title text-white font-bold text-lg">2014</h4>
+                                <span class="type-onload chapter-subtitle text-sm block">Jan Kubíček: Retrospektiva, Galerie hlavního města Prahy (GHMP), Praha</span>
+                                <span class="type-onload chapter-subtitle text-sm block">Jan Kubíček: Objekty, Galerie Kuzebauch, Praha</span>
+                            </div>
+
+                            <div class="border-b border-zinc-800 pb-3">
+                                <h4 class="chapter-title text-white font-bold text-lg">1993</h4>
+                                <span class="type-onload chapter-subtitle text-sm block">Jan Kubíček: Gemälde 1958–1993, Wilhelm-Hack-Museum, Ludwigshafen am Rhein, Německo</span>
+                            </div>
+
+                            <div class="border-b border-zinc-800 pb-3">
+                                <h4 class="chapter-title text-white font-bold text-lg">1970</h4>
+                                <span class="type-onload chapter-subtitle text-sm block">Jan Kubíček: Obrazy a objekty, Galerie Benedikta Rejta, Louny</span>
+                            </div>
+
+                            <div>
+                                <h4 class="chapter-title text-white font-bold text-lg">1953</h4>
+                                <span class="type-onload chapter-subtitle text-sm block">Jiří Balcar a Jan Kubíček: Regionální muzeum v Kolíně</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div> -->
+
+
+
+
+    <!-- STRUCTURAL CONNECTING BAND 5 -->
+    <!-- <div class="row m-0 p-0 height_to_match_col_width1">
+        <div class="col-12 bg-dark p-0"></div>
+        <div class="col-1 bg-dark"></div>
+        <div class="col-11 bg-grey"></div>
+    </div> -->
+
+<!--
+    <div class="row m-0 p-0 height_to_match_col_width1">
+      <div class="col-12 bg-lightgrey p-0"></div>
+    </div>
+
+    <div class="row m-0 p-0 height_to_match_col_width1">
+      <div class="col-1 bg-lightgrey p-0"></div>
+      <div class="col-11 bg-grey p-0"></div>
+    </div>
+ -->
+
+
+
+
+<!-- ==========================================
+     SECTION: CITACE Z TEXTŮ (TESTIMONIAL BROWSER)
+=========================================== -->
+<!-- <section id="citace-z-textu" class="row m-0 relative" style="min-height: 100vh;">
+  <style>
+    #citace-z-textu .ct-stage {
+      background: #0b0b0d;
+      border: 1px solid #27272a;
+      box-shadow: 10px 10px 0 #000;
+    }
+    #citace-z-textu .ct-quote {
+      font-family: 'Special Elite', monospace;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+    }
+    #citace-z-textu .ct-dot {
+      width: 34px;
+      height: 34px;
+      border: 1px solid #3f3f46;
+      background: #141417;
+      color: #a1a1aa;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    #citace-z-textu .ct-dot.is-active {
+      background: #E53935;
+      border-color: #E53935;
+      color: #ffffff;
+    }
+  </style>
+
+  <div class="col-1 bg-dark"></div>
+  <div class="col-1 bg-grey"></div>
+  <div class="col-10 bg-zinc-950 text-white py-10 px-4 md:px-10 border-l border-zinc-800 flex items-center">
+    <div class="w-full max-w-5xl mx-auto">
+      <div class="border-b border-zinc-800 pb-3 mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-red-500 font-bold block">
+            □ □ □ // TEORIE
+          </span>
+          <h2 class="font-display font-black text-3xl md:text-5xl text-white uppercase mt-1 m-0">
+            CITACE Z TEXTŮ
+          </h2>
+        </div>
+        <div class="flex items-center gap-2 font-mono text-xs">
+          <button type="button" id="ctPrevBtn" class="btn btn-outline-light rounded-0 px-3 py-2 uppercase" aria-label="Předchozí citace">
+            ←
+          </button>
+          <span id="ctCounter" class="px-2 text-zinc-300 font-bold">01 / 05</span>
+          <button type="button" id="ctNextBtn" class="btn btn-outline-light rounded-0 px-3 py-2 uppercase" aria-label="Další citace">
+            →
+          </button>
+        </div>
+      </div>
+
+      <div class="ct-stage p-6 md:p-10 space-y-6">
+        <div class="flex items-center justify-between gap-4 border-b border-zinc-800 pb-3 font-mono text-xs uppercase tracking-widest text-zinc-400">
+          <span id="ctTag">01 • KONKRÉTNÍ FORMA</span>
+          <span>JAN KUBÍČEK</span>
+        </div>
+
+        <blockquote id="ctQuote" class="ct-quote text-base md:text-xl text-zinc-100 leading-relaxed m-0 border-l-4 border-red-600 pl-5 md:pl-7">
+          Zkusil jsem tu nádhernou možnost, vytvořit projekt, konkrétní formu, která se neinspiruje z vizuelních a figurativních zážitků, ale je konstruována myšlením, autonomním tématem, procesem vyvíjení samostatného znaku, formy, struktury atd.
+        </blockquote>
+
+        <div class="pt-4 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2" id="ctDots" role="tablist" aria-label="Výběr citace">
+            <button type="button" class="ct-dot is-active" data-ct-index="0" aria-label="Citace 1">01</button>
+            <button type="button" class="ct-dot" data-ct-index="1" aria-label="Citace 2">02</button>
+            <button type="button" class="ct-dot" data-ct-index="2" aria-label="Citace 3">03</button>
+            <button type="button" class="ct-dot" data-ct-index="3" aria-label="Citace 4">04</button>
+            <button type="button" class="ct-dot" data-ct-index="4" aria-label="Citace 5">05</button>
+          </div>
+          <a href="citace.html" class="font-mono text-xs uppercase tracking-widest text-white text-decoration-none hover:text-red-400">
+            Všechny citace →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const quotes = [
+        {
+          tag: '01 • KONKRÉTNÍ FORMA',
+          text: 'Zkusil jsem tu nádhernou možnost, vytvořit projekt, konkrétní formu, která se neinspiruje z vizuelních a figurativních zážitků, ale je konstruována myšlením, autonomním tématem, procesem vyvíjení samostatného znaku, formy, struktury atd.'
+        },
+        {
+          tag: '02 • ARCHITEKTONICKO-PLASTICKÁ FORMA',
+          text: 'Věci, které jsem na přelomu 60. a 70. let vyvíjel, spěly svou formou i podstatou již daleko více k formě architektonicko–plastické, než k obrazu závěsného typu. Jejich vlastním smyslem a funkcí by tedy mělo být začlenění a prolnutí do dalších větších architektonických forem či souvislostí. Teprve pak by nastala jednota formy a obsahu. Jinak vše zůstává v půli cesty, nazváno projektem-prototypem tj. ideovým rozvrhem nebo konceptem bez realizace.'
+        },
+        {
+          tag: '03 • DĚLÍCÍ PRINCIP',
+          text: 'Myšlenka dělícího principu je realizována konsekventně minimem i maximem prostředků. Puritánsky, jednoznačně, na ostří nože. Všechno a nic. Jsou to výtvarné definice. Stále se k tomu vracím, i po letech, kdy jsem pracoval na rozvíjení obsáhlejších struktur.'
+        },
+        {
+          tag: '04 • PLOŠNÝ PROSTOR',
+          text: 'Malířství převážně používalo a používá obrazovou plochu jako plošnou průmětnu, na kterou promítá vnější vizuální prostorové vztahy, prostor. Je to tedy jakési imitování těchto prostorových vztahů, které vždy končilo pouze převedením iluzivního prostoru. Důležité jsou její rozměry a poměry, které tvoří její konkrétní plošný prostor. Dělení jeho dimenzí linií, poměr linie k ploše nebo plošnému znaku apod. To jsou nyní některé z elementárních výtvarných zákonů tohoto plošného prostoru, které se snažím vyřešit.'
+        },
+        {
+          tag: '05 • ZÁKONY A SYSTÉMY',
+          text: 'Vnější svět je jakousi více čí méně krásnou kulisou, prostředím, ve kterém se fyzicky pohybuji, dýchám, žiji. To, co chci říci, je ale jiné: uprostřed tohoto vizuálního světa se mi vždy objevuje ten druhý, kde myšlenka, její pohyb, rozvíjení řád a mne neustále nutí ke krystalizování všeho do tvaru sdělitelné formy. Srozumitelné výpovědi o zákonech a systémech.'
+        }
+      ];
+
+      let index = 0;
+      const quoteEl = document.getElementById('ctQuote');
+      const tagEl = document.getElementById('ctTag');
+      const counterEl = document.getElementById('ctCounter');
+      const prevBtn = document.getElementById('ctPrevBtn');
+      const nextBtn = document.getElementById('ctNextBtn');
+      const dots = Array.from(document.querySelectorAll('#ctDots [data-ct-index]'));
+
+      function renderQuote(nextIndex) {
+        index = (nextIndex + quotes.length) % quotes.length;
+        const item = quotes[index];
+        quoteEl.textContent = item.text;
+        tagEl.textContent = `${String(index + 1).padStart(2, '0')} • ${item.tag.split('•')[1].trim()}`;
+        counterEl.textContent = `${String(index + 1).padStart(2, '0')} / ${String(quotes.length).padStart(2, '0')}`;
+        dots.forEach((dot, i) => dot.classList.toggle('is-active', i === index));
+      }
+
+      prevBtn?.addEventListener('click', () => renderQuote(index - 1));
+      nextBtn?.addEventListener('click', () => renderQuote(index + 1));
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => renderQuote(Number(dot.dataset.ctIndex)));
+      });
+    })();
+  </script>
+</section> -->
+
+
+
+
+        <!-- ==========================================
+             SECTION 7: KONTAKT & SLIDER CAPTCHA VERIFICATION
+        =========================================== -->
+        <div id="contact" class="row m-0 p-0 pb-16">
+            <div class="max-w-6xl mx-auto text-center pt-12 px-4">
+                <span class="type-onload text-white font-mono text-xs uppercase tracking-widest font-bold block">Spolupráce & Dotazy</span>
+                <h2 class="font-display text-4xl text-white font-bold uppercase mt-1 mb-8">KONTAKTOVAT ARCHIV</h2>
+
+                <div class=" p-8 max-w-xl mx-auto">
+                    <form id="contactForm" class="space-y-4">
+                        <textarea id="contactText" class="w-full bg-black border border-zinc-700 p-4 text-white font-mono text-sm focus:border-white outline-none h-32 resize-none" placeholder="Vaše zpráva pro archiv..." required></textarea>
+                        <button type="button" id="btnShowCaptcha" class="w-full py-3 bg-white hover:bg-zinc-200 text-black font-display font-bold uppercase tracking-wider border-0">
+                            Odeslat Zprávu
+                        </button>
+                    </form>
+
+                    <!-- Verification Part from k-slide-captcha.html -->
+                    <div id="captchaBox" class="d-none mt-4 text-light text-center">
+                        <h4 class="font-display text-lg uppercase tracking-wider">Zpráva připravena k odeslání</h4>
+                        <div class="envelope my-4 flex justify-center text-zinc-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" class="bi bi-envelope" viewBox="0 0 16 16">
+                                <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/>
+                            </svg>
+                        </div>
+                        <p class="font-mono text-xs text-zinc-400 mb-3">Opravte obraz (anti-spam)</p>
+                        <div class="captcha-container">
+                            <img src="x1.jpg" class="captcha-image border border-zinc-700" id="captchaImg" alt="captcha bg" onerror="this.onerror=null; this.src='https://placehold.co/300x180/333/FFF?text=Kubicek+Captcha';">
+                            <div class="hole" id="captchaHole"></div>
+                            <div class="piece" id="captchaPiece"></div>
+                            <div class="text-center text-light mt-3 font-mono text-xs">Táhnout:</div>
+                            <input type="range" min="0" max="250" value="0" class="slider form-range" id="captchaSlider">
+                            <div id="captchaResult" class="font-mono text-xs font-bold mt-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="row m-0 p-0 bg-black text-zinc-500 py-8 px-6 font-mono text-xs border-t border-zinc-800">
+            <div class="col-12 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="type-onload">JAN KUBÍČEK ODKAZ © 2026</div>
+            </div>
+        </footer>
+
+    </div>
+
+<!-- ==========================================
+     SECTION: 100 LET OD NAROZENÍ (GOOGLE DOODLE STYLE)
+=========================================== -->
+<!-- <section id="jubilee-vernisage" class="row m-0 p-0 bg-zinc-950 border-t border-zinc-800 pb-16">
+  <div class="max-w-6xl mx-auto pt-12 px-4">
+    <div class="bg-[#121214] border-2 border-zinc-800 shadow-[12px_12px_0_#000]">
+      <div class="row g-0 items-stretch">
+        <div class="col-12 col-lg-6 relative overflow-hidden border-b-2 lg:border-b-0 lg:border-r-2 border-zinc-800 bg-black">
+          <img src="2.jpg" alt="Galerie — vernisáž ke 100 letům od narození Jana Kubíčka" class="w-full h-full min-h-[340px] object-cover block">
+          <span class="absolute top-4 left-4 bg-[#E53935] text-white border-2 border-white px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-widest">
+            Vernisáž • 100 let od narození
+          </span>
+        </div>
+
+        <div class="col-12 col-lg-6 p-6 md:p-10 flex flex-col justify-between gap-6 text-white">
+          <div class="space-y-3">
+            <span class="font-mono text-xs uppercase tracking-widest text-red-500 font-bold block">1927–2027</span>
+            <h2 class="font-display text-3xl md:text-4xl font-black uppercase m-0">Vernisáž ke 100 letům od narození</h2>
+            <p class="font-mono text-sm text-zinc-300 m-0">
+              Srdečně zveme na slavnostní vernisáž v galerii u příležitosti 100. výročí narození Jana Kubíčka.
+            </p>
+          </div>
+
+          <div class="flex justify-center">
+            <svg viewBox="0 0 380 270" class="w-full max-w-[380px] h-auto block" role="img" aria-label="100">
+              <g id="geometric-cake" transform="translate(5, 4)">
+                <g>
+                  <rect x="88" y="54" width="22" height="58" fill="#FFFFFF" />
+                  <rect x="88" y="72" width="22" height="8" fill="#E53935" />
+                  <polygon points="99,22 110,48 88,48" fill="#FACC15" />
+
+                  <rect x="174" y="38" width="22" height="74" fill="#1E88E5" />
+                  <rect x="174" y="60" width="22" height="8" fill="#FFFFFF" />
+                  <polygon points="185,6 196,32 174,32" fill="#FACC15" />
+
+                  <rect x="260" y="54" width="22" height="58" fill="#E53935" />
+                  <rect x="260" y="76" width="22" height="8" fill="#FACC15" />
+                  <polygon points="271,22 282,48 260,48" fill="#FACC15" />
+                </g>
+
+                <rect x="64" y="112" width="242" height="56" fill="#27272A" stroke="#FFFFFF" stroke-width="2" />
+                <polygon points="64,112 112,112 64,160" fill="#1E88E5" />
+                <rect x="148" y="124" width="74" height="32" fill="#E53935" />
+                <circle cx="272" cy="140" r="16" fill="#FACC15" />
+
+                <rect x="34" y="168" width="302" height="52" fill="#18181B" stroke="#C2C2C8" stroke-width="2" />
+                <rect x="34" y="168" width="302" height="10" fill="#FFFFFF" />
+                <polygon points="104,220 138,178 172,220" fill="#E53935" />
+                <rect x="218" y="184" width="78" height="22" fill="#1E88E5" />
+
+                <rect x="8" y="220" width="354" height="42" fill="#FFFFFF" />
+                <rect x="8" y="246" width="354" height="16" fill="#121214" />
+
+
+                <text style="font-size: 80px; text-shadow: 9px 0px black;" x="185" y="206" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-weight="900" letter-spacing="10" fill="#FFFFFF">100</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ -->
+
+
+
+    <!-- SCRIPTS -->
+    <script>
+        // ==========================================
+        // 0. COLUMN HEIGHT SYNC & DRAWER NAVIGATION
+        // ==========================================
+        const col1 = document.querySelector('div.col-1');
+        const hor_cols1 = document.querySelectorAll('div.height_to_match_col_width1');
+
+        function syncHeight() {
+            if (col1 && hor_cols1.length > 0) {
+                const w = col1.offsetWidth;
+                hor_cols1.forEach(item => {
+                    item.style.height = (w > 0 ? w : 40) + 'px';
+                });
+            }
+        }
+        window.addEventListener('resize', syncHeight);
+        window.addEventListener('load', syncHeight);
+        syncHeight();
+
+        const menuToggle = document.getElementById('menuToggle');
+        const navDrawer = document.getElementById('navDrawer');
+        const closeDrawer = document.getElementById('closeDrawer');
+
+        menuToggle.addEventListener('click', () => navDrawer.classList.remove('-translate-x-full'));
+        closeDrawer.addEventListener('click', () => navDrawer.classList.add('-translate-x-full'));
+        document.querySelectorAll('#navDrawer a').forEach(link => {
+            link.addEventListener('click', () => navDrawer.classList.add('-translate-x-full'));
+        });
+
+        // ==========================================
+        // 1. BIOGRAPHY LETTER-BY-LETTER GREY->WHITE + PHOTO COLOR REVEAL (REPEATABLE ON SCROLL)
+        // ==========================================
+        const bioSection = document.getElementById('biography');
+        const bioPhoto = document.getElementById('bioPhoto');
+        const bioTargets = document.querySelectorAll('#biography .bio-text-target');
+        const bioCharSpans = [];
+        let bioAnimTimers = [];
+
+        // Split biography text into word -> letter spans for crisp left-to-right flow
+        bioTargets.forEach(el => {
+            const rawText = el.textContent.trim().replace(/\s+/g, ' ');
+            el.innerHTML = '';
+            const words = rawText.split(' ');
+            words.forEach((word, wIdx) => {
+                const wordSpan = document.createElement('span');
+                wordSpan.className = 'inline-block whitespace-nowrap';
+                for (let i = 0; i < word.length; i++) {
+                    const ch = document.createElement('span');
+                    ch.className = 'bio-char';
+                    ch.textContent = word[i];
+                    wordSpan.appendChild(ch);
+                    bioCharSpans.push(ch);
+                }
+                el.appendChild(wordSpan);
+                if (wIdx < words.length - 1) {
+                    const spaceSpan = document.createElement('span');
+                    spaceSpan.className = 'bio-char';
+                    spaceSpan.textContent = ' ';
+                    el.appendChild(spaceSpan);
+                    bioCharSpans.push(spaceSpan);
+                }
+            });
+        });
+
+        function playBiographyAnimation() {
+            resetBiographyAnimation();
+            if (bioPhoto) bioPhoto.classList.add('in-view');
+            const stepDelay = 8; // fast, fluid letter-by-letter sweep across the whole biography
+            bioCharSpans.forEach((span, idx) => {
+                const t = setTimeout(() => {
+                    span.classList.add('lit');
+                }, idx * stepDelay);
+                bioAnimTimers.push(t);
+            });
+        }
+
+        function resetBiographyAnimation() {
+            bioAnimTimers.forEach(t => clearTimeout(t));
+            bioAnimTimers = [];
+            if (bioPhoto) bioPhoto.classList.remove('in-view');
+            bioCharSpans.forEach(span => span.classList.remove('lit'));
+        }
+
+        const bioObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    playBiographyAnimation();
+                } else {
+                    resetBiographyAnimation();
+                }
+            });
+        }, { threshold: 0.12 });
+
+        if (bioSection) bioObserver.observe(bioSection);
+
+        // ==========================================
+        // 2. REPEATABLE IMAGE REVEAL ANIMATION (from reveal_anim.html)
+        // ==========================================
+        const imgWrappers = document.querySelectorAll('.img-wrapper');
+
+        function triggerImageReveal(wrapper) {
+            const img = wrapper.querySelector('img');
+            if (!img) return;
+            const run = () => {
+                setTimeout(() => {
+                    wrapper.classList.add('loaded');
+                }, 180);
+            };
+            if (img.complete) {
+                run();
+            } else {
+                img.addEventListener('load', run, { once: true });
+            }
+        }
+
+        const imgRevealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const wrapper = entry.target;
+                if (entry.isIntersecting) {
+                    triggerImageReveal(wrapper);
+                } else {
+                    wrapper.classList.remove('loaded');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        imgWrappers.forEach(wrapper => imgRevealObserver.observe(wrapper));
+
+
+        // ==========================================
+        // CHAPTERS DATA & INTERACTION (with repeatable reveal on switch)
+        // ==========================================
+        const chapters = [
+            { title: "Počátky", subtitle: "1958 – 1964", image: "pocatky.jpg", caption: "Olejo-akryl na plátně. Počáteční experimenty s vytečkovanou mřížkou." },
+            { title: "Od písma ke znaku", subtitle: "1964 – 1967", image: "od_pisma.jpg", caption: "Redukovaná paleta, kaligrafické znaky a zjednodušené kódování." },
+            { title: "Konstruktivismus", subtitle: "1968 – 1976", image: "konstruktivismums.jpg", caption: "Rozhodný přechod k bisekci čtverce a soustředným prstencům." },
+            { title: "Řád a náhoda", subtitle: "1977 – 1985", image: "rad_nahoda.jpg", caption: "Rotované půlkruhy ve vyvážené terakotové a černé kompozici." },
+            { title: "Forma a akce", subtitle: "1986 – 2013", image: "form_akce.jpg", caption: "Pozdní zralá díla s úhlopříčnou dislokací a L-profily." }
+        ];
+
+        const container = document.getElementById("chapters-container");
+        const previewImage = document.getElementById("preview-image");
+        const previewWrapper = document.getElementById("preview-wrapper");
+        const previewTitle = document.getElementById("preview-title");
+        const previewCaption = document.getElementById("preview-caption");
+
+        function renderChapters() {
+            container.innerHTML = '';
+            chapters.forEach((ch, i) => {
+                const el = document.createElement("div");
+                el.className = `chapter py-3 border-b border-zinc-300 cursor-pointer transition-colors ${i === 0 ? 'active' : ''}`;
+                el.innerHTML = `
+                    <div class="chapter-title font-display font-bold text-base text-black">${ch.title}</div>
+                    <div class="chapter-subtitle font-mono text-xs text-zinc-500">${ch.subtitle}</div>
+                `;
+                el.addEventListener("click", () => setActiveChapter(i));
+                container.appendChild(el);
+            });
+        }
+
+        function setActiveChapter(i) {
+            const ch = chapters[i];
+            if (!ch) return;
+            previewWrapper.classList.remove('loaded');
+            setTimeout(() => {
+                previewImage.src = ch.image;
+                previewTitle.textContent = ch.title;
+                previewCaption.textContent = ch.caption;
+                triggerImageReveal(previewWrapper);
+            }, 150);
+            document.querySelectorAll(".chapter").forEach((el, idx) => {
+                el.classList.toggle("active", idx === i);
+            });
+        }
+        renderChapters();
+
+        // ==========================================
+        // 4. CAPTCHA VERIFICATION LOGIC (from k-slide-captcha.html)
+        // ==========================================
+        const btnShowCaptcha = document.getElementById('btnShowCaptcha');
+        const contactForm = document.getElementById('contactForm');
+        const captchaBox = document.getElementById('captchaBox');
+        const captchaImg = document.getElementById('captchaImg');
+        const captchaPiece = document.getElementById('captchaPiece');
+        const captchaSlider = document.getElementById('captchaSlider');
+        const captchaResult = document.getElementById('captchaResult');
+
+        const holeX = 180;
+        const holeY = 80;
+        const tolerance = 10;
+
+        function initCaptcha() {
+            const rect = captchaImg.getBoundingClientRect();
+            const w = rect.width || 300;
+            const h = rect.height || 180;
+            captchaPiece.style.backgroundImage = `url(${captchaImg.src})`;
+            captchaPiece.style.backgroundSize = `${w}px ${h}px`;
+            captchaPiece.style.backgroundPosition = `-${holeX}px -${holeY}px`;
+        }
+
+        btnShowCaptcha.addEventListener('click', () => {
+            const txt = document.getElementById('contactText').value.trim();
+            if (!txt) {
+                alert('Prosím vložte text zprávy.');
+                return;
+            }
+            captchaBox.classList.remove('d-none');
+            contactForm.classList.add('d-none');
+            requestAnimationFrame(initCaptcha);
+        });
+
+        captchaSlider.addEventListener('input', () => {
+            captchaPiece.style.left = captchaSlider.value + 'px';
+        });
+
+        captchaSlider.addEventListener('change', () => {
+            const diff = Math.abs(Number(captchaSlider.value) - holeX);
+            if (diff < tolerance) {
+                captchaResult.innerHTML = `<p class="text-success my-2">✔ Ověřeno! Zpráva byla úspěšně odeslána archivu.</p>`;
+                captchaPiece.classList.add('success_green_border');
+                captchaSlider.disabled = true;
+            } else {
+                captchaResult.innerHTML = `<p class="text-danger my-2">✖ Zkuste to znovu</p>`;
+                captchaSlider.value = 0;
+                captchaPiece.style.left = "0px";
+            }
+        });
+
+        // ==========================================
+        // 5. TVARY — COLLECTIBLE SHAPES & PICKUP POINTS MAP
+        // ==========================================
+        const SHAPES_DATA = [
+            {
+                id: 1,
+                code: "S01-01",
+                name: "L-Úhel",
+                color: "#E53935",
+                svg: `<svg viewBox="0 0 40 40" class="w-full h-full"><path d="M6 6 H34 V16 H16 V34 H6 Z" fill="#E53935" stroke="#ffffff" stroke-width="2"/></svg>`,
+                pinSvg: `<svg viewBox="0 0 44 44" width="38" height="38"><rect x="2" y="2" width="40" height="40" fill="#121214" stroke="#ffffff" stroke-width="2"/><path d="M10 10 H34 V18 H18 V34 H10 Z" fill="#E53935"/></svg>`,
+                location: "Galerie hlavního města Prahy (GHMP)",
+                address: "Staroměstské nám. 13, Praha 1",
+                hours: "Út–Ne 10:00 – 18:00",
+                stock: 14,
+                lat: 50.0875,
+                lng: 14.4213
+            },
+            {
+                id: 2,
+                code: "S01-02",
+                name: "Bisekce",
+                color: "#1E88E5",
+                svg: `<svg viewBox="0 0 40 40" class="w-full h-full"><rect x="6" y="6" width="12" height="28" fill="#1E88E5" stroke="#ffffff" stroke-width="2"/><rect x="22" y="10" width="12" height="24" fill="#ffffff"/></svg>`,
+                pinSvg: `<svg viewBox="0 0 44 44" width="38" height="38"><rect x="2" y="2" width="40" height="40" fill="#121214" stroke="#ffffff" stroke-width="2"/><rect x="10" y="9" width="10" height="26" fill="#1E88E5"/><rect x="24" y="13" width="10" height="22" fill="#ffffff"/></svg>`,
+                location: "GASK — Galerie Středočeského kraje",
+                address: "Barborská 51, Kutná Hora",
+                hours: "Út–Ne 10:00 – 18:00",
+                stock: 9,
+                lat: 49.9467,
+                lng: 15.2644
+            },
+            {
+                id: 3,
+                code: "S01-03",
+                name: "Půlkruh",
+                color: "#FACC15",
+                svg: `<svg viewBox="0 0 40 40" class="w-full h-full"><path d="M8 32 A14 14 0 0 1 32 32 Z" fill="#FACC15" stroke="#ffffff" stroke-width="2" transform="rotate(-45 20 24)"/></svg>`,
+                pinSvg: `<svg viewBox="0 0 44 44" width="38" height="38"><rect x="2" y="2" width="40" height="40" fill="#121214" stroke="#ffffff" stroke-width="2"/><path d="M10 30 A12 12 0 0 1 34 30 Z" fill="#FACC15"/></svg>`,
+                location: "Galerie města Kolína",
+                address: "Karlovo náměstí 78, Kolín",
+                hours: "Po–Pá 09:00 – 17:00",
+                stock: 19,
+                lat: 50.0281,
+                lng: 15.2006
+            },
+            {
+                id: 4,
+                code: "S01-04",
+                name: "Diagonála",
+                color: "#FFFFFF",
+                svg: `<svg viewBox="0 0 40 40" class="w-full h-full"><polygon points="6,6 34,6 6,34" fill="#ffffff"/><polygon points="34,12 34,34 12,34" fill="#E53935"/></svg>`,
+                pinSvg: `<svg viewBox="0 0 44 44" width="38" height="38"><rect x="2" y="2" width="40" height="40" fill="#121214" stroke="#ffffff" stroke-width="2"/><polygon points="9,9 35,9 9,35" fill="#ffffff"/><polygon points="35,14 35,35 14,35" fill="#E53935"/></svg>`,
+                location: "Galerie Benedikta Rejta",
+                address: "Pivovarská 34, Louny",
+                hours: "Út–Ne 10:00 – 17:00",
+                stock: 7,
+                lat: 50.3571,
+                lng: 13.7968
+            },
+            {
+                id: 5,
+                code: "S01-05",
+                name: "Kosočtverec",
+                color: "#10B981",
+                svg: `<svg viewBox="0 0 40 40" class="w-full h-full"><polygon points="20,4 36,20 20,36 4,20" fill="#10B981" stroke="#ffffff" stroke-width="2"/></svg>`,
+                pinSvg: `<svg viewBox="0 0 44 44" width="38" height="38"><rect x="2" y="2" width="40" height="40" fill="#121214" stroke="#ffffff" stroke-width="2"/><polygon points="22,8 36,22 22,36 8,22" fill="#10B981"/></svg>`,
+                location: "Dům umění města Brna",
+                address: "Malinovského nám. 2, Brno",
+                hours: "Út–Ne 10:00 – 18:00",
+                stock: 11,
+                lat: 49.1951,
+                lng: 16.6132
+            },
+            {
+                id: 6,
+                code: "S01-06",
+                name: "Čtvrtkruh",
+                color: "#A855F7",
+                svg: `<svg viewBox="0 0 40 40" class="w-full h-full"><path d="M8 32 L8 8 A24 24 0 0 1 32 32 Z" fill="#A855F7" stroke="#ffffff" stroke-width="2"/></svg>`,
+                pinSvg: `<svg viewBox="0 0 44 44" width="38" height="38"><rect x="2" y="2" width="40" height="40" fill="#121214" stroke="#ffffff" stroke-width="2"/><path d="M10 34 L10 10 A24 24 0 0 1 34 34 Z" fill="#A855F7"/></svg>`,
+                location: "Dynamo Design Studio",
+                address: "U Průhonu 15, Praha 7",
+                hours: "Po–Pá 10:00 – 17:00",
+                stock: 5,
+                lat: 50.1042,
+                lng: 14.4485
+            }
+        ];
+
+        let selectedLocation = SHAPES_DATA[0];
+        let collectedShapeIds = new Set();
+        let compositionRotation = 0;
+        let collectorProfile = null;
+        let mapInstance = null;
+        let mapMarkers = [];
+
+        function initTvaryMap() {
+            const mapEl = document.getElementById('tvaryMap');
+            if (!mapEl || typeof L === 'undefined') return;
+
+            mapInstance = L.map('tvaryMap', {
+                center: [49.85, 15.15],
+                zoom: 7,
+                scrollWheelZoom: false
+            });
+
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; OpenStreetMap &copy; CARTO',
+                subdomains: 'abcd',
+                maxZoom: 19
+            }).addTo(mapInstance);
+
+            renderMapMarkers('all');
+        }
+
+        function renderMapMarkers(filterName) {
+            if (!mapInstance) return;
+            mapMarkers.forEach(m => mapInstance.removeLayer(m));
+            mapMarkers = [];
+
+            const filtered = filterName === 'all'
+                ? SHAPES_DATA
+                : SHAPES_DATA.filter(s => s.name === filterName);
+
+            filtered.forEach(item => {
+                const customIcon = L.divIcon({
+                    className: 'shape-marker-icon',
+                    html: item.pinSvg,
+                    iconSize: [38, 38],
+                    iconAnchor: [19, 19]
+                });
+
+                const marker = L.marker([item.lat, item.lng], { icon: customIcon }).addTo(mapInstance);
+                marker.bindPopup(`
+                    <div style="min-width:190px; padding:4px;">
+                        <div style="font-size:10px; color:#ef4444; font-weight:bold; text-transform:uppercase;">${item.code} • ${item.name}</div>
+                        <div style="font-size:13px; font-weight:bold; margin:2px 0;">${item.location}</div>
+                        <div style="font-size:11px; color:#a1a1aa;">${item.address}</div>
+                        <div style="font-size:11px; color:#34d399; margin-top:4px;">Skladem: ${item.stock} ks</div>
+                    </div>
+                `);
+
+                marker.on('click', () => {
+                    selectPickupLocation(item);
+                });
+
+                mapMarkers.push(marker);
+            });
+
+            if (filtered.length === 1) {
+                mapInstance.setView([filtered[0].lat, filtered[0].lng], 12);
+                selectPickupLocation(filtered[0]);
+            } else if (filtered.length > 1) {
+                mapInstance.setView([49.85, 15.15], 7);
+            }
+        }
+
+        function filterMapShapes(filterName) {
+            document.querySelectorAll('.map-filter-btn').forEach(btn => {
+                const isActive = btn.dataset.filter === filterName;
+                btn.classList.toggle('bg-white', isActive);
+                btn.classList.toggle('text-black', isActive);
+                btn.classList.toggle('font-bold', isActive);
+                btn.classList.toggle('bg-zinc-800', !isActive);
+                btn.classList.toggle('text-zinc-300', !isActive);
+            });
+            renderMapMarkers(filterName);
+        }
+
+        function selectPickupLocation(item) {
+            selectedLocation = item;
+            document.getElementById('locStockBadge').textContent = `Skladem: ${item.stock} ks`;
+            document.getElementById('locShapePreview').innerHTML = item.svg;
+            document.getElementById('locShapeTag').textContent = `TVAR #0${item.id} • ${item.name.toUpperCase()}`;
+            document.getElementById('locName').textContent = item.location;
+            document.getElementById('locAddress').textContent = item.address;
+            document.getElementById('locHours').textContent = `Otevírací doba: ${item.hours} • Výdej oproti sběratelskému kódu (max. 5 ks / osoba).`;
+        }
+
+        function renderShapesCatalog() {
+            const grid = document.getElementById('shapesCatalogGrid');
+            const compBoard = document.getElementById('compositionBoard');
+            const progressEl = document.getElementById('collectionProgress');
+            if (!grid || !compBoard) return;
+
+            grid.innerHTML = '';
+            compBoard.innerHTML = '';
+
+            SHAPES_DATA.forEach((shape, idx) => {
+                const isCollected = collectedShapeIds.has(shape.id);
+
+                // Catalog card
+                const card = document.createElement('div');
+                card.className = `shape-slot p-3 border ${isCollected ? 'collected border-white bg-zinc-800' : 'border-zinc-800 bg-black'} flex flex-col justify-between cursor-pointer`;
+                card.innerHTML = `
+                    <div class="flex justify-between items-center font-mono text-[10px] text-zinc-400 mb-2">
+                        <span>${shape.code}</span>
+                        <span class="${isCollected ? 'text-emerald-400 font-bold' : 'text-zinc-500'}">${isCollected ? '✔ VLASTNÍTE' : 'CHYBÍ'}</span>
+                    </div>
+                    <div class="w-12 h-12 mx-auto my-2">${shape.svg}</div>
+                    <div class="text-center mt-2">
+                        <div class="font-display text-sm font-bold text-white uppercase">${shape.name}</div>
+                        <div class="font-mono text-[10px] text-zinc-400 truncate mt-0.5">${shape.location}</div>
+                    </div>
+                `;
+                card.addEventListener('click', () => {
+                    if (collectedShapeIds.has(shape.id)) {
+                        collectedShapeIds.delete(shape.id);
+                    } else {
+                        collectedShapeIds.add(shape.id);
+                    }
+                    renderShapesCatalog();
+                });
+                grid.appendChild(card);
+
+                // Composition slot
+                const slot = document.createElement('div');
+                const rotAngle = (compositionRotation + idx * 90) % 360;
+                slot.className = `w-full h-full border ${isCollected ? 'border-zinc-600 bg-zinc-900' : 'border-dashed border-zinc-800 bg-black/40'} flex items-center justify-center p-2`;
+                if (isCollected) {
+                    slot.innerHTML = `<div class="w-12 h-12 transition-transform duration-300" style="transform: rotate(${rotAngle}deg);">${shape.svg}</div>`;
+                } else {
+                    slot.innerHTML = `<span class="font-mono text-[10px] text-zinc-700">${shape.code}</span>`;
+                }
+                compBoard.appendChild(slot);
+            });
+
+            progressEl.textContent = `Sesbíráno: ${collectedShapeIds.size} / ${SHAPES_DATA.length}`;
+        }
+
+        function rotateComposition() {
+            compositionRotation = (compositionRotation + 90) % 360;
+            renderShapesCatalog();
+        }
+
+        function openPickupCodeModal() {
+            if (!collectorProfile) {
+                const nameInput = document.getElementById('collectorNameInput');
+                nameInput.focus();
+                nameInput.classList.add('border-red-500');
+                return;
+            }
+            const suffix = Math.random().toString(36).substring(2, 6).toUpperCase();
+            const code = `${collectorProfile.id} / ${selectedLocation.code}-${suffix}`;
+            const outBox = document.getElementById('pickupCodeOutput');
+            outBox.classList.remove('hidden');
+            document.getElementById('generatedCodeText').textContent = `${code} (${selectedLocation.location})`;
+        }
+
+        function addArchiveOrder(label, price) {
+            const fb = document.getElementById('archiveOrderFeedback');
+            fb.classList.remove('hidden');
+            fb.textContent = `✔ Přidáno do objednávky archivu: ${label} (${price} Kč + poštovné).`;
+        }
+
+
+
+
+
+        // ==========================================
+        // GEOMETRIC MOUSE CLICK PARTICLES & TRAIL
+        // ==========================================
+        document.addEventListener('click', (e) => {
+            if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A' || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+            const p = document.createElement('div');
+            p.className = 'shape-particle';
+            p.style.left = `${e.clientX - 12}px`;
+            p.style.top = `${e.clientY - 12}px`;
+            p.style.width = '24px';
+            p.style.height = '24px';
+            p.style.borderLeft = '4px solid #E53935';
+            p.style.borderTop = '4px solid #E53935';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 1800);
+        });
+
+        const cursor = document.querySelector(".cursor");
+        const colors = ["black", "red", "blue"];
+        const shapes = ["square", "circle", "arc"];
+        let lastTime = 0;
+        const delay = 35;
+
+        document.addEventListener("mousemove", (e) => {
+            const now = Date.now();
+            if (now - lastTime < delay) return;
+            lastTime = now;
+
+            cursor.style.left = e.clientX + "px";
+            cursor.style.top = e.clientY + "px";
+
+            const el = document.createElement("div");
+            el.className = "trail";
+
+            const size = Math.random() * (50 - 4) + 4;
+            const shape = shapes[Math.floor(Math.random() * shapes.length)];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const outline = Math.random() > 0.5;
+
+            el.style.width = size + "px";
+            el.style.height = size + "px";
+            el.style.left = e.clientX + "px";
+            el.style.top = e.clientY + "px";
+
+            if (outline) {
+                el.style.border = `2px solid ${color}`;
+                el.style.background = "transparent";
+            } else {
+                el.style.background = color;
+            }
+
+            if (shape === "circle") {
+                el.style.borderRadius = "50%";
+            }
+
+            if (shape === "square") {
+                const rot = Math.random() * 45;
+                el.style.transform += ` rotate(${rot}deg)`;
+            }
+
+            if (shape === "arc") {
+                el.style.borderRadius = "50%";
+                el.style.background = "transparent";
+                const thickness = 2 + Math.random() * 3;
+                el.style.border = `${thickness}px solid ${color}`;
+                el.style.borderColor = `${color} transparent transparent transparent`;
+                const rot = Math.random() * 360;
+                el.style.transform += ` rotate(${rot}deg)`;
+            }
+
+            document.body.appendChild(el);
+
+            setTimeout(() => {
+                el.style.transition = "opacity 0.4s";
+                el.style.opacity = "0";
+            }, 50);
+
+            setTimeout(() => {
+                el.remove();
+            }, 500);
+        });
+    </script>
+
+</body>
+</html>
